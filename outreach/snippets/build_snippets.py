@@ -38,6 +38,7 @@ number it does not have; so does this.
                        is a snippet that gets pasted lazily and read as a form
                        letter. This field is the whole difference.
   {{deposit_amount}}   e.g. $10
+  {{unit_price}}       planned price of one band, e.g. $80
   {{batch_size}}       pilot batch size, only if committed
   {{reservation_cap}}  how many reservations you are taking, only if decided
   {{ship_window}}      honest window, e.g. "spring 2027"
@@ -299,7 +300,7 @@ trust me later than buy now:
 · It is not a medical device and it doesn't monitor anything. It carries
   information you enter.
 
-I'm taking {{reservation_cap}} reservations at {{deposit_amount}} to show a
+The planned price is {{unit_price}} per band. I'm taking {{reservation_cap}} reservations at {{deposit_amount}} to show a
 manufacturer there's real demand before I commit to tooling. Expected shipping
 is {{ship_window}}, and if that slips I'll email you rather than go quiet.
 
@@ -375,7 +376,7 @@ def build():
                 "name": "Vivida outreach snippets",
                 "version": "1.0",
                 "placeholders": [
-                    "{{first_name}}", "{{their_detail}}", "{{deposit_amount}}",
+                    "{{first_name}}", "{{their_detail}}", "{{deposit_amount}}", "{{unit_price}}",
                     "{{batch_size}}", "{{reservation_cap}}", "{{ship_window}}",
                     "{{site_url}}", "{{contact_email}}",
                 ],

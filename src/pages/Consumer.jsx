@@ -241,6 +241,13 @@ export default function Consumer() {
                   It carries information you enter. It is not a medical device
                   and does not monitor anything.
                 </li>
+                {RESERVATION.unitPriceUsd && (
+                  <li>
+                    Planned price: ${RESERVATION.unitPriceUsd} per band. The
+                    deposit is separate and refundable; it does not commit you
+                    to buying.
+                  </li>
+                )}
                 {RESERVATION.shipWindow && (
                   <li>
                     Expected shipping: {RESERVATION.shipWindow}. If that moves,

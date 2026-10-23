@@ -131,7 +131,7 @@ trust me later than buy now:
 · It is not a medical device and it doesn't monitor anything. It carries
   information you enter.
 
-I'm taking {{reservation_cap}} reservations at {{deposit_amount}} to show a
+The planned price is {{unit_price}} per band. I'm taking {{reservation_cap}} reservations at {{deposit_amount}} to show a
 manufacturer there's real demand before I commit to tooling. Expected shipping
 is {{ship_window}}, and if that slips I'll email you rather than go quiet.
 

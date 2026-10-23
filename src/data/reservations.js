@@ -35,6 +35,11 @@ export const RESERVATION = {
   // price on the Payment Link. They must match, and nothing checks that for you.
   depositUsd: null,
 
+  // The planned price of one band, in whole US dollars. REQUIRED, because a
+  // deposit with no price beside it is not evidence of what anyone will pay.
+  // Set by Edmund on 2026-10-23.
+  unitPriceUsd: 80,
+
   // Where refund requests go. REQUIRED. Terms promise a reply to it.
   refundEmail: null,
 
@@ -60,6 +65,8 @@ export const isReservationLive = () =>
   RESERVATION.checkoutUrl.startsWith("https://") &&
   Number.isFinite(RESERVATION.depositUsd) &&
   RESERVATION.depositUsd > 0 &&
+  Number.isFinite(RESERVATION.unitPriceUsd) &&
+  RESERVATION.unitPriceUsd > RESERVATION.depositUsd &&
   typeof RESERVATION.refundEmail === "string" &&
   RESERVATION.refundEmail.includes("@");
 
