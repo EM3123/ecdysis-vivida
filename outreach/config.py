@@ -41,7 +41,7 @@ SUBREDDITS = [
 # The object under discussion. A post must mention one of these.
 OBJECT_TERMS = r"""
     medical \s? (id|alert|bracelet|tag|jewel\w*)
-  | med \s? (id|alert)
+  | med(ic|ical)? \s? (id|alert)
   | alert \s? bracelet
   | id \s? bracelet
   | dog \s? tags?
@@ -79,6 +79,10 @@ PAIN_TERMS = {
         alternativ\w* | instead \s of | any \s(one|body) \s (use|wear|tried|recommend)
       | recommend\w* | looking \s for | better \s option | what \s do \s you \s (use|wear)
       | worth \s it | should \s i \s (get|wear|buy) | tattoo
+      | wondering \s what \s (people|others|you|everyone) \s (use|wear|got|have)
+      | what \s (do|does) \s (people|everyone|you \s guys) \s (use|wear|have)
+      | (want|need|looking) \s to \s (get|buy|find) \s a? \s?(new|better|nicer)
+      | (new|nicer|better) \s (one|medical|bracelet|necklace|id)
       | phone \s (is|was|should \s be) \s enough | medical \s id \s on \s my \s phone
       | apple \s watch | smart \s?watch
     """,
