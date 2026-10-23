@@ -6,6 +6,12 @@ import SiteNav from "../components/SiteNav.jsx";
 import { ScaleField } from "../components/SnakeSkin.jsx";
 import { SPECIES } from "../components/species.js";
 import { WAITLIST_ENDPOINT, isWaitlistLive } from "../data/waitlist.js";
+import {
+  REFUND_TERMS,
+  RESERVATION,
+  checkoutHref,
+  isReservationLive,
+} from "../data/reservations.js";
 import { VIEWPORT, item, reveal, stagger } from "../components/motion.js";
 
 const Reveal = ({ children, className = "" }) => (
@@ -28,8 +34,8 @@ const FACTS = [
   },
   {
     icon: Nfc,
-    title: "A tap reads it",
-    body: "A responder holds their phone to the band and your emergency information opens. No app for them to install at the worst possible moment.",
+    title: "Built to read with a tap",
+    body: "The band carries an NFC tag so a responder can hold a phone to it and open your emergency information, with no app to install. We're still validating the tap across different phones, which is why the QR code exists.",
   },
   {
     icon: QrCode,
@@ -49,6 +55,10 @@ export default function Consumer() {
   const [state, setState] = useState("idle");
   const species = SPECIES.find((s) => s.key === colorway) ?? SPECIES[0];
   const live = isWaitlistLive();
+  const reserveLive = isReservationLive();
+  const reserveHref = checkoutHref(species.key);
+  const justReserved =
+    typeof window !== "undefined" && window.location.hash === "#reserved";
 
   const submit = async (e) => {
     e.preventDefault();
@@ -187,6 +197,109 @@ export default function Consumer() {
         </div>
       </section>
 
+      {/* Refundable reservation. Pays through a Stripe-hosted link; see data/reservations.js. */}
+      <section id="reserve" className="px-6 py-20">
+        <div className="mx-auto max-w-4xl space-y-10">
+          <Reveal>
+            <h2 className="text-3xl leading-snug font-light text-ink-900">
+              Reserve a place in the first run.
+            </h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-ash-600">
+              A refundable deposit holds your place and shows a manufacturer
+              there is real demand before we commit to tooling. It is not a
+              purchase.
+            </p>
+          </Reveal>
+
+          {justReserved && (
+            <p
+              role="status"
+              className="inline-flex items-center gap-2 border border-gold-600/40 bg-white px-5 py-3 font-sans text-sm text-ink-900"
+            >
+              <Check size={16} className="text-gold-800" /> Thank you. Your
+              deposit is in and a receipt is on its way from Stripe. Refund any
+              time: {RESERVATION.refundEmail ?? "reply to that receipt"}.
+            </p>
+          )}
+
+          <div className="grid gap-10 font-sans md:grid-cols-2">
+            <div className="space-y-4">
+              <h3 className="text-xs font-semibold tracking-widest text-gold-800 uppercase">
+                Where it stands today
+              </h3>
+              <ul className="space-y-3 text-sm leading-relaxed text-ash-600">
+                <li>
+                  Prototype stage. The moldable steel-core band holds its bend;
+                  the production silicone mold is still being modeled.
+                </li>
+                <li>
+                  The QR code on the inside face is the dependable way to read
+                  it. The NFC tap is still being validated across phones, and
+                  we will tell you plainly if it does not meet the bar.
+                </li>
+                <li>
+                  It carries information you enter. It is not a medical device
+                  and does not monitor anything.
+                </li>
+                {RESERVATION.shipWindow && (
+                  <li>
+                    Expected shipping: {RESERVATION.shipWindow}. If that moves,
+                    we email you instead of going quiet.
+                  </li>
+                )}
+                {RESERVATION.reservationCap && (
+                  <li>
+                    Taking {RESERVATION.reservationCap} reservations for the
+                    first run.
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="text-xs font-semibold tracking-widest text-gold-800 uppercase">
+                Refund terms
+              </h3>
+              <ul className="space-y-3 text-sm leading-relaxed text-ash-600">
+                {REFUND_TERMS.map((t) => (
+                  <li key={t} className="flex gap-2">
+                    <Check
+                      size={16}
+                      className="mt-0.5 shrink-0 text-gold-800"
+                    />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="space-y-3 font-sans">
+            {reserveLive ? (
+              <a
+                href={reserveHref}
+                className="inline-block bg-ink-900 px-6 py-3.5 text-sm font-medium text-bone-50 transition-opacity hover:opacity-90"
+              >
+                Reserve {species.name} for ${RESERVATION.depositUsd}
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="cursor-not-allowed bg-ink-900 px-6 py-3.5 text-sm font-medium text-bone-50 opacity-40"
+              >
+                Reservations open shortly
+              </button>
+            )}
+            <p className="max-w-lg text-xs leading-relaxed text-ash-500">
+              {reserveLive
+                ? `You pay on Stripe's secure page; your card details never reach this site. Refunds: ${RESERVATION.refundEmail}.`
+                : "Not open yet, so nothing here can take a payment. Join the list below and you will hear the moment it is."}
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* The waitlist. Its conversion rate is the evidence the venture is missing. */}
       <section className="relative overflow-hidden bg-ink-800 px-6 py-24 text-bone-100">
         <ScaleField
@@ -200,9 +313,9 @@ export default function Consumer() {
             Be told when Black Mamba drops.
           </h2>
           <p className="leading-relaxed text-bone-100/70">
-            Nothing to buy yet. We're building the first production run, and the
-            people on this list hear first — and tell us which species to make
-            more of.
+            Not ready to put down a deposit? Join the list instead. We're
+            building the first production run, and the people on this list hear
+            first — and tell us which species to make more of.
           </p>
 
           {state === "done" ? (

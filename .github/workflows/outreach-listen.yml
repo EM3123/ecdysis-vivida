@@ -1,0 +1,98 @@
+name: Vivida outreach listener
+
+# Free tier notes, so none of this surprises you later:
+#   - Public repo: Actions minutes are free. Private repo: 2,000 min/month,
+#     and this job uses roughly 1 minute per run. At every 30 minutes that is
+#     about 1,440 minutes a month, which fits but does not leave much room.
+#     Widen the cron to '*/60' if you add other workflows.
+#   - GitHub delays scheduled runs under load, sometimes by 10-20 minutes.
+#     Do not treat this as a real-time alerter.
+#   - GitHub disables scheduled workflows in a repo with 60 days of no commits.
+#     If alerts go quiet for no reason, check that first.
+#   - State lives in the Actions cache rather than a commit, so this workflow
+#     never pushes to your repo. Caches are evicted after 7 days unused; a
+#     listener that runs every 30 minutes keeps its own cache alive.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print matches without sending webhooks"
+        type: boolean
+        default: false
+      backfill:
+        description: "Posts per subreddit (0 = use config default)"
+        type: string
+        default: "0"
+
+concurrency:
+  group: outreach-listener
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: outreach/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r outreach/requirements.txt
+
+      # Rolling state: restore the most recent seen.json, save a new one under
+      # a run-specific key. restore-keys does the "most recent match" lookup.
+      - name: Restore listener state
+        uses: actions/cache/restore@v4
+        with:
+          path: outreach/state
+          key: vivida-listener-state-${{ github.run_id }}
+          restore-keys: |
+            vivida-listener-state-
+
+      - name: Run listener
+        working-directory: outreach
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ "${{ inputs.backfill }}" != "0" ] && [ -n "${{ inputs.backfill }}" ]; then
+            ARGS="$ARGS --backfill ${{ inputs.backfill }}"
+          fi
+          python listen.py $ARGS
+
+      - name: Save listener state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: outreach/state
+          key: vivida-listener-state-${{ github.run_id }}
+
+      # leads.csv records Reddit usernames alongside an inferred health
+      # condition. That is sensitive personal data about identifiable people,
+      # so it is retained briefly and never committed to the repo.
+      - name: Upload lead log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: leads-${{ github.run_id }}
+          path: outreach/state/leads.csv
+          if-no-files-found: ignore
+          retention-days: 7

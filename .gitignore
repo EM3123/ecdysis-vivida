@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Outreach listener
+outreach/.env
+outreach/state/
+outreach/__pycache__/
+outreach/**/__pycache__/

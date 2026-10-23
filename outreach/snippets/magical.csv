@@ -1,0 +1,167 @@
+Name,Shortcut,Expansion
+Reddit — mod permission request,vmod,"Hi mods,
+
+I'm a first-year student at Carnegie Mellon designing a medical ID band, and I
+want to be upfront that it's a commercial project rather than a class
+assignment.
+
+I'd like to ask members one question: why medical IDs end up unworn. No link, no
+survey, no signup, no product mentioned unless someone asks me directly. If a
+plain disclosed question in a comment isn't something you allow, I'll respect
+that and keep reading without replying.
+
+Is there a version of this you'd be willing to permit?
+
+Thanks for the work you do keeping this place usable.
+Edmund Michalski"
+Facebook — group admin permission request,vadmin,"Hi — I'm Edmund, a first-year student at Carnegie Mellon. I'm designing a
+medical ID band, so I'll say plainly that I have a commercial interest and I'm
+not going to pretend otherwise.
+
+I'd like to ask the group one question about why medical IDs end up unworn, with
+no link and nothing to sign up for. I know that's exactly the kind of post
+groups like this have to be careful about, so I'd rather ask you first than
+post and get removed.
+
+Would you be open to it, or is there a format you'd prefer?
+
+Thanks either way."
+"Facebook — group post (disclosed, no link)",vpost,"I'm a first-year student at Carnegie Mellon and I'm designing a medical ID
+band, so my interest here isn't neutral and I'd rather say that up front than
+have you find out later.
+
+The number that started this for me: in the BETTER registry published in
+Diabetes Care last year, 58% of 2,302 adults with Type 1 reported not wearing a
+medical ID. The study doesn't say why. That ""why"" is the part I can't get from a
+paper, and it's the part that decides whether anything I build is worth owning.
+
+If your child has stopped wearing theirs, or you've stopped wearing your own —
+what was the actual reason? Was it how it looked, how it felt, something someone
+said, or did it just quietly stop being a habit?
+
+Nothing to sign up for and no link. I'm trying to find out whether this is a
+design problem or a habit problem, because those have different answers and I
+don't want to solve the wrong one."
+Comment — aesthetic / stigma angle,vca,"{{their_detail}} — that's the thing I keep running into.
+
+Disclosure: I'm a CMU student designing a medical ID band, so I'm not a neutral
+party. The registry number I keep coming back to is 58% of adults with Type 1
+not wearing one (Diabetes Care, 2025), and the study doesn't say why.
+
+Was it closest to how it looked, how it felt to wear all day, or a sense that
+your phone already covers it? No link and nothing to sign up for."
+Comment — athletic / comfort angle,vct,"{{their_detail}} — this is the failure mode I understand least from the
+outside.
+
+Flagging bias: I'm a CMU student designing a medical ID band. My working guess
+is that a lot of abandonment is mechanical rather than emotional — clasps that
+catch, chains that snag, something that gets damp and stays damp. But a guess
+from a desk is worth very little.
+
+What fails first for you: the clasp, catching on equipment, sweat and
+irritation, or just not wanting one more thing on during a workout?"
+Comment — parent / child safety angle,vcp,"{{their_detail}} — the pattern I keep hearing is that younger kids wear
+whatever you give them, and then somewhere around middle school it ends up in a
+backpack.
+
+Saying up front that I'm a CMU student designing a medical ID band, so I have a
+stake in the answer.
+
+Was there a specific trigger at your house — something said at school, sports,
+or did it just stop being a habit? I'm trying to work out whether this is an
+object problem or a routine problem."
+"DM 1 — opener, aesthetic angle",vda,"Hi {{first_name}} — thanks for answering on the thread earlier, I know you
+didn't owe me that.
+
+{{their_detail}} is the part I want to understand properly rather than guess at.
+
+I'm a first-year at Carnegie Mellon and I'm building a medical ID band, which
+I said on the thread but I'll repeat here so it's unambiguous in a private
+message. Two things I'd value, and you can say no to both:
+
+1. Twenty minutes on a call, where I ask questions and don't pitch you.
+2. If you'd rather just type — what would an ID have to look like before you'd
+   put it on without thinking about it?
+
+Either is genuinely useful. Neither costs you anything."
+"DM 1 — opener, parent angle",vdp,"Hi {{first_name}} — thank you for sharing what you did about {{their_detail}}.
+That's the exact situation I'm trying to design for.
+
+To be clear in a private message as well as a public one: I'm a first-year at
+Carnegie Mellon and I'm building a medical ID band, so I have a commercial
+interest in your answer.
+
+What would help me most is twenty minutes on a call — me asking, not pitching.
+I'm specifically trying to learn whether a band your kid would actually choose
+to wear is a real thing or a founder's fantasy, and the only people who can
+tell me that are parents who've watched one come off.
+
+Would you be open to it? A no is a completely fine answer."
+"DM 1 — opener, athletic angle",vdt,"Hi {{first_name}} — following up on {{their_detail}} from the thread.
+
+Context so there's no ambiguity: I'm a first-year at CMU building a medical ID
+band, so I'm not asking as a neutral researcher.
+
+What I'm trying to pin down is whether the real problem with existing IDs is
+mechanical — clasp, snag, sweat, bulk — or whether that's me over-indexing on
+hardware because it's the part I can change.
+
+Would you be up for twenty minutes on a call? I ask questions, I don't pitch.
+Happy to take a typed answer instead if that's easier."
+"DM 2 — one follow-up, then stop",vdf,"Hi {{first_name}} — one nudge and then I'll leave it, I promise.
+
+Still interested in your take on {{their_detail}} if you have ten minutes any
+time this week. And if now isn't the moment, that's completely fine — no need
+to reply at all.
+
+Thanks either way."
+DM 3 — reservation ask (only after a real conversation),vdep,"{{first_name}} — thanks for the conversation, it changed what I'm building
+more than you'd expect.
+
+Here's where the band actually is, stated accurately because I'd rather you
+trust me later than buy now:
+
+· A moldable steel-core band in textured silicone. It bends and holds its
+  shape, wraps a wrist, watch strap or bag strap, and has no clasp to catch.
+· Emergency info two ways: a QR code on the inner face that any phone camera
+  reads, and an NFC tag you tap. The QR works today. The NFC read is still
+  being validated across different phones — I'm not going to claim it works
+  until I've proven it on hardware, and I'll tell you if it doesn't.
+· The info lives on the band itself. No app, no account, no battery, no signal.
+· It is not a medical device and it doesn't monitor anything. It carries
+  information you enter.
+
+I'm taking {{reservation_cap}} reservations at {{deposit_amount}} to show a
+manufacturer there's real demand before I commit to tooling. Expected shipping
+is {{ship_window}}, and if that slips I'll email you rather than go quiet.
+
+The deposit is fully refundable any time before shipping, for any reason or
+none. Reply here or email {{contact_email}} and it's back same day.
+
+Design preview and the reservation page: {{site_url}}
+
+No pressure at all — and if you'd rather just stay on the list and see photos
+when the prototype is done, say the word and I'll do that instead.
+
+Edmund Michalski"
+"DM — interview ask, no commercial ask attached",vint,"Hi {{first_name}} — you mentioned {{their_detail}}, which is exactly the thing
+I'm trying to understand.
+
+I'm a first-year at Carnegie Mellon designing a medical ID band. This message
+has no ask attached beyond your time: twenty minutes, me asking questions, and
+I won't pitch you or put you on a list. If something I'm building ends up being
+relevant to you I'll mention it at the end and you can ignore it.
+
+Any chance you'd be up for that in the next couple of weeks?"
+DM — accept a no cleanly,vno,"Completely understood, {{first_name}} — thanks for telling me rather than just
+leaving it. I won't follow up again.
+
+If it's ever useful, I'm happy to send what I learn from the other
+conversations, since the aggregate picture might be more interesting than my
+product. Either way, thanks for the time you already gave me."
+"Fragment — refund terms, drop into any reservation reply",vref,"On the {{deposit_amount}}: it's fully refundable any time before the band
+ships, for any reason or none, and you don't have to explain. Reply here or
+email {{contact_email}} and I'll return it the same day. It exists so I can
+show a manufacturer real demand, not to lock you into anything. If the project
+doesn't reach production, every deposit comes back automatically and I'll say
+so publicly."

@@ -1,0 +1,150 @@
+{
+  "name": "Vivida outreach snippets",
+  "version": "1.0",
+  "placeholders": [
+    "{{first_name}}",
+    "{{their_detail}}",
+    "{{deposit_amount}}",
+    "{{batch_size}}",
+    "{{reservation_cap}}",
+    "{{ship_window}}",
+    "{{site_url}}",
+    "{{contact_email}}"
+  ],
+  "rules": [
+    "Disclose the commercial interest before anything else.",
+    "No link in a public comment or group post.",
+    "No DM to anyone who has not engaged with you publicly.",
+    "One follow-up maximum, then stop.",
+    "Never claim the NFC read works until it is validated.",
+    "Never attach a cause to the 58% figure."
+  ],
+  "snippets": [
+    {
+      "id": "mod-permission-reddit",
+      "trigger": ";vmod",
+      "label": "Reddit — mod permission request",
+      "channel": "reddit-modmail",
+      "angle": "permission",
+      "note": "Send this before your first reply in any sub flagged ask_mods_first. Several will say yes. Guessing is what gets the account burned, and you only get one account.",
+      "body": "Hi mods,\n\nI'm a first-year student at Carnegie Mellon designing a medical ID band, and I\nwant to be upfront that it's a commercial project rather than a class\nassignment.\n\nI'd like to ask members one question: why medical IDs end up unworn. No link, no\nsurvey, no signup, no product mentioned unless someone asks me directly. If a\nplain disclosed question in a comment isn't something you allow, I'll respect\nthat and keep reading without replying.\n\nIs there a version of this you'd be willing to permit?\n\nThanks for the work you do keeping this place usable.\nEdmund Michalski"
+    },
+    {
+      "id": "group-permission-facebook",
+      "trigger": ";vadmin",
+      "label": "Facebook — group admin permission request",
+      "channel": "facebook-dm",
+      "angle": "permission",
+      "note": "Admins of allergy and T1D parent groups field commercial approaches constantly. Asking puts you in the small category that asked.",
+      "body": "Hi — I'm Edmund, a first-year student at Carnegie Mellon. I'm designing a\nmedical ID band, so I'll say plainly that I have a commercial interest and I'm\nnot going to pretend otherwise.\n\nI'd like to ask the group one question about why medical IDs end up unworn, with\nno link and nothing to sign up for. I know that's exactly the kind of post\ngroups like this have to be careful about, so I'd rather ask you first than\npost and get removed.\n\nWould you be open to it, or is there a format you'd prefer?\n\nThanks either way."
+    },
+    {
+      "id": "fb-group-post",
+      "trigger": ";vpost",
+      "label": "Facebook — group post (disclosed, no link)",
+      "channel": "facebook-post",
+      "angle": "all",
+      "note": "One group at a time. Post only after an admin says yes. No link in the post body — if people ask, send it in replies.",
+      "body": "I'm a first-year student at Carnegie Mellon and I'm designing a medical ID\nband, so my interest here isn't neutral and I'd rather say that up front than\nhave you find out later.\n\nThe number that started this for me: in the BETTER registry published in\nDiabetes Care last year, 58% of 2,302 adults with Type 1 reported not wearing a\nmedical ID. The study doesn't say why. That \"why\" is the part I can't get from a\npaper, and it's the part that decides whether anything I build is worth owning.\n\nIf your child has stopped wearing theirs, or you've stopped wearing your own —\nwhat was the actual reason? Was it how it looked, how it felt, something someone\nsaid, or did it just quietly stop being a habit?\n\nNothing to sign up for and no link. I'm trying to find out whether this is a\ndesign problem or a habit problem, because those have different answers and I\ndon't want to solve the wrong one."
+    },
+    {
+      "id": "comment-aesthetic",
+      "trigger": ";vca",
+      "label": "Comment — aesthetic / stigma angle",
+      "channel": "comment",
+      "angle": "aesthetic",
+      "note": "Tests whether the pain is how the object LOOKS.",
+      "body": "{{their_detail}} — that's the thing I keep running into.\n\nDisclosure: I'm a CMU student designing a medical ID band, so I'm not a neutral\nparty. The registry number I keep coming back to is 58% of adults with Type 1\nnot wearing one (Diabetes Care, 2025), and the study doesn't say why.\n\nWas it closest to how it looked, how it felt to wear all day, or a sense that\nyour phone already covers it? No link and nothing to sign up for."
+    },
+    {
+      "id": "comment-athletic",
+      "trigger": ";vct",
+      "label": "Comment — athletic / comfort angle",
+      "channel": "comment",
+      "angle": "athletic",
+      "note": "Tests whether the pain is mechanical rather than social. Aligns with the active-T1D communities (Connected in Motion, Type One Run) where clinical branding lands badly.",
+      "body": "{{their_detail}} — this is the failure mode I understand least from the\noutside.\n\nFlagging bias: I'm a CMU student designing a medical ID band. My working guess\nis that a lot of abandonment is mechanical rather than emotional — clasps that\ncatch, chains that snag, something that gets damp and stays damp. But a guess\nfrom a desk is worth very little.\n\nWhat fails first for you: the clasp, catching on equipment, sweat and\nirritation, or just not wanting one more thing on during a workout?"
+    },
+    {
+      "id": "comment-parent",
+      "trigger": ";vcp",
+      "label": "Comment — parent / child safety angle",
+      "channel": "comment",
+      "angle": "parent",
+      "note": "Tests whether the parent's problem is the object or the routine. Do not reassure them. Ask.",
+      "body": "{{their_detail}} — the pattern I keep hearing is that younger kids wear\nwhatever you give them, and then somewhere around middle school it ends up in a\nbackpack.\n\nSaying up front that I'm a CMU student designing a medical ID band, so I have a\nstake in the answer.\n\nWas there a specific trigger at your house — something said at school, sports,\nor did it just stop being a habit? I'm trying to work out whether this is an\nobject problem or a routine problem."
+    },
+    {
+      "id": "dm-open-aesthetic",
+      "trigger": ";vda",
+      "label": "DM 1 — opener, aesthetic angle",
+      "channel": "dm",
+      "angle": "aesthetic",
+      "note": "TIMING: only after they replied to you in public. A DM to someone who has not engaged is the thing that gets you reported, and it deserves to be.",
+      "body": "Hi {{first_name}} — thanks for answering on the thread earlier, I know you\ndidn't owe me that.\n\n{{their_detail}} is the part I want to understand properly rather than guess at.\n\nI'm a first-year at Carnegie Mellon and I'm building a medical ID band, which\nI said on the thread but I'll repeat here so it's unambiguous in a private\nmessage. Two things I'd value, and you can say no to both:\n\n1. Twenty minutes on a call, where I ask questions and don't pitch you.\n2. If you'd rather just type — what would an ID have to look like before you'd\n   put it on without thinking about it?\n\nEither is genuinely useful. Neither costs you anything."
+    },
+    {
+      "id": "dm-open-parent",
+      "trigger": ";vdp",
+      "label": "DM 1 — opener, parent angle",
+      "channel": "dm",
+      "angle": "parent",
+      "note": "TIMING: public reply first, then wait a couple of hours.",
+      "body": "Hi {{first_name}} — thank you for sharing what you did about {{their_detail}}.\nThat's the exact situation I'm trying to design for.\n\nTo be clear in a private message as well as a public one: I'm a first-year at\nCarnegie Mellon and I'm building a medical ID band, so I have a commercial\ninterest in your answer.\n\nWhat would help me most is twenty minutes on a call — me asking, not pitching.\nI'm specifically trying to learn whether a band your kid would actually choose\nto wear is a real thing or a founder's fantasy, and the only people who can\ntell me that are parents who've watched one come off.\n\nWould you be open to it? A no is a completely fine answer."
+    },
+    {
+      "id": "dm-open-athletic",
+      "trigger": ";vdt",
+      "label": "DM 1 — opener, athletic angle",
+      "channel": "dm",
+      "angle": "athletic",
+      "note": "For the active-T1D communities. These groups reject clinical framing, so do not use clinical framing.",
+      "body": "Hi {{first_name}} — following up on {{their_detail}} from the thread.\n\nContext so there's no ambiguity: I'm a first-year at CMU building a medical ID\nband, so I'm not asking as a neutral researcher.\n\nWhat I'm trying to pin down is whether the real problem with existing IDs is\nmechanical — clasp, snag, sweat, bulk — or whether that's me over-indexing on\nhardware because it's the part I can change.\n\nWould you be up for twenty minutes on a call? I ask questions, I don't pitch.\nHappy to take a typed answer instead if that's easier."
+    },
+    {
+      "id": "dm-followup",
+      "trigger": ";vdf",
+      "label": "DM 2 — one follow-up, then stop",
+      "channel": "dm",
+      "angle": "all",
+      "note": "ONE follow-up. If there's no answer to this, they've answered. A third message is harassment, not persistence.",
+      "body": "Hi {{first_name}} — one nudge and then I'll leave it, I promise.\n\nStill interested in your take on {{their_detail}} if you have ten minutes any\ntime this week. And if now isn't the moment, that's completely fine — no need\nto reply at all.\n\nThanks either way."
+    },
+    {
+      "id": "dm-deposit-ask",
+      "trigger": ";vdep",
+      "label": "DM 3 — reservation ask (only after a real conversation)",
+      "channel": "dm",
+      "angle": "all",
+      "note": "The page now has a reservation section (src/pages/Consumer.jsx, #reserve) but it stays disabled until Edmund fills in src/data/reservations.js: Stripe Payment Link, deposit, refund email. Do not send this until the button on the live site says 'Reserve', not 'Reservations open shortly'. Also: do not send cold, and not at all unless they have described a problem this band addresses. Fill every placeholder with a number you have genuinely committed to; if you have not committed to a batch size, delete that sentence rather than inventing one.",
+      "body": "{{first_name}} — thanks for the conversation, it changed what I'm building\nmore than you'd expect.\n\nHere's where the band actually is, stated accurately because I'd rather you\ntrust me later than buy now:\n\n· A moldable steel-core band in textured silicone. It bends and holds its\n  shape, wraps a wrist, watch strap or bag strap, and has no clasp to catch.\n· Emergency info two ways: a QR code on the inner face that any phone camera\n  reads, and an NFC tag you tap. The QR works today. The NFC read is still\n  being validated across different phones — I'm not going to claim it works\n  until I've proven it on hardware, and I'll tell you if it doesn't.\n· The info lives on the band itself. No app, no account, no battery, no signal.\n· It is not a medical device and it doesn't monitor anything. It carries\n  information you enter.\n\nI'm taking {{reservation_cap}} reservations at {{deposit_amount}} to show a\nmanufacturer there's real demand before I commit to tooling. Expected shipping\nis {{ship_window}}, and if that slips I'll email you rather than go quiet.\n\nThe deposit is fully refundable any time before shipping, for any reason or\nnone. Reply here or email {{contact_email}} and it's back same day.\n\nDesign preview and the reservation page: {{site_url}}\n\nNo pressure at all — and if you'd rather just stay on the list and see photos\nwhen the prototype is done, say the word and I'll do that instead.\n\nEdmund Michalski"
+    },
+    {
+      "id": "dm-interview-only",
+      "trigger": ";vint",
+      "label": "DM — interview ask, no commercial ask attached",
+      "channel": "dm",
+      "angle": "all",
+      "note": "Often the better instrument. Discovery interviews are the named validation gap for McGinnis, and this version can be sent to people the deposit ask should never go near.",
+      "body": "Hi {{first_name}} — you mentioned {{their_detail}}, which is exactly the thing\nI'm trying to understand.\n\nI'm a first-year at Carnegie Mellon designing a medical ID band. This message\nhas no ask attached beyond your time: twenty minutes, me asking questions, and\nI won't pitch you or put you on a list. If something I'm building ends up being\nrelevant to you I'll mention it at the end and you can ignore it.\n\nAny chance you'd be up for that in the next couple of weeks?"
+    },
+    {
+      "id": "dm-graceful-no",
+      "trigger": ";vno",
+      "label": "DM — accept a no cleanly",
+      "channel": "dm",
+      "angle": "all",
+      "note": "Send this and then actually stop. People talk to each other in these communities, and how you take a no travels.",
+      "body": "Completely understood, {{first_name}} — thanks for telling me rather than just\nleaving it. I won't follow up again.\n\nIf it's ever useful, I'm happy to send what I learn from the other\nconversations, since the aggregate picture might be more interesting than my\nproduct. Either way, thanks for the time you already gave me."
+    },
+    {
+      "id": "dm-refund-terms",
+      "trigger": ";vref",
+      "label": "Fragment — refund terms, drop into any reservation reply",
+      "channel": "dm",
+      "angle": "all",
+      "note": "Keep this verbatim wherever money is mentioned. If you take deposits you need the terms stated plainly in writing, in the same message as the ask — not on a page they might read.",
+      "body": "On the {{deposit_amount}}: it's fully refundable any time before the band\nships, for any reason or none, and you don't have to explain. Reply here or\nemail {{contact_email}} and I'll return it the same day. It exists so I can\nshow a manufacturer real demand, not to lock you into anything. If the project\ndoesn't reach production, every deposit comes back automatically and I'll say\nso publicly."
+    }
+  ]
+}
