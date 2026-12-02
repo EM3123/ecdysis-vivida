@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
+import AsciiSkin from "../components/AsciiSkin.jsx";
 import { motion } from "framer-motion";
 import { ArrowRight, FlaskConical, ShoppingBag } from "lucide-react";
 import Band from "../components/Band.jsx";
-import { ScaleField } from "../components/SnakeSkin.jsx";
 import { SPECIES } from "../components/species.js";
 
 // The 10-second page.
@@ -32,12 +32,7 @@ const DOORS = [
 export default function Landing() {
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-bone-50 font-serif text-ink-800 selection:bg-gold-600/30">
-      <ScaleField
-        id="skin-landing"
-        color="#9a9486"
-        opacity={0.18}
-        scale={1.35}
-      />
+      <AsciiSkin color="#9a9486" opacity={0.13} cell={11} />
 
       <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 py-16">
         <div className="grid items-center gap-12 md:grid-cols-[1.25fr_auto]">

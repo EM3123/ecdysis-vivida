@@ -122,6 +122,35 @@ The scroll-spy measures section offsets once and re-measures only on resize and 
 `document.fonts.ready`. Its scroll handler is passive, coalesced into one rAF, and
 reads no layout, which is what keeps it off the critical path.
 
+## The ASCII skin
+
+`AsciiSkin.jsx` renders the snakeskin motif as text, and it sheds. Ecdysis is the
+shedding of an outer skin, so a soft band travels down the field on a ~29 second
+cycle and the scales behind it are newer than the scales ahead. That is the only
+reason it moves: Tversky's congruence test asks whether the motion's structure
+matches the concept's structure, and here it does.
+
+It is **structure-based** ASCII (Xu, Zhang & Wong, ACM TOG 2010), not tone-based.
+Characters trace the parabolic arc of each scale rather than filling it by
+brightness, which is why a five-character ramp is enough where a tone ramp would
+need ten times the grid. A circle here closes into a ring and reads as a grid of
+beads; the arc has to be open at the bottom, matching the `Q` curve in the SVG
+tile the motif comes from.
+
+Three things that are easy to get wrong and are already handled: monospace cells
+are about 1.67x taller than wide, so the scale geometry corrects for that or the
+pattern comes out squashed; per-frame quantisation makes cells flicker, so a cell
+only changes glyph once its value clears a hysteresis margin; and the field runs
+at 12fps, not 60, because it is texture. It also pauses offscreen, renders a
+single static frame under `prefers-reduced-motion`, and sits inside
+`aria-hidden`.
+
+Opacity is the whole game. On paper it is grain (~0.10 to 0.13) and must stay
+under the body copy; on ink it can carry (~0.26 to 0.34) and is the one place the
+motif gets to be loud. The investor page gets grain on the hero only — the
+financial tables stay undecorated, because retro texture over numbers reads as
+costume.
+
 ## Motion and graphics
 
 The reveal viewport box is **expanded** past the screen (`margin: "320px 0px 420px

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { AlertTriangle, EyeOff } from "lucide-react";
+import AsciiSkin from "../components/AsciiSkin.jsx";
 import RunwayChart from "../components/RunwayChart.jsx";
 import SiteNav from "../components/SiteNav.jsx";
 import { VIEWPORT, item, reveal, stagger } from "../components/motion.js";
@@ -71,8 +72,10 @@ export default function Investors() {
         }
       />
 
-      <section className="px-6 pt-32 pb-16">
-        <div className="mx-auto max-w-4xl space-y-6">
+      <section className="relative overflow-hidden px-6 pt-32 pb-16">
+        {/* Paper grain only. The financial tables below stay undecorated. */}
+        <AsciiSkin color="#9a9486" opacity={0.1} cell={11} />
+        <div className="relative mx-auto max-w-4xl space-y-6">
           <span className="font-sans text-sm tracking-widest text-ash-600 uppercase">
             Investor brief
           </span>

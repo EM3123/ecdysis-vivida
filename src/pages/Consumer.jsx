@@ -1,9 +1,9 @@
 import { useState } from "react";
+import AsciiSkin from "../components/AsciiSkin.jsx";
 import { motion } from "framer-motion";
 import { Check, Nfc, QrCode, ShieldCheck, Zap } from "lucide-react";
 import Band from "../components/Band.jsx";
 import SiteNav from "../components/SiteNav.jsx";
-import { ScaleField } from "../components/SnakeSkin.jsx";
 import { SPECIES } from "../components/species.js";
 import { WAITLIST_ENDPOINT, isWaitlistLive } from "../data/waitlist.js";
 import {
@@ -88,12 +88,7 @@ export default function Consumer() {
       <SiteNav />
 
       <section className="relative overflow-hidden px-6 pt-32 pb-20">
-        <ScaleField
-          id="skin-consumer"
-          color="#9a9486"
-          opacity={0.18}
-          scale={1.35}
-        />
+        <AsciiSkin color="#9a9486" opacity={0.13} cell={11} />
         <div className="relative mx-auto grid max-w-4xl items-center gap-12 md:grid-cols-[1fr_auto]">
           <div className="space-y-6">
             <h1 className="text-4xl leading-[1.1] font-light tracking-tight text-ink-900 md:text-5xl">
@@ -234,8 +229,8 @@ export default function Consumer() {
                 </li>
                 <li>
                   The QR code on the inside face is the dependable way to read
-                  it. The NFC tap is still being validated across phones, and
-                  we will tell you plainly if it does not meet the bar.
+                  it. The NFC tap is still being validated across phones, and we
+                  will tell you plainly if it does not meet the bar.
                 </li>
                 <li>
                   It carries information you enter. It is not a medical device
@@ -298,7 +293,7 @@ export default function Consumer() {
                 Reservations open shortly
               </button>
             )}
-            <p className="max-w-lg text-xs leading-relaxed text-ash-500">
+            <p className="max-w-lg text-xs leading-relaxed text-ash-600">
               {reserveLive
                 ? `You pay on Stripe's secure page; your card details never reach this site. Refunds: ${RESERVATION.refundEmail}.`
                 : "Not open yet, so nothing here can take a payment. Join the list below and you will hear the moment it is."}
@@ -309,12 +304,7 @@ export default function Consumer() {
 
       {/* The waitlist. Its conversion rate is the evidence the venture is missing. */}
       <section className="relative overflow-hidden bg-ink-800 px-6 py-24 text-bone-100">
-        <ScaleField
-          id="skin-waitlist"
-          color="#c6a15b"
-          opacity={0.13}
-          scale={1.45}
-        />
+        <AsciiSkin color="#c6a15b" opacity={0.34} cell={11} tone="dark" />
         <div className="relative mx-auto max-w-2xl space-y-7 text-center">
           <h2 className="text-3xl leading-snug font-light text-white md:text-4xl">
             Be told when Black Mamba drops.
@@ -358,7 +348,7 @@ export default function Consumer() {
           )}
 
           {!live && (
-            <p className="font-sans text-xs text-bone-100/50">
+            <p className="font-sans text-xs text-bone-100/65">
               Signups open shortly.
             </p>
           )}

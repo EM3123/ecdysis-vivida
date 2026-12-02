@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import AsciiSkin from "./AsciiSkin.jsx";
 import { MotionConfig, motion, useScroll, useTransform } from "framer-motion";
 import {
   Activity,
@@ -20,7 +21,7 @@ import ParadoxDiagram from "./ParadoxDiagram.jsx";
 import PresentBiasChart from "./PresentBiasChart.jsx";
 import ScrollProgress from "./ScrollProgress.jsx";
 import SectionRail from "./SectionRail.jsx";
-import { ScaleField, ScaleRule } from "./SnakeSkin.jsx";
+import { ScaleRule } from "./SnakeSkin.jsx";
 import { SECTIONS } from "./sections.js";
 import { useActiveSection } from "./useActiveSection.js";
 import { SPECIES } from "./species.js";
@@ -251,12 +252,7 @@ export default function VividaEducational() {
             style={{ y: skinY }}
             className="pointer-events-none absolute inset-x-0 -top-20 h-[140%]"
           >
-            <ScaleField
-              id="skin-hero"
-              color="#9a9486"
-              opacity={0.2}
-              scale={1.35}
-            />
+            <AsciiSkin color="#9a9486" opacity={0.13} cell={11} />
           </motion.div>
 
           <div className="relative mx-auto grid max-w-4xl gap-12 md:grid-cols-[1fr_auto] md:items-center">
@@ -534,12 +530,7 @@ export default function VividaEducational() {
           id="nudge"
           className="relative overflow-hidden bg-ink-800 px-6 py-28 text-bone-100"
         >
-          <ScaleField
-            id="skin-nudge"
-            color="#c6a15b"
-            opacity={0.13}
-            scale={1.45}
-          />
+          <AsciiSkin color="#c6a15b" opacity={0.34} cell={11} tone="dark" />
 
           <div className="relative mx-auto max-w-4xl space-y-16">
             <Reveal variants={revealSlow}>
@@ -882,12 +873,7 @@ export default function VividaEducational() {
         </section>
 
         <footer className="relative overflow-hidden bg-ink-900 px-6 py-14 text-center font-sans">
-          <ScaleField
-            id="skin-footer"
-            color="#c6a15b"
-            opacity={0.11}
-            scale={1.3}
-          />
+          <AsciiSkin color="#c6a15b" opacity={0.26} cell={10} tone="dark" />
           <div className="relative space-y-4">
             <p className="font-serif text-2xl font-light text-white">
               We are not asking anyone to choose between safety and
