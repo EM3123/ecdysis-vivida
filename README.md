@@ -138,7 +138,42 @@ The scroll-spy measures section offsets once and re-measures only on resize and 
 `document.fonts.ready`. Its scroll handler is passive, coalesced into one rAF, and
 reads no layout, which is what keeps it off the critical path.
 
-## The ASCII skin
+## The ASCII skin, and the snakes
+
+`AsciiSkin.jsx` paints two text layers over one grid, as two `<pre>` elements so
+each can carry its own colour without wrapping thousands of characters in spans:
+
+1. **the skin** — a static scale field, structure-based ASCII, characters
+   tracing each scale's parabolic arc
+2. **the snakes** — agents that wander the grid and leave a body behind them
+
+The snakes are why it moves. It is a band named after a snake, in five designs a
+child picks, so the motion is the animal the brand is named for. Each one has a
+heading driven by two slow sines of different periods (noise, never
+`Math.random` per frame — random each tick reads as jitter, not as something
+alive) and a travelling sine down the body, which is roughly how a real snake
+moves and what separates a slither from a line being dragged. Body glyphs are
+direction-aware: `~` on horizontals, `|` on verticals, `/` and `\` on diagonals.
+
+Two things that are easy to get wrong here. The trail stores one point per tick
+and a tick advances well under one cell, so the trail has to be long in POINTS
+for the body to be long in CELLS — 16 points renders as about six characters.
+And the slither amplitude has to stay under about half a cell: at 0.9 with a
+short wavelength, neighbouring segments land a cell apart in opposite directions
+and the body breaks into dots. There is a connectivity check worth re-running
+after any tuning — every filled cell should have a filled 8-neighbour.
+
+## Motion, and switching it off
+
+Because the snakes run continuously, WCAG 2.2.2 applies: motion that starts
+automatically and lasts over five seconds needs a way to pause it. Every route
+carries a `MotionToggle`, including the landing page, which has no nav of its
+own. It writes `<html data-motion>` and `localStorage`, `AsciiSkin` watches that
+one attribute with a `MutationObserver`, and an inline script in `index.html`
+applies the stored choice before first paint so someone who turned it off never
+sees a frame. `prefers-reduced-motion` stops the snakes independently.
+
+## The scale field
 
 `AsciiSkin.jsx` renders the snakeskin motif as text, and it sheds. Ecdysis is the
 shedding of an outer skin, so a soft band travels down the field on a ~29 second

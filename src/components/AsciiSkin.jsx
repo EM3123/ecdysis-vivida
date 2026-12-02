@@ -1,140 +1,186 @@
 import { useEffect, useRef } from "react";
 
-// A snakeskin field rendered as text, which sheds.
+// A snakeskin field rendered as text, with snakes moving across it.
 //
-// Structure-based ASCII (Xu, Zhang & Wong 2010): characters are chosen to trace
-// the ARC of each scale rather than to fill it by brightness, which is why this
-// reads at a low character count where a tone ramp would need ten times the grid.
+// Two layers, two <pre> elements sharing one grid, so each can carry its own
+// colour without wrapping thousands of characters in spans:
+//   1. the skin — a static scale field, structure-based ASCII (Xu, Zhang &
+//      Wong 2010), characters tracing each scale's parabolic arc
+//   2. the snakes — agents that wander the grid and leave a body behind them
 //
-// The molt is the point. Ecdysis is the shedding of an outer skin, so a wave
-// travels down the field and the scales behind it are newer than the scales
-// ahead. The motion's structure matches the concept's structure, which is the
-// only test that justifies motion at all.
+// The snakes are why this moves. It is a band named after a snake, in five
+// designs a child picks, and the motion is the animal the brand is named for.
+// Locomotion is a travelling sine down the body, which is roughly how a real
+// snake moves and what separates a slither from a line being dragged.
 
-// Light-to-dense. Rendered as dark marks on paper, so index 0 is bare paper.
-// Kept short on purpose: this is a texture behind body copy, not a photograph.
 const RAMP = " ·:-=";
+const SCALE_W = 11;
+const SCALE_H = 4;
+const FPS = 15;
 
-// 11 x 4 cells at a 0.6 character aspect gives a scale about 1.65x wider than
-// tall, which matches the proportions of the SVG tile the motif comes from.
-const SCALE_W = 11; // columns per scale
-const SCALE_H = 4; // rows per scale
-const FPS = 12; // deliberately below 60: this is texture, not animation
-const HYSTERESIS = 0.055; // a cell must clear this margin before its glyph changes
+const HEAD = "@";
+const TAIL = ".";
+// Structure-based body: the glyph follows the segment's direction.
+const dirGlyph = (dx, dy) => {
+  if (Math.abs(dx) >= Math.abs(dy) * 2) return "~";
+  if (Math.abs(dy) >= Math.abs(dx) * 2) return "|";
+  return dx * dy > 0 ? "\\" : "/";
+};
 
 export default function AsciiSkin({
   className = "",
   color = "#57527a",
-  opacity = 0.34,
-  cell = 10,
-  speed = 0.035,
+  opacity = 0.14,
+  snakeColor,
+  snakeOpacity,
+  snakes = 3,
+  cell = 11,
   tone = "light",
 }) {
   const host = useRef(null);
-  const pre = useRef(null);
+  const skinRef = useRef(null);
+  const snakeRef = useRef(null);
 
   useEffect(() => {
-    const el = pre.current;
     const box = host.current;
-    if (!el || !box) return;
+    const skinEl = skinRef.current;
+    const snakeEl = snakeRef.current;
+    if (!box || !skinEl || !snakeEl) return;
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
+    const charW = cell * 0.6;
+    const charH = cell;
+
     let cols = 0;
     let rows = 0;
-    let prev = null; // last value per cell, for hysteresis
-    let glyph = null; // last glyph index per cell
+    let visible = true;
     let raf = 0;
     let last = 0;
     let acc = 0;
     let t = 0;
-    let visible = true;
 
-    // Monospace cells are roughly 1.67x taller than wide. Correcting for that
-    // here keeps a scale the same shape it is in the SVG motif.
-    const charW = cell * 0.6;
-    const charH = cell;
+    // Deterministic per-snake constants. Noise, never Math.random per frame:
+    // random each tick reads as jitter rather than as a living thing.
+    const herd = Array.from({ length: snakes }, (_, i) => ({
+      seed: i * 2.399963,
+      speed: 10 + (i % 3) * 3,
+      // ~0.7 cells per tick, so ~48 points is a body about 32 cells long.
+      len: 60 + (i % 4) * 18,
+      trail: [],
+      x: 0,
+      y: 0,
+    }));
 
-    const measure = () => {
-      const r = box.getBoundingClientRect();
-      cols = Math.max(1, Math.ceil(r.width / charW));
-      rows = Math.max(1, Math.ceil(r.height / charH));
-      prev = new Float32Array(cols * rows).fill(-1);
-      glyph = new Int8Array(cols * rows).fill(-1);
-    };
-
-    /** Value of one cell: the scale arc, plus the travelling molt. */
-    const field = (col, row, time) => {
-      const r = row / SCALE_H;
-      const band = Math.floor(r);
-      const offset = (band % 2) * 0.5; // alternate rows interlock
-      const c = col / SCALE_W + offset;
-      const fx = c - Math.floor(c) - 0.5;
-      const fy = r - band;
-
-      // A parabolic dome, open at the bottom, tracing the same arc the SVG tile
-      // draws with Q. A circle here would close into a ring and read as a grid
-      // of beads rather than as overlapping scales.
-      const dome = 0.12 + 3.2 * fx * fx;
-      let v = 1 - Math.abs(fy - dome) * 7.2;
-
-      // The shed: a soft band travelling down, brightening the skin it crosses.
-      let p = (row / Math.max(rows, 1) - time * speed) % 1;
-      if (p < 0) p += 1;
-      v += Math.exp(-(((p - 0.5) / 0.16) ** 2)) * 0.5;
-
-      return v;
-    };
-
-    const draw = (time) => {
+    /** The scale arc. Static, so it is built once per resize, not per frame. */
+    const buildSkin = () => {
       const out = [];
       const top = RAMP.length - 1;
       for (let row = 0; row < rows; row += 1) {
         let line = "";
         for (let col = 0; col < cols; col += 1) {
-          const i = row * cols + col;
-          const v = field(col, row, time);
-          // Hysteresis stops cells flickering between neighbouring glyphs.
-          let idx;
-          if (glyph[i] >= 0 && Math.abs(v - prev[i]) < HYSTERESIS) {
-            idx = glyph[i];
-          } else {
-            idx = Math.max(0, Math.min(top, Math.round(v * top)));
-            prev[i] = v;
-            glyph[i] = idx;
-          }
-          line += RAMP[idx];
+          const r = row / SCALE_H;
+          const band = Math.floor(r);
+          const c = col / SCALE_W + (band % 2) * 0.5;
+          const fx = c - Math.floor(c) - 0.5;
+          const fy = r - band;
+          const dome = 0.12 + 3.2 * fx * fx;
+          const v = 1 - Math.abs(fy - dome) * 7.2;
+          line += RAMP[Math.max(0, Math.min(top, Math.round(v * top)))];
         }
         out.push(line);
       }
-      el.textContent = out.join("\n");
+      skinEl.textContent = out.join("\n");
+    };
+
+    const measure = () => {
+      const r = box.getBoundingClientRect();
+      cols = Math.max(8, Math.ceil(r.width / charW));
+      rows = Math.max(6, Math.ceil(r.height / charH));
+      herd.forEach((s, i) => {
+        s.x = ((i + 1) / (herd.length + 1)) * cols;
+        s.y = ((i * 2.7) % 1) * rows;
+        s.trail = [];
+      });
+      buildSkin();
+    };
+
+    const wrap = (v, n) => ((v % n) + n) % n;
+
+    const step = (dt) => {
+      for (const s of herd) {
+        // Two slow sines of different periods: a wandering heading that never
+        // repeats on a short loop and never snaps.
+        const heading =
+          Math.sin(t * 0.31 + s.seed) * 1.15 +
+          Math.sin(t * 0.13 + s.seed * 2.1) * 0.6;
+        s.x += Math.cos(heading) * s.speed * dt;
+        // Halved on y because a monospace cell is about 1.67x taller than wide,
+        // so equal cell counts are not equal distances.
+        s.y += Math.sin(heading) * s.speed * dt * 0.55;
+        s.x = wrap(s.x, cols);
+        s.y = wrap(s.y, rows);
+        s.trail.unshift({ x: s.x, y: s.y });
+        if (s.trail.length > s.len) s.trail.length = s.len;
+      }
+    };
+
+    const drawSnakes = () => {
+      const grid = Array.from({ length: rows }, () =>
+        new Array(cols).fill(" "),
+      );
+      for (const s of herd) {
+        for (let i = 0; i < s.trail.length; i += 1) {
+          const p = s.trail[i];
+          const prev = s.trail[Math.min(i + 1, s.trail.length - 1)];
+          const dx = p.x - prev.x;
+          const dy = p.y - prev.y;
+          // The slither: a wave travelling backwards down the body, offset
+          // perpendicular to the direction of travel.
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len;
+          const ny = dx / len;
+          const wave = Math.sin(i * 0.26 - t * 5) * 0.55;
+          const px = Math.round(wrap(p.x + nx * wave, cols));
+          const py = Math.round(wrap(p.y + ny * wave * 0.6, rows));
+          if (py < 0 || py >= rows || px < 0 || px >= cols) continue;
+          grid[py][px] =
+            i === 0 ? HEAD : i > s.trail.length - 3 ? TAIL : dirGlyph(dx, dy);
+        }
+      }
+      snakeEl.textContent = grid.map((r) => r.join("")).join("\n");
     };
 
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
       if (!visible) return;
       if (!last) last = now;
-      const dt = (now - last) / 1000;
+      const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
       acc += dt;
       if (acc < 1 / FPS) return;
+      t += acc;
+      step(acc);
       acc = 0;
-      t += 1 / FPS;
-      draw(t);
+      drawSnakes();
     };
 
     measure();
-    draw(0);
+    // Settle the herd so the snakes have bodies before the first paint.
+    for (let i = 0; i < 140; i += 1) {
+      t += 1 / FPS;
+      step(1 / FPS);
+    }
+    drawSnakes();
 
     const ro = new ResizeObserver(() => {
       measure();
-      draw(t);
+      drawSnakes();
     });
     ro.observe(box);
 
-    // Offscreen fields cost nothing.
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
@@ -144,14 +190,43 @@ export default function AsciiSkin({
     );
     io.observe(box);
 
-    if (!reduced) raf = requestAnimationFrame(loop);
+    const root = document.documentElement;
+    const motionOff = () => root.dataset.motion === "off";
+
+    const start = () => {
+      if (raf || reduced || motionOff()) return;
+      last = 0;
+      raf = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    // The viewer can switch all motion off; honour it live.
+    const mo = new MutationObserver(() => (motionOff() ? stop() : start()));
+    mo.observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+
+    start();
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
       ro.disconnect();
       io.disconnect();
+      mo.disconnect();
     };
-  }, [cell, speed]);
+  }, [cell, snakes]);
+
+  const base = {
+    margin: 0,
+    fontSize: `${cell}px`,
+    lineHeight: 1,
+    fontFamily:
+      'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
+    whiteSpace: "pre",
+    letterSpacing: 0,
+    mixBlendMode: tone === "dark" ? "screen" : "multiply",
+  };
 
   return (
     <div
@@ -159,19 +234,15 @@ export default function AsciiSkin({
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden select-none ${className}`}
     >
+      <pre ref={skinRef} style={{ ...base, color, opacity }} />
       <pre
-        ref={pre}
+        ref={snakeRef}
         style={{
-          margin: 0,
-          color,
-          opacity,
-          fontSize: `${cell}px`,
-          lineHeight: 1,
-          fontFamily:
-            'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
-          whiteSpace: "pre",
-          letterSpacing: 0,
-          mixBlendMode: tone === "dark" ? "screen" : "multiply",
+          ...base,
+          position: "absolute",
+          inset: 0,
+          color: snakeColor ?? color,
+          opacity: snakeOpacity ?? Math.min(1, opacity * 2.6),
         }}
       />
     </div>

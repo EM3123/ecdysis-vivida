@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, FlaskConical, Heart } from "lucide-react";
 import AsciiSkin from "../components/AsciiSkin.jsx";
 import Band from "../components/Band.jsx";
+import MotionToggle from "../components/MotionToggle.jsx";
 import { SPECIES } from "../components/species.js";
 
 // The 10-second page.
@@ -30,9 +31,20 @@ const DOORS = [
 export default function Landing() {
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-bone-100 font-serif text-ink-800 selection:bg-gold-600/40">
-      <AsciiSkin color="#57527a" opacity={0.14} cell={11} />
+      <AsciiSkin
+        color="#57527a"
+        opacity={0.12}
+        snakeColor="#2bb5a0"
+        snakeOpacity={0.5}
+        snakes={4}
+        cell={11}
+      />
 
-      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 py-16">
+      <div className="relative mx-auto flex w-full max-w-5xl justify-end px-6 pt-6 font-sans">
+        <MotionToggle />
+      </div>
+
+      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 pb-16">
         <div className="grid items-center gap-12 md:grid-cols-[1.25fr_auto]">
           <div className="space-y-7">
             <motion.div

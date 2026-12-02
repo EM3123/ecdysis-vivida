@@ -38,6 +38,12 @@
       rel="stylesheet"
     />
   </head>
+  <script>
+      try {
+        if (localStorage.getItem("vivida:motion") === "off")
+          document.documentElement.dataset.motion = "off";
+      } catch (e) {}
+    </script>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

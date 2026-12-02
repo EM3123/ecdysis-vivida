@@ -74,7 +74,14 @@ export default function Investors() {
 
       <section className="relative overflow-hidden px-6 pt-32 pb-16">
         {/* Paper grain only. The financial tables below stay undecorated. */}
-        <AsciiSkin color="#57527a" opacity={0.11} cell={11} />
+        <AsciiSkin
+          color="#57527a"
+          opacity={0.09}
+          snakeColor="#57527a"
+          snakeOpacity={0.3}
+          snakes={2}
+          cell={11}
+        />
         <div className="relative mx-auto max-w-4xl space-y-6">
           <span className="font-sans text-sm tracking-widest text-ash-600 uppercase">
             Investor brief

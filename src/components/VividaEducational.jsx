@@ -14,6 +14,7 @@ import {
 import AsciiSkin from "./AsciiSkin.jsx";
 import Band from "./Band.jsx";
 import ContentsMenu from "./ContentsMenu.jsx";
+import MotionToggle from "./MotionToggle.jsx";
 import DotGrid from "./DotGrid.jsx";
 import ParadoxDiagram from "./ParadoxDiagram.jsx";
 import PresentBiasChart from "./PresentBiasChart.jsx";
@@ -225,6 +226,7 @@ export default function VividaEducational() {
               >
                 The band
               </Link>
+              <MotionToggle />
               <ContentsMenu active={activeSection} onJump={jumpTo} />
             </div>
           </div>
@@ -239,7 +241,14 @@ export default function VividaEducational() {
             style={{ y: skinY }}
             className="pointer-events-none absolute inset-x-0 -top-20 h-[140%]"
           >
-            <AsciiSkin color="#57527a" opacity={0.14} cell={11} />
+            <AsciiSkin
+              color="#57527a"
+              opacity={0.12}
+              snakeColor="#2bb5a0"
+              snakeOpacity={0.5}
+              snakes={4}
+              cell={11}
+            />
           </motion.div>
 
           <div className="relative mx-auto grid max-w-4xl gap-12 md:grid-cols-[1fr_auto] md:items-center">
@@ -536,7 +545,14 @@ export default function VividaEducational() {
           id="band"
           className="relative overflow-hidden border-y border-bone-200 bg-bone-50 px-6 py-28"
         >
-          <AsciiSkin color="#57527a" opacity={0.12} cell={11} />
+          <AsciiSkin
+            color="#57527a"
+            opacity={0.1}
+            snakeColor="#4257f5"
+            snakeOpacity={0.4}
+            snakes={3}
+            cell={11}
+          />
           <div className="relative mx-auto max-w-4xl space-y-14">
             <Reveal variants={revealSlow}>
               <SectionLabel>V. The band</SectionLabel>
@@ -611,7 +627,10 @@ export default function VividaEducational() {
               <div className="relative overflow-hidden bg-ink-800 p-8 font-sans">
                 <AsciiSkin
                   color="#ffc940"
-                  opacity={0.26}
+                  opacity={0.18}
+                  snakeColor="#ffc940"
+                  snakeOpacity={0.7}
+                  snakes={2}
                   cell={10}
                   tone="dark"
                 />
@@ -780,7 +799,15 @@ export default function VividaEducational() {
         </section>
 
         <footer className="relative overflow-hidden bg-ink-900 px-6 py-14 text-center font-sans">
-          <AsciiSkin color="#ffc940" opacity={0.22} cell={10} tone="dark" />
+          <AsciiSkin
+            color="#ffc940"
+            opacity={0.16}
+            snakeColor="#ffc940"
+            snakeOpacity={0.65}
+            snakes={2}
+            cell={10}
+            tone="dark"
+          />
           <div className="relative space-y-4">
             <p className="font-serif text-2xl font-light text-white">
               Every band sold gives one.

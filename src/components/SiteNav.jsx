@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
+import MotionToggle from "./MotionToggle.jsx";
 
 // Shared top bar. The investor route is deliberately absent — it is unlisted,
 // reachable only by direct link.
@@ -38,6 +39,7 @@ export default function SiteNav({ right = null }) {
               {l.label}
             </Link>
           ))}
+          <MotionToggle />
           {right}
         </div>
       </div>
