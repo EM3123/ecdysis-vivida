@@ -8,8 +8,8 @@ import { money } from "../data/financials.js";
 const W = 680;
 const H = 260;
 const PAD = { t: 26, r: 18, b: 34, l: 64 };
-const INK = "#151513";
-const CORAL = "#d2533a";
+const INK = "#1c1a3a";
+const CORAL = "#ff6a4d";
 
 export default function RunwayChart({ model }) {
   if (!model.ready) {

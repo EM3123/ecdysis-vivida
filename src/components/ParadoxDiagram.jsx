@@ -21,19 +21,19 @@ const LOOP_PATH = `M ${FIRST} ${MID_Y} L ${LAST} ${MID_Y} L ${LAST} ${NODE_Y + N
 const OPEN_PATH = `M ${FIRST} ${MID_Y} L ${LAST} ${MID_Y}`;
 
 const LOOP_STAGES = [
-  { title: "Diagnosis", a: "a condition a responder", b: "has to know about" },
-  { title: "ID acquired", a: "a clinical object,", b: "bought once" },
-  { title: "Disclosure", a: "the wrist announces", b: "the diagnosis" },
-  { title: "Social cost", a: "paid daily,", b: "in the present" },
-  { title: "Non-wear", a: "the information is", b: "absent on the day" },
+  { title: "Diagnosis", a: "a child who cannot", b: "say who they are" },
+  { title: "ID bought", a: "engraved steel", b: "on a woven strap" },
+  { title: "It irritates", a: "the seam and the edge", b: "are intolerable" },
+  { title: "Taken off", a: "within the hour,", b: "and not put back" },
+  { title: "Not there", a: "on the day they", b: "actually wander" },
 ];
 
 const OPEN_STAGES = [
-  { title: "Diagnosis", a: "a condition a responder", b: "has to know about" },
-  { title: "Band chosen", a: "picked the way an", b: "accessory is picked" },
-  { title: "No disclosure", a: "reads as jewelry,", b: "not as equipment" },
-  { title: "Nothing to pay", a: "no cost lands", b: "in the present" },
-  { title: "Worn", a: "the information is", b: "there on the day" },
+  { title: "Diagnosis", a: "a child who cannot", b: "say who they are" },
+  { title: "Band chosen", a: "they pick the", b: "design themselves" },
+  { title: "Soft on skin", a: "silicone, no metal,", b: "nothing to catch" },
+  { title: "Kept on", a: "all day, because", b: "it is theirs" },
+  { title: "There", a: "on the day they", b: "actually wander" },
 ];
 
 export default function ParadoxDiagram() {
@@ -78,7 +78,7 @@ export default function ParadoxDiagram() {
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#9a9486" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#57527a" />
           </marker>
           <marker
             id="pd-arrow-gold"
@@ -89,11 +89,11 @@ export default function ParadoxDiagram() {
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#c6a15b" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6a4d" />
           </marker>
           <radialGradient id="pd-pulse">
-            <stop offset="0%" stopColor="#c6a15b" stopOpacity="1" />
-            <stop offset="100%" stopColor="#c6a15b" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ff6a4d" stopOpacity="1" />
+            <stop offset="100%" stopColor="#ff6a4d" stopOpacity="0" />
           </radialGradient>
           <path id="pd-loop-path" d={LOOP_PATH} />
           <path id="pd-open-path" d={OPEN_PATH} />
@@ -104,7 +104,7 @@ export default function ParadoxDiagram() {
           x={cx(2)}
           y="26"
           textAnchor="middle"
-          className="fill-gold-800 font-sans"
+          className="fill-coral-700 font-sans"
           fontSize="11"
           letterSpacing="1.4"
         >
@@ -114,19 +114,17 @@ export default function ParadoxDiagram() {
           x={cx(2)}
           y="44"
           textAnchor="middle"
-          className="fill-gold-800/75 font-sans"
+          className="fill-coral-700/75 font-sans"
           fontSize="10.5"
         >
-          {open
-            ? "the signal is gone, the payload remains"
-            : "remove the signal, keep the payload"}
+          {open ? "nothing to pull off" : "soft, and chosen by the wearer"}
         </text>
         <line
           x1={cx(2)}
           y1="52"
           x2={cx(2)}
           y2={NODE_Y - 6}
-          stroke="#c6a15b"
+          stroke="#ff6a4d"
           strokeWidth="1.25"
           markerEnd="url(#pd-arrow-gold)"
         />
@@ -142,8 +140,8 @@ export default function ParadoxDiagram() {
                 width={NODE_W}
                 height={NODE_H}
                 rx="4"
-                fill={lit ? "#faf3e2" : "#ffffff"}
-                stroke={lit ? "#c6a15b" : "#ede6d6"}
+                fill={lit ? "#fff1ed" : "#ffffff"}
+                stroke={lit ? "#ff6a4d" : "#f2e7d8"}
                 strokeWidth="1"
               />
               <text
@@ -187,7 +185,7 @@ export default function ParadoxDiagram() {
                   y1={MID_Y}
                   x2={x + NODE_W + GAP - 7}
                   y2={MID_Y}
-                  stroke={open && i >= 1 ? "#c6a15b" : "#9a9486"}
+                  stroke={open && i >= 1 ? "#ff6a4d" : "#57527a"}
                   strokeWidth="1.25"
                   markerEnd={`url(#pd-arrow${open && i >= 1 ? "-gold" : ""})`}
                 />
@@ -201,7 +199,7 @@ export default function ParadoxDiagram() {
           <path
             d={RETURN_ARC}
             fill="none"
-            stroke="#9a9486"
+            stroke="#57527a"
             strokeWidth="1.25"
             strokeDasharray="4 4"
             markerEnd="url(#pd-arrow)"
@@ -231,8 +229,8 @@ export default function ParadoxDiagram() {
           fontSize="11"
         >
           {open
-            ? "Nothing here asks the wearer to try harder. One stage changed, and the chain stopped returning."
-            : "The purchase is never the failure point. The loop closes at the wrist, every morning."}
+            ? "Nothing here asks a child to tolerate more. One stage changed, and the chain stopped returning."
+            : "The purchase is never the failure point. The loop closes in the first hour, on the wrist."}
         </text>
       </svg>
     </div>

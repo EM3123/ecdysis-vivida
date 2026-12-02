@@ -1,4 +1,20 @@
-# Ecdysis / Vivida
+# Vivida
+
+**The medical ID that speaks for them.**
+
+Built to Vivida Pitch 2.0 (Dec 2026). The earlier version of this site argued
+fashion-led adherence for adults with Type 1 diabetes; that thesis is gone. The
+audience is now autistic and nonverbal kids, little kids, and people with
+dementia — and the buyer is the caregiver. Snake designs survive, but as
+something a child picks rather than as collectible drops.
+
+Palette and type come from the deck: Fredoka rounded sans, indigo `#1c1a3a` on
+warm cream `#fef7ee`, with amber, coral, lavender and teal. Token *names* were
+kept from the old system (`bone-*`, `ink-*`, `gold-*`) so the re-skin was one
+file; only the values moved. `gold` is amber now, `bone` is cream.
+
+Product spec changed with it: **silicone, no metal.** The stainless armature and
+the brushed-gold inlay are gone, so nothing in the band has an edge or a seam.
 
 Four routes, built to an attention budget.
 

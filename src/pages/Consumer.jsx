@@ -29,23 +29,23 @@ const Reveal = ({ children, className = "" }) => (
 const FACTS = [
   {
     icon: Zap,
-    title: "Nothing to charge",
-    body: "No battery, no app, no account, no signal. The tag draws power from the phone that reads it, so it works in a basement with no bars and a dead phone of your own.",
+    title: "Nothing to charge, ever",
+    body: "No battery, no app, no account, no signal. The tag takes its power from the phone reading it, so it still works in a car park with no bars and after your own phone has died.",
   },
   {
     icon: Nfc,
-    title: "Built to read with a tap",
-    body: "The band carries an NFC tag so a responder can hold a phone to it and open your emergency information, with no app to install. We're still validating the tap across different phones, which is why the QR code exists.",
+    title: "A stranger taps it",
+    body: "Whoever finds them holds a phone near the band and the information opens. Nothing to install and no account to make, at the one moment nobody has patience for either.",
   },
   {
     icon: QrCode,
-    title: "A camera reads it too",
-    body: "There's a QR code on the inside face, deliberately large. If the tap doesn't work on their handset, any camera resolves it.",
+    title: "Or points a camera",
+    body: "There is a QR code on the inside face, deliberately large. If the tap does not work on their handset, any camera resolves it. We are still measuring the tap across phones, which is exactly why the code is there.",
   },
   {
     icon: ShieldCheck,
-    title: "It stays on the band",
-    body: "Your information is written to the band itself, not to our server. There's no account to breach and nothing of yours for us to sell.",
+    title: "No tracker, no live location",
+    body: "The information sits on the band, not on our server. We cannot see where they are and neither can anyone else, because there is nothing to see. Nothing to breach, and nothing of theirs to sell.",
   },
 ];
 
@@ -88,19 +88,19 @@ export default function Consumer() {
       <SiteNav />
 
       <section className="relative overflow-hidden px-6 pt-32 pb-20">
-        <AsciiSkin color="#9a9486" opacity={0.13} cell={11} />
+        <AsciiSkin color="#57527a" opacity={0.14} cell={11} />
         <div className="relative mx-auto grid max-w-4xl items-center gap-12 md:grid-cols-[1fr_auto]">
           <div className="space-y-6">
             <h1 className="text-4xl leading-[1.1] font-light tracking-tight text-ink-900 md:text-5xl">
-              Wear it because you
+              A band they'll
               <br />
-              <span className="text-gold-800">like how it looks.</span>
+              <span className="text-coral-700">actually keep on.</span>
             </h1>
             <p className="max-w-lg text-lg leading-relaxed text-ash-600">
-              The life-saving part is the part you forget about. A stainless
-              armature bends to your wrist and holds. Matte silicone, snakeskin
-              texture, one line of brushed gold. It reads as jewelry to everyone
-              except the person who needs to read it.
+              Soft silicone, no metal, nothing to irritate skin that is already
+              sensitive to everything. They pick the snake design themselves,
+              which is most of why it stays on. If they are ever found without
+              you, any phone reads their name, their condition and your number.
             </p>
           </div>
           <motion.div
@@ -119,11 +119,12 @@ export default function Consumer() {
         <div className="mx-auto max-w-4xl space-y-10">
           <Reveal>
             <h2 className="text-3xl leading-snug font-light text-ink-900">
-              Five species. Pick yours.
+              Five designs. They pick.
             </h2>
             <p className="mt-4 max-w-xl leading-relaxed text-ash-600">
-              Each colorway is a release, not a stock option on a shelf. Black
-              Mamba leads, Coral Snake is numbered and limited.
+              This is not decoration. A band a child chose is a band a child
+              keeps on, and keeping it on is the entire point. Hand them the
+              five and let them decide.
             </p>
           </Reveal>
 
@@ -171,7 +172,7 @@ export default function Consumer() {
         <div className="mx-auto max-w-4xl space-y-10">
           <Reveal>
             <h2 className="text-3xl leading-snug font-light text-ink-900">
-              How a stranger gets your information.
+              How a stranger reaches you.
             </h2>
           </Reveal>
           <motion.div
@@ -304,15 +305,15 @@ export default function Consumer() {
 
       {/* The waitlist. Its conversion rate is the evidence the venture is missing. */}
       <section className="relative overflow-hidden bg-ink-800 px-6 py-24 text-bone-100">
-        <AsciiSkin color="#c6a15b" opacity={0.34} cell={11} tone="dark" />
+        <AsciiSkin color="#ffc940" opacity={0.34} cell={11} tone="dark" />
         <div className="relative mx-auto max-w-2xl space-y-7 text-center">
           <h2 className="text-3xl leading-snug font-light text-white md:text-4xl">
-            Be told when Black Mamba drops.
+            Tell me when the first run ships.
           </h2>
           <p className="leading-relaxed text-bone-100/70">
-            Not ready to put down a deposit? Join the list instead. We're
-            building the first production run, and the people on this list hear
-            first — and tell us which species to make more of.
+            Not ready to put money down? Join the list instead. We are building
+            the first run now, and the people on this list hear first — and tell
+            us which designs to make more of.
           </p>
 
           {state === "done" ? (
@@ -362,14 +363,14 @@ export default function Consumer() {
 
       <footer className="bg-ink-900 px-6 py-12 text-center font-sans">
         <p className="text-xs tracking-widest text-gold-600 uppercase">
-          Ecdysis / Vivida
+          Vivida / Carnegie Mellon
         </p>
         <p className="mx-auto mt-4 max-w-lg text-[10px] leading-relaxed text-ash-400">
-          Vivida is a durable wearable that stores user-entered emergency
-          information locally and makes it available through NFC or QR. It is a
-          passive consumer information carrier. It does not diagnose, treat,
-          monitor or manage any medical condition, it transmits nothing, and it
-          makes no FDA clearance claim. Formal regulatory review comes before
+          Vivida stores caregiver-entered emergency information on the band and
+          makes it available through NFC or QR. It is a passive information
+          carrier. It does not diagnose, treat, monitor or manage any condition,
+          it transmits nothing, it does not track location, and it makes no FDA
+          clearance claim. Formal regulatory review comes before
           commercialization.
         </p>
       </footer>

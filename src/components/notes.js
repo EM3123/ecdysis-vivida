@@ -1,60 +1,81 @@
-// Every empirical claim on the page is registered here and rendered into the Notes
-// section. Sources match the Vivida pitch deck. `status: 'pending'` renders a visible
-// marker so an unsourced figure cannot ship by accident.
+// Every empirical claim on the site is registered here and rendered into the
+// Notes section. Sources are the ones cited in Vivida Pitch 2.0.
+// `status: 'pending'` renders a visible marker so an unsourced figure cannot
+// ship by accident.
 export const NOTES = [
   {
     id: 1,
     claim:
-      "58% of adults with Type 1 diabetes in a 2025 North American registry said they do not wear a medical ID.",
+      "Roughly 1 in 2 autistic children attempt to wander or elope from a safe setting.",
     source:
-      "Messier et al., Diabetes Care 48(5), 2025. BETTER registry, n = 2,302 adults with Type 1 diabetes, Quebec; 41.6% reported wearing a medical ID.",
+      "Anderson et al., Pediatrics, 2012. 49% attempted to elope after age 4.",
     status: "cited",
   },
   {
     id: 2,
     claim:
-      "Roughly 5% of young Australians with Type 1 diabetes held an active medical-ID subscription, and 1.8% of those subscribers carried engraved emergency instructions.",
+      "Among autistic children who went missing, 65% had a close call with traffic and 24% with drowning.",
     source:
-      "Heath, Torpy & Rushworth, Endocrine 79(1), 2023. National MedicAlert Australia data, ages 0 to 24.",
+      "Anderson et al., Pediatrics, 2012. Close calls among children who went missing.",
     status: "cited",
   },
   {
     id: 3,
     claim:
-      "Non-wear is linked to identity concerns rather than to cost or availability, including among wearers who feel a continuous glucose monitor already communicates the condition.",
+      "Most of these children wear no identification at all: 24% of caregivers use an ID bracelet or shoe tag, 7% MedicAlert, 6% a GPS tracker.",
     source:
-      "Messier et al., Diabetes Care 48(5), 2025. The BETTER registry authors draw this link directly.",
+      "Andersen et al., Journal of Autism and Developmental Disorders, 2020. Caregivers of autistic children.",
     status: "cited",
   },
   {
     id: 4,
-    claim:
-      "People discount delayed benefits steeply against immediate costs, and re-make the same decision differently each time it comes around.",
-    source:
-      "Laibson, Quarterly Journal of Economics 112(2), 1997. O’Donoghue & Rabin, American Economic Review 89(1), 1999.",
+    claim: "7.4 million Americans aged 65 and over live with Alzheimer's.",
+    source: "Alzheimer's Association, 2026 Facts and Figures.",
     status: "cited",
   },
   {
     id: 5,
     claim:
-      "A nudge alters the choice architecture without forbidding any option or meaningfully changing economic incentives.",
-    source: "Thaler & Sunstein, Nudge, 2008. The definition is theirs.",
+      "In a study of 325 people with dementia who went missing, about 30% were found dead.",
+    source:
+      "Rowe et al., BMC Geriatrics, 2011. Sample drawn from news reports, so it over-represents severe outcomes.",
     status: "cited",
   },
   {
     id: 6,
     claim:
-      "The buyer and the wearer are frequently different people, most sharply in the pediatric allergy segment.",
-    source:
-      "Ecdysis segment analysis. Discovery interviews across allergy, Type 1, epilepsy and EMS are scheduled but not yet run.",
-    status: "pending",
+      "Visible assistive and medical devices mark the wearer as different, and people refuse them for that reason.",
+    source: "Shinohara and Wobbrock, Proceedings of CHI, 2011.",
+    status: "cited",
   },
   {
     id: 7,
+    claim: "1 in 31 eight-year-olds in the United States has autism.",
+    source: "CDC, MMWR, 2025, reporting 2022 data.",
+    status: "cited",
+  },
+  {
+    id: 8,
     claim:
-      "NFC read behavior varies by handset and operating system, which is why the QR fallback stays visually prominent.",
+      "Children with sensory sensitivities and people with dementia remove what bothers their skin.",
     source:
-      "Ecdysis internal device testing. Stage-2 works-like prototype; tap success rate, time-to-information and read consistency after bend, sweat and abrasion are still to be measured.",
+      "Vivida caregiver survey, in progress. 30+ interviews completed; the survey through partner groups has not yet run.",
+    status: "pending",
+  },
+  {
+    id: 9,
+    claim:
+      "Competitor pricing: MedicAlert $35–75/yr membership, MyID $2.99/mo, Road ID Kidsafe $29.99 plus $19.99/yr.",
+    source:
+      "Company websites (MedicAlert, MyID, Road ID), checked November 2026.",
+    status: "cited",
+  },
+  {
+    id: 10,
+    claim:
+      "NFC read behaviour varies by handset and operating system, which is why the QR fallback stays visually prominent.",
+    source:
+      "Vivida internal testing. Rev A 3D model, two-part mold and an NFC read-test rig exist; tap success rate and time-to-information are still to be measured.",
     status: "internal",
   },
 ];

@@ -58,7 +58,7 @@ export function ScaleField({
 
 /**
  * A colorway swatch: the species color, scaled skin over it, and the single
- * brushed-gold accent line that runs the length of every band.
+ * moulded relief line that runs the length of every band.
  */
 export function ScaleSwatch({
   id,
@@ -96,7 +96,7 @@ export function ScaleSwatch({
 /** A hairline of scales, used as a section rule. */
 export function ScaleRule({
   id,
-  color = "#9a9486",
+  color = "#57527a",
   opacity = 0.7,
   className = "",
 }) {

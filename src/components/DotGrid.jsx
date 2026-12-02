@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
-// Every 100 adults with Type 1 diabetes in the BETTER registry. 58 do not wear a
-// medical ID. The unit is a person, so the dots arrive one at a time.
+// Every 100 autistic children. 24 wear an ID bracelet or shoe tag; the other 76
+// wear nothing at all. The unit is a child, so the dots arrive one at a time.
 
 const COLS = 10;
 const ROWS = 10;
@@ -13,9 +13,9 @@ const CELLS = Array.from({ length: COLS * ROWS }, (_, i) => ({
   i,
   x: PAD + (i % COLS) * GAP,
   y: PAD + Math.floor(i / COLS) * GAP,
-  // The 42 who do wear one are seeded across the grid rather than blocked at the
+  // The 24 who do wear one are seeded across the grid rather than blocked at the
   // end, so the eye reads a scatter of coverage instead of a bar on its side.
-  wears: (i * 7) % 100 < 42,
+  wears: (i * 7) % 100 < 24,
 }));
 
 const dot = {
@@ -33,7 +33,7 @@ export default function DotGrid() {
         viewBox={`0 0 ${w} ${h}`}
         className="w-full max-w-[280px]"
         role="img"
-        aria-label="A grid of one hundred dots. Fifty-eight are filled, representing adults with Type 1 diabetes who do not wear a medical ID. Forty-two are gold rings, representing those who do."
+        aria-label="A grid of one hundred dots representing one hundred autistic children. Seventy-six are filled, representing those who wear no identification at all. Twenty-four are rings, representing those who wear an ID bracelet or shoe tag."
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-60px" }}
@@ -48,7 +48,7 @@ export default function DotGrid() {
             cy={c.y}
             r={RADIUS}
             variants={dot}
-            fill={c.wears ? "none" : "#151513"}
+            fill={c.wears ? "none" : "#1c1a3a"}
             stroke={c.wears ? "#7a6436" : "none"}
             strokeWidth={c.wears ? 2 : 0}
           />
@@ -58,9 +58,9 @@ export default function DotGrid() {
       <figcaption className="flex flex-wrap gap-x-6 gap-y-2 font-sans text-xs text-ash-600">
         <span className="flex items-center gap-2">
           <svg width="14" height="14" aria-hidden="true">
-            <circle cx="7" cy="7" r="6" fill="#151513" />
+            <circle cx="7" cy="7" r="6" fill="#1c1a3a" />
           </svg>
-          58 do not wear one
+          76 wear nothing at all
         </span>
         <span className="flex items-center gap-2">
           <svg width="14" height="14" aria-hidden="true">
@@ -69,11 +69,11 @@ export default function DotGrid() {
               cy="7"
               r="5"
               fill="none"
-              stroke="#7a6436"
+              stroke="#c23a22"
               strokeWidth="2"
             />
           </svg>
-          42 do
+          24 wear an ID
         </span>
       </figcaption>
     </figure>

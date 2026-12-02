@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { motion } from "framer-motion";
 import { ScalePattern } from "./SnakeSkin.jsx";
 
@@ -36,7 +37,11 @@ function mix(hex, toward, amount) {
 }
 
 export default function Band({ species, className = "", showCue = true }) {
-  const { key, color, texture, textureOpacity } = species;
+  const { color, texture, textureOpacity } = species;
+  // Per-INSTANCE, not per-species: two bands showing the same design would
+  // otherwise emit the same gradient, pattern and filter ids, and the second
+  // one's url(#...) references would resolve to the first one's defs.
+  const key = useId().replace(/:/g, "");
   const light = mix(color, "#ffffff", 0.28);
   const dark = mix(color, "#000000", 0.42);
 
@@ -45,7 +50,7 @@ export default function Band({ species, className = "", showCue = true }) {
       viewBox="0 0 260 260"
       className={`h-auto w-full ${className}`}
       role="img"
-      aria-label={`The Vivida band in the ${species.name} colorway: an open, clasp-free band with a snakeskin texture and a single brushed-gold accent line.`}
+      aria-label={`The Vivida band in the ${species.name} design: a soft, clasp-free silicone band with a scaled texture and a visible medical cue.`}
     >
       <defs>
         <linearGradient id={`band-sheen-${key}`} x1="0" y1="0" x2="0.7" y2="1">
@@ -70,7 +75,7 @@ export default function Band({ species, className = "", showCue = true }) {
             dx="0"
             dy="5"
             stdDeviation="7"
-            floodColor="#2e2b25"
+            floodColor="#1c1a3a"
             floodOpacity="0.22"
           />
         </filter>
@@ -95,11 +100,11 @@ export default function Band({ species, className = "", showCue = true }) {
           strokeWidth={W}
           strokeLinecap="round"
         />
-        {/* The single brushed-gold line that runs every band. */}
+        {/* A moulded relief line, not a metal inlay: the spec is silicone, no metal. */}
         <path
           d={ACCENT}
           fill="none"
-          stroke="#c6a15b"
+          stroke={texture}
           strokeWidth="2.5"
           strokeLinecap="round"
           opacity="0.95"
@@ -113,13 +118,13 @@ export default function Band({ species, className = "", showCue = true }) {
             cx={CX}
             cy={CY + R}
             r="11"
-            fill="#fbf8f1"
-            stroke="#c6a15b"
+            fill="#fffdf8"
+            stroke="#ff6a4d"
             strokeWidth="1.5"
           />
           <path
             d={`M ${CX - 5} ${CY + R} h 10 M ${CX} ${CY + R - 5} v 10`}
-            stroke="#7a6436"
+            stroke="#c23a22"
             strokeWidth="2"
             strokeLinecap="round"
           />

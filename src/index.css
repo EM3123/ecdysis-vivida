@@ -1,44 +1,52 @@
 @import "tailwindcss";
 
-/* Palette lifted from the Vivida pitch deck so the page and the deck read as one system. */
+/* Palette and type from Vivida Pitch 2.0. Token NAMES are unchanged from the
+   previous system so every existing class reference re-skins at once; only the
+   values moved. Where a name now reads oddly (gold is amber, bone is cream) the
+   comment says so rather than touching several hundred call sites. */
 @theme {
-  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  /* Fredoka is the deck's face: rounded, warm, legible to a worried parent.
+     Inter carries long body copy, where Fredoka gets tiring below 16px. */
+  --font-serif: "Fredoka", ui-rounded, "Segoe UI", system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* Paper */
-  --color-bone-50: #fbf8f1;
-  --color-bone-100: #efe9dc;
-  --color-bone-200: #ede6d6;
+  /* Paper (was bone) */
+  --color-bone-50: #fffdf8;
+  --color-bone-100: #fef7ee;
+  --color-bone-200: #f2e7d8;
 
-  /* Ink */
-  --color-ink-900: #0b0b0a;
-  --color-ink-800: #151513;
-  --color-ink-700: #1b1a17;
-  --color-ink-600: #2e2b25;
+  /* Ink is now the deck's deep indigo, not a warm near-black */
+  --color-ink-900: #14122c;
+  --color-ink-800: #1c1a3a;
+  --color-ink-700: #2a2652;
+  --color-ink-600: #3a3566;
 
-  /* Warm greys. ash-400 is the deck's #9a9486: it clears AA on ink but only
-     reaches 3:1 on paper, so on light backgrounds it is display-size only. */
-  --color-ash-600: #5e5a51;
-  --color-ash-500: #7d786c;
-  --color-ash-400: #9a9486;
+  /* Secondary type is plum. ash-400 is the pale lavender: DARK backgrounds only. */
+  --color-ash-600: #57527a;
+  --color-ash-500: #6f6a93;
+  --color-ash-400: #c9c4e6;
 
-  /* Brushed gold. 600 on dark, 800 on light — 600 does not clear AA on bone. */
-  --color-gold-600: #c6a15b;
-  --color-gold-800: #7a6436;
+  /* "gold" is now the deck's amber. 600 on ink, 800 on cream. */
+  --color-gold-600: #ffc940;
+  --color-gold-800: #8a5f00;
 
-  /* Colorway drops, one per snake species */
-  --color-mamba: #0b0b0a;
-  --color-komodo: #5e6b3a;
-  --color-boa: #1f6b4a;
-  --color-leucistic: #efe9dc;
-  --color-coral: #d2533a;
-  /* Text-safe coral: the base reaches only 3.9:1 on bone. */
-  --color-coral-700: #a83b25;
+  /* Accents. The bright steps are fills and marks; the 700s are text-safe. */
+  --color-coral: #ff6a4d;
+  --color-coral-700: #c23a22;
+  --color-teal: #2bb5a0;
+  --color-teal-700: #1a7d6e;
+  --color-amber-soft: #fed468;
+
+  /* Colorway swatches — the snake designs kids pick themselves */
+  --color-mamba: #1c1a3a;
+  --color-komodo: #2bb5a0;
+  --color-boa: #4257f5;
+  --color-leucistic: #fed468;
+  --color-coralsnake: #ff6a4d;
 }
 
 html {
   scroll-behavior: smooth;
-  /* Clears the fixed nav for every jump, including the footnote anchors. */
   scroll-padding-top: 5.5rem;
 }
 
@@ -46,8 +54,4 @@ html {
   html {
     scroll-behavior: auto;
   }
-}
-
-.font-serif {
-  font-variant-ligatures: common-ligatures;
 }

@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 // reachable only by direct link.
 const LINKS = [
   { to: "/consumer", label: "The band" },
-  { to: "/research", label: "Research" },
+  { to: "/research", label: "Evidence" },
 ];
 
 export default function SiteNav({ right = null }) {
@@ -15,10 +15,12 @@ export default function SiteNav({ right = null }) {
       <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-6 font-sans">
         <Link to="/" className="flex items-center gap-3">
           <span className="text-sm font-semibold tracking-widest uppercase">
-            Ecdysis
+            Vivida
           </span>
           <span className="text-gold-800">/</span>
-          <span className="text-sm tracking-wide text-ash-600">Vivida</span>
+          <span className="text-sm tracking-wide text-ash-600">
+            Carnegie Mellon
+          </span>
         </Link>
 
         <div className="flex items-center gap-5">

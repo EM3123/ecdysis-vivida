@@ -24,7 +24,7 @@ const HYSTERESIS = 0.055; // a cell must clear this margin before its glyph chan
 
 export default function AsciiSkin({
   className = "",
-  color = "#9a9486",
+  color = "#57527a",
   opacity = 0.34,
   cell = 10,
   speed = 0.035,

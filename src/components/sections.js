@@ -1,13 +1,12 @@
-// The jump targets, in document order. The id is the section's DOM id; the label
-// is what the rail and the contents panel show.
+// The jump targets, in document order. The id is the section's DOM id.
 export const SECTIONS = [
   { id: "top", label: "Opening", numeral: "" },
-  { id: "medical-reality", label: "The Medical Reality", numeral: "I" },
-  { id: "paradox", label: "The Paradox", numeral: "II" },
-  { id: "friction", label: "Cognitive Friction", numeral: "III" },
-  { id: "nudge", label: "The Nudge", numeral: "IV" },
-  { id: "species", label: "Five Species", numeral: "V" },
-  { id: "read-path", label: "The Read Path", numeral: "VI" },
-  { id: "falsify", label: "What Would Falsify This", numeral: "VII" },
+  { id: "wandering", label: "Wandering", numeral: "I" },
+  { id: "dementia", label: "It doesn't stop with kids", numeral: "II" },
+  { id: "comes-off", label: "Why IDs come off", numeral: "III" },
+  { id: "loop", label: "The loop it creates", numeral: "IV" },
+  { id: "band", label: "The band", numeral: "V" },
+  { id: "how", label: "How it works", numeral: "VI" },
+  { id: "falsify", label: "What would falsify this", numeral: "VII" },
   { id: "notes", label: "Notes & Sources", numeral: "" },
 ];

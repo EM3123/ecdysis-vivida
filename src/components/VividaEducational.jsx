@@ -1,19 +1,17 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import AsciiSkin from "./AsciiSkin.jsx";
 import { MotionConfig, motion, useScroll, useTransform } from "framer-motion";
 import {
   Activity,
-  Brain,
-  EyeOff,
-  Fingerprint,
+  Hand,
   Nfc,
+  PhoneOff,
   QrCode,
   ShieldAlert,
-  Sparkles,
   TriangleAlert,
-  Users,
+  EyeOff,
 } from "lucide-react";
+import AsciiSkin from "./AsciiSkin.jsx";
 import Band from "./Band.jsx";
 import ContentsMenu from "./ContentsMenu.jsx";
 import DotGrid from "./DotGrid.jsx";
@@ -23,12 +21,11 @@ import ScrollProgress from "./ScrollProgress.jsx";
 import SectionRail from "./SectionRail.jsx";
 import { ScaleRule } from "./SnakeSkin.jsx";
 import { SECTIONS } from "./sections.js";
-import { useActiveSection } from "./useActiveSection.js";
 import { SPECIES } from "./species.js";
 import { NOTES } from "./notes.js";
+import { useActiveSection } from "./useActiveSection.js";
 import { VIEWPORT, draw, item, reveal, revealSlow, stagger } from "./motion.js";
 
-/** A block arriving on scroll. */
 const Reveal = ({ children, variants = reveal, className = "" }) => (
   <motion.div
     className={className}
@@ -41,7 +38,6 @@ const Reveal = ({ children, variants = reveal, className = "" }) => (
   </motion.div>
 );
 
-/** A list whose children arrive in sequence. */
 const Stagger = ({ children, gap = 0.08, delay = 0, className = "", as }) => {
   const Tag = as ? motion[as] : motion.div;
   return (
@@ -57,7 +53,6 @@ const Stagger = ({ children, gap = 0.08, delay = 0, className = "", as }) => {
   );
 };
 
-// Superscript reference into the Notes section at the foot of the page.
 const Ref = ({ n, tone = "light" }) => (
   <a
     href={`#note-${n}`}
@@ -80,97 +75,98 @@ const SectionLabel = ({ children, tone = "light" }) => (
   </h2>
 );
 
+// Pitch 2.0, slide 5: an ID only works if it stays on, and there are three
+// reasons it comes off. None of them is that the caregiver misunderstood.
 const MECHANISMS = {
-  cognitive: {
-    label: "Present bias",
-    icon: Brain,
+  sensory: {
+    label: "It feels wrong",
+    icon: Hand,
     finding:
-      "A medical ID charges its cost today and pays its benefit on an unscheduled day that may never arrive.",
+      "A child with sensory sensitivities will remove anything that bothers their skin, and so will a person with dementia.",
     mechanism:
-      "Intertemporal choice research holds that people discount delayed outcomes steeply, and more steeply still when the outcome is only probable. The wearer accepts a certain, repeated cost this morning against an uncertain benefit at an unknown future date, which is close to the worst possible shape a decision can take.",
+      "This is not a preference that can be argued with. Texture, seams, weight and a hard edge against the wrist are experienced as intolerable rather than as mildly annoying, and the response is to take the thing off. An engraved steel plate on a woven strap is close to the worst possible object to hand someone in that position.",
     consequence:
-      "The decision is not made once at purchase. It is re-made every morning at the dresser, and each morning the immediate cost is vivid while the emergency stays abstract.",
+      "The band is removed in the first hour and never goes back on. The purchase already happened, so the sale looks fine and the protection does not exist.",
     implication:
-      "Drive the present cost below zero. If putting the band on is something the wearer wanted to do anyway, discounting stops binding.",
-    ref: 4,
-    figure: PresentBiasChart,
+      "Make the object soft. Silicone, no metal, no seam, nothing with an edge. This is the reason the spec says no metal rather than better metal.",
+    ref: 8,
   },
-  social: {
-    label: "The social cost",
+  stigma: {
+    label: "It looks medical",
     icon: EyeOff,
     finding:
-      "A conventional medical ID is a disclosure device worn on the most visible surface of the body.",
+      "Visible assistive and medical devices mark the wearer as different, and people refuse them for exactly that reason.",
     mechanism:
-      "The engraved caduceus and the red rod are legible to everyone in the room, not only to responders. Wearing one converts a private diagnosis into a standing public announcement, renewed in every interaction the wearer has that day.",
+      "Shinohara and Wobbrock found that the social meaning of an assistive device drives adoption more than its function does. A medical ID is read by everyone in the room, not only by a responder, and it announces a diagnosis before the wearer has said anything.",
     consequence:
-      "The wearer absorbs a small tax in first impressions, in questions they did not invite, in being read as a patient before being read as a person.",
+      "Older kids in particular will not wear something that marks them out at school. The object becomes a thing done to them rather than a thing they own.",
     implication:
-      "Decouple legibility from visibility. The payload stays fully accessible to a responder while the object says nothing to a stranger across a table.",
-  },
-  identity: {
-    label: "Identity incongruence",
-    icon: Fingerprint,
-    finding:
-      "Non-wear clusters around identity concerns rather than around price or availability.",
-    mechanism:
-      "Adherence to a visible medical device depends less on whether the wearer understands the risk than on whether the object fits the person they take themselves to be. The BETTER registry authors also found wearers who felt a continuous glucose monitor already said what needed saying.",
-    consequence:
-      "Education does not close this gap. Someone who can recite the statistics, and who has already paid for the ID, still leaves it in the drawer.",
-    implication:
-      "Let the object make a claim about the wearer that the wearer wants made. Adherence then follows from vanity rather than from discipline.",
-    ref: 3,
-  },
-  agency: {
-    label: "Split incentives",
-    icon: Users,
-    finding:
-      "A parent pays for the coverage, and a seventeen-year-old decides whether the band ever leaves the dresser.",
-    mechanism:
-      "In the pediatric allergy and Type 1 segments the buyer and the wearer are different people with different objectives. The buyer optimizes for protection and the wearer optimizes for how the object makes them look, and only the wearer controls the outcome.",
-    consequence:
-      "The category can post healthy sales while wear rates stay flat, because the transaction closes with someone who is not the one getting dressed.",
-    implication:
-      "Design for the person who did not pay. A band bought by a parent has to survive the judgment of a teenager before it protects anyone.",
+      "Let them choose the design. A band a child picked is theirs; a band they were issued is a label. That difference is most of the adherence.",
     ref: 6,
+  },
+  phone: {
+    label: "A phone isn't there",
+    icon: PhoneOff,
+    finding:
+      "A toddler does not carry a phone, and neither does a person with dementia who has walked out of the house.",
+    mechanism:
+      "Every app-based and tracker-based answer assumes a charged, carried, unlocked device on the person who is lost. For this population that assumption fails in the normal case rather than the edge case, and a tracker with a flat battery is indistinguishable from no tracker.",
+    consequence:
+      "The category's digital answers protect the people least likely to need them, and miss the people most likely to wander.",
+    implication:
+      "Put the information on the body, in something passive. No battery to go flat, no account to lapse, no signal to lose.",
   },
 };
 
 const TAB_ORDER = Object.keys(MECHANISMS);
 const SECTION_IDS = SECTIONS.map((s) => s.id);
 
-const LEVERS = [
+// Pitch 2.0, slide 7.
+const STEPS = [
   {
-    title: "Desirability replaces instruction",
-    body: "The category has spent seventy years on education and clinical instruction, both of which address a wearer who already knows the risk. Vivida asks nobody to wear a medical ID. It asks them to pick an accessory, and the medical function rides along on a decision they were making anyway.",
+    n: "1",
+    title: "Set it up",
+    body: "A caregiver writes the name, the condition and who to call. It is written to the band itself, not to an account on our server.",
   },
   {
-    title: "Choice replaces issue",
-    body: "Five species instead of one part number. An object a wearer selected is a different object from one they were issued, because selecting it makes it an expression of taste rather than a consequence of diagnosis. Whether that difference shows up in days worn is exactly what the wear test measures.",
+    n: "2",
+    title: "Wear it",
+    body: "Soft silicone, no metal, in a design they picked. Comfortable enough to stay on all day, which is the only test that matters.",
   },
   {
-    title: "Scarcity replaces ad spend",
-    body: "Releasing colorways as numbered drops gives the band the status mechanics of a watch or a sneaker, and it does the work a marketing budget would otherwise have to buy. This is the same drop cadence our founder ran at CTRL.clo, pointed at a category that has never had a release calendar.",
+    n: "3",
+    title: "Tap or scan",
+    body: "Whoever finds them holds a phone near the band, or points a camera at the QR code inside it. The information opens in seconds with nothing to install.",
+  },
+  {
+    n: "4",
+    title: "Get alerted",
+    body: "Optional, and the only part that costs anything ongoing: the caregiver hears the moment the band is scanned. Still to be tested.",
   },
 ];
 
 const FALSIFIERS = [
-  "Wear rates in a 7 to 14 day diary study come back no higher for the aesthetic band than for a conventional engraved ID. That would mean disclosure was never the binding constraint, and the nudge has nothing to act on.",
-  "Responders in timed testing fail to recognize the band as a medical ID, or reach the payload more slowly than they read an engraving. Discretion would then be bought at the cost of the function it exists to protect.",
-  "Wearers adopt the band, treat it as jewelry, and stop maintaining the payload, so the record on the wrist goes stale. Adherence to the object would not imply adherence to the data.",
+  "Caregivers in the survey say the reason their child goes without an ID is cost or awareness rather than comfort or stigma. The sensory and identity argument would then be the wrong diagnosis, and a cheaper conventional band would do.",
+  "A multi-week wear test shows no higher wear rate for the soft band than for an engraved one. Comfort would not be the binding constraint, and the whole design premise falls.",
+  "Responders in timed testing do not recognise the band as carrying medical information, or reach the payload more slowly than they read an engraving. Discretion would then be bought at the cost of the function.",
+  "Clinics decline to hand bands to families at diagnosis. The give-one channel is the distribution thesis, and without it this is a direct-to-consumer product competing on price with Road ID.",
 ];
 
 export default function VividaEducational() {
-  const [activeTab, setActiveTab] = useState("cognitive");
+  const [activeTab, setActiveTab] = useState("sensory");
   const [colorway, setColorway] = useState(SPECIES[0].key);
   const heroRef = useRef(null);
 
   const active = MECHANISMS[activeTab];
-  const Figure = active.figure;
   const species = SPECIES.find((s) => s.key === colorway) ?? SPECIES[0];
   const activeSection = useActiveSection(SECTION_IDS);
 
-  // scroll-padding-top on <html> keeps the target clear of the fixed nav, and
-  // scroll-behavior is dropped to auto when the reader asks for reduced motion.
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const skinY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+
   const jumpTo = (id) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -181,13 +177,6 @@ export default function VividaEducational() {
       block: "start",
     });
   };
-
-  // The skin drifts as the page moves, at a fraction of the scroll rate.
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const skinY = useTransform(scrollYProgress, [0, 1], [0, 90]);
 
   const onTabKeyDown = (event) => {
     const step =
@@ -214,18 +203,19 @@ export default function VividaEducational() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-bone-50 font-serif text-ink-800 selection:bg-gold-600/30">
+      <div className="min-h-screen bg-bone-100 font-serif text-ink-800 selection:bg-gold-600/40">
         <ScrollProgress />
         <SectionRail active={activeSection} onJump={jumpTo} />
-        <nav className="fixed top-0 z-50 w-full border-b border-bone-200 bg-bone-50/85 backdrop-blur-md">
+
+        <nav className="fixed top-0 z-50 w-full border-b border-bone-200 bg-bone-100/85 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-6 font-sans">
             <Link to="/" className="flex items-center gap-3">
               <span className="text-sm font-semibold tracking-widest uppercase">
-                Ecdysis
+                Vivida
               </span>
               <span className="text-gold-800">/</span>
               <span className="text-sm tracking-wide text-ash-600">
-                Research &amp; Design
+                Evidence
               </span>
             </Link>
             <div className="flex items-center gap-4">
@@ -235,9 +225,6 @@ export default function VividaEducational() {
               >
                 The band
               </Link>
-              <span className="hidden text-xs font-medium tracking-widest text-ash-600 uppercase lg:inline">
-                The Adherence Paradox
-              </span>
               <ContentsMenu active={activeSection} onJump={jumpTo} />
             </div>
           </div>
@@ -252,7 +239,7 @@ export default function VividaEducational() {
             style={{ y: skinY }}
             className="pointer-events-none absolute inset-x-0 -top-20 h-[140%]"
           >
-            <AsciiSkin color="#9a9486" opacity={0.13} cell={11} />
+            <AsciiSkin color="#57527a" opacity={0.14} cell={11} />
           </motion.div>
 
           <div className="relative mx-auto grid max-w-4xl gap-12 md:grid-cols-[1fr_auto] md:items-center">
@@ -261,10 +248,10 @@ export default function VividaEducational() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 1 }}
-                className="inline-flex items-center gap-2 border border-bone-200 bg-bone-100 px-3 py-1 font-sans text-xs tracking-widest text-ink-600 uppercase"
+                className="inline-flex items-center gap-2 border border-bone-200 bg-bone-50 px-3 py-1 font-sans text-xs tracking-widest text-ink-600 uppercase"
               >
                 <Activity size={14} />
-                <span>Case Study</span>
+                <span>The evidence</span>
               </motion.div>
 
               <motion.h1
@@ -273,9 +260,9 @@ export default function VividaEducational() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="text-5xl leading-[1.1] font-light tracking-tight text-ink-900 md:text-6xl"
               >
-                The failure is behavioral.
+                An ID only works
                 <br />
-                <span className="text-ash-500">The object is the cause.</span>
+                <span className="text-ash-500">if it stays on.</span>
               </motion.h1>
 
               <motion.p
@@ -284,11 +271,10 @@ export default function VividaEducational() {
                 transition={{ duration: 0.8, delay: 0.4 }}
                 className="max-w-xl text-xl leading-relaxed text-ash-600"
               >
-                Medical IDs are engineered for a singular moment of crisis, yet
-                they rely entirely on the daily habit of the wearer. When the
-                object itself broadcasts clinical vulnerability, human
-                psychology ensures it is left behind. The fix is not a better
-                argument. It is a better object.
+                The people most likely to wander are the least able to say who
+                they are. Most of them wear nothing, and the reasons are not
+                cost or ignorance. They are comfort, stigma, and the fact that a
+                phone is never where it is needed.
               </motion.p>
 
               <motion.div
@@ -298,11 +284,10 @@ export default function VividaEducational() {
                 transition={{ delay: 0.6 }}
                 className="origin-left"
               >
-                <ScaleRule id="skin-rule-hero" color="#c6a15b" opacity={0.9} />
+                <ScaleRule id="skin-rule-hero" color="#57527a" opacity={0.8} />
               </motion.div>
             </div>
 
-            {/* The object, on the page that is about the object. */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9, rotate: -8 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -319,40 +304,39 @@ export default function VividaEducational() {
         </section>
 
         <section
-          id="medical-reality"
-          className="border-y border-bone-200 bg-white px-6 py-24"
+          id="wandering"
+          className="border-y border-bone-200 bg-bone-50 px-6 py-24"
         >
           <div className="mx-auto max-w-4xl">
             <Reveal>
-              <SectionLabel>I. The Medical Reality</SectionLabel>
+              <SectionLabel>I. Wandering</SectionLabel>
             </Reveal>
 
             <div className="mt-12 grid items-start gap-16 md:grid-cols-2">
               <Reveal>
                 <div className="space-y-6">
                   <p className="text-3xl leading-snug font-light text-ink-900">
-                    Most people who need a medical ID are not wearing one.
+                    About 1 in 2 autistic children try to wander from safety.
                   </p>
                   <p className="text-lg leading-relaxed text-ash-600">
-                    Of 2,302 adults with Type 1 diabetes in a 2025 North
-                    American registry, 58% said they do not wear one.
-                    <Ref n={1} /> Among the young the picture is worse: roughly
-                    5% of young Australians with Type 1 held an active
-                    subscription, and just 1.8% of those subscribers carried
-                    engraved emergency instructions.
-                    <Ref n={2} />
+                    Anderson and colleagues put attempted elopement after age
+                    four at 49%.
+                    <Ref n={1} /> Among the children who actually went missing,
+                    65% had a close call with traffic and 24% with drowning.
+                    <Ref n={2} /> These are not rare outcomes at the tail of a
+                    distribution. They are the ordinary consequence of a child
+                    who cannot be asked where they live.
                   </p>
-                  <div className="border border-bone-200 bg-bone-50 p-6">
-                    <ShieldAlert className="mb-3 text-gold-800" size={22} />
+                  <div className="border border-bone-200 bg-bone-100 p-6">
+                    <ShieldAlert className="mb-3 text-coral-700" size={22} />
                     <h3 className="font-sans text-base font-semibold">
-                      The Intervention Gap
+                      What the finder has to work with
                     </h3>
                     <p className="mt-2 font-sans text-sm leading-relaxed text-ash-600">
-                      A responder arriving at an unresponsive patient has no way
-                      to know whether that patient ever bought an ID. A bare
-                      wrist and an unworn wrist are the same wrist. Every dollar
-                      the category has earned sits on the wrong side of that
-                      gap.
+                      A child who is found and cannot speak gives a stranger
+                      nothing to act on. No name, no condition, no number to
+                      call. The gap is not in the emergency response, it is in
+                      the ten seconds before anyone knows who they are.
                     </p>
                   </div>
                 </div>
@@ -361,55 +345,63 @@ export default function VividaEducational() {
               <Reveal>
                 <div className="space-y-3">
                   <p className="font-sans text-xs tracking-widest text-ash-600 uppercase">
-                    Every 100 adults with Type 1 diabetes
+                    Every 100 autistic children
                   </p>
                   <DotGrid />
+                  <p className="max-w-xs font-sans text-xs leading-relaxed text-ash-600">
+                    24% of caregivers surveyed use an ID bracelet or shoe tag,
+                    7% MedicAlert, 6% a GPS tracker.
+                    <Ref n={3} /> The rest wear nothing.
+                  </p>
                 </div>
               </Reveal>
             </div>
           </div>
         </section>
 
-        <section id="paradox" className="px-6 py-24">
-          <div className="mx-auto max-w-4xl space-y-12">
+        <section id="dementia" className="px-6 py-24">
+          <div className="mx-auto max-w-4xl space-y-10">
             <Reveal>
-              <SectionLabel>II. The Paradox, Stated Plainly</SectionLabel>
+              <SectionLabel>II. It doesn't stop with kids</SectionLabel>
               <h3 className="mt-8 max-w-2xl text-3xl leading-snug font-light text-ink-900">
-                The feature that makes a medical ID useful to a stranger is the
-                same feature that makes it unbearable to the wearer.
+                7.4 million Americans live with Alzheimer's, and many of them
+                wander too.
               </h3>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ash-600">
-                An ID has to be recognizable on sight to work in an emergency,
-                and recognizable on sight means recognizable to everyone, all
-                the time. The category has spent seventy years optimizing the
-                four seconds that matter while ignoring the sixteen waking hours
-                that decide whether those four seconds ever happen.
+                <Ref n={4} /> Rowe and colleagues studied 325 people with
+                dementia who went missing. About 30% were found dead.
+                <Ref n={5} /> Their conclusion was not that the search needed
+                better technology.
               </p>
             </Reveal>
-
             <Reveal>
-              <div className="overflow-x-auto border border-bone-200 bg-white p-6 md:p-10">
-                <div className="min-w-[680px]">
-                  <ParadoxDiagram />
-                </div>
-              </div>
+              <blockquote className="max-w-2xl border-l-2 border-coral pl-6">
+                <p className="text-2xl leading-snug font-light text-ink-900">
+                  "Even a bracelet with essential information would be helpful."
+                </p>
+                <footer className="mt-3 font-sans text-xs text-ash-600">
+                  Rowe et al., BMC Geriatrics, 2011. The sample was drawn from
+                  news reports, which over-represents severe outcomes.
+                </footer>
+              </blockquote>
             </Reveal>
           </div>
         </section>
 
         <section
-          id="friction"
-          className="border-y border-bone-200 bg-white px-6 py-24"
+          id="comes-off"
+          className="border-y border-bone-200 bg-bone-50 px-6 py-24"
         >
           <div className="mx-auto max-w-4xl space-y-12">
             <Reveal>
-              <SectionLabel>III. The Cognitive Friction</SectionLabel>
+              <SectionLabel>III. Why IDs come off</SectionLabel>
               <h3 className="mt-8 max-w-2xl text-3xl leading-snug font-light text-ink-900">
-                Why do people abandon an object designed to save their lives?
+                Three reasons, and not one of them is that the caregiver didn't
+                know.
               </h3>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ash-600">
-                Four mechanisms compound. Not one of them is ignorance, which is
-                why information campaigns have never moved the number.
+                This is why awareness campaigns have never moved the number. The
+                family already bought one.
               </p>
             </Reveal>
 
@@ -417,7 +409,7 @@ export default function VividaEducational() {
               <div className="font-sans">
                 <div
                   role="tablist"
-                  aria-label="Behavioral mechanisms behind medical-ID non-wear"
+                  aria-label="Why medical IDs are removed"
                   className="flex flex-wrap gap-2 border-b border-bone-200 pb-px"
                   onKeyDown={onTabKeyDown}
                 >
@@ -446,7 +438,7 @@ export default function VividaEducational() {
                         {isActive && (
                           <motion.span
                             layoutId="tab-underline"
-                            className="absolute inset-x-0 -bottom-px h-0.5 bg-gold-600"
+                            className="absolute inset-x-0 -bottom-px h-0.5 bg-coral"
                             transition={{
                               type: "spring",
                               stiffness: 420,
@@ -459,9 +451,6 @@ export default function VividaEducational() {
                   })}
                 </div>
 
-                {/* Keyed rather than wrapped in AnimatePresence: a stalled exit
-                    animation would otherwise leave the previous panel under a
-                    newly selected tab. */}
                 <motion.div
                   key={activeTab}
                   id="mechanism-panel"
@@ -509,12 +498,12 @@ export default function VividaEducational() {
                       </motion.div>
                     </div>
 
-                    {Figure && (
+                    {activeTab === "sensory" && (
                       <motion.div
                         variants={item}
                         className="border-t border-bone-200 pt-8"
                       >
-                        <Figure />
+                        <PresentBiasChart />
                       </motion.div>
                     )}
                   </div>
@@ -524,88 +513,117 @@ export default function VividaEducational() {
           </div>
         </section>
 
-        {/* The centerpiece. Everything before this establishes the failure; this
-            is the intervention, and it is a nudge in the strict sense. */}
-        <section
-          id="nudge"
-          className="relative overflow-hidden bg-ink-800 px-6 py-28 text-bone-100"
-        >
-          <AsciiSkin color="#c6a15b" opacity={0.34} cell={11} tone="dark" />
+        <section id="loop" className="px-6 py-24">
+          <div className="mx-auto max-w-4xl space-y-12">
+            <Reveal>
+              <SectionLabel>IV. The loop it creates</SectionLabel>
+              <h3 className="mt-8 max-w-2xl text-3xl leading-snug font-light text-ink-900">
+                The purchase is never the failure point. The failure happens in
+                the first hour, on the wrist.
+              </h3>
+            </Reveal>
+            <Reveal>
+              <div className="overflow-x-auto border border-bone-200 bg-bone-50 p-6 md:p-10">
+                <div className="min-w-[680px]">
+                  <ParadoxDiagram />
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
 
-          <div className="relative mx-auto max-w-4xl space-y-16">
+        <section
+          id="band"
+          className="relative overflow-hidden border-y border-bone-200 bg-bone-50 px-6 py-28"
+        >
+          <AsciiSkin color="#57527a" opacity={0.12} cell={11} />
+          <div className="relative mx-auto max-w-4xl space-y-14">
             <Reveal variants={revealSlow}>
-              <SectionLabel tone="dark">IV. The Nudge</SectionLabel>
-              <h3 className="mt-8 max-w-3xl text-4xl leading-[1.15] font-light text-white md:text-5xl">
-                Desirability is not decoration.
+              <SectionLabel>V. The band</SectionLabel>
+              <h3 className="mt-8 max-w-3xl text-4xl leading-[1.15] font-light text-ink-900 md:text-5xl">
+                Soft enough to forget.
                 <br />
-                <span className="text-gold-600">It is the intervention.</span>
+                <span className="text-coral-700">
+                  Theirs enough to keep on.
+                </span>
               </h3>
             </Reveal>
 
-            <div className="grid gap-16 md:grid-cols-[1.1fr_1fr]">
-              <Reveal variants={revealSlow}>
-                <div className="space-y-6">
-                  <Sparkles className="text-gold-600" size={32} />
-                  <p className="text-xl leading-relaxed font-light">
-                    A nudge changes the choice architecture without forbidding
-                    an option or meaningfully changing what anything costs.
-                    <Ref n={5} tone="dark" /> That definition is worth holding
-                    onto, because it rules out almost everything this category
-                    has tried.
-                  </p>
-                  <p className="font-sans text-sm leading-relaxed text-bone-100/70">
-                    Education is not a nudge, it is information aimed at a
-                    wearer who already knows the risk. A clinician telling a
-                    patient to wear the band is not a nudge either, it is
-                    instruction. Neither one touches the variable doing the
-                    work, which is what the object means socially on the wrist.
-                  </p>
-                  <p className="font-sans text-sm leading-relaxed text-bone-100/70">
-                    Vivida moves one variable and leaves the rest alone. Nothing
-                    is mandated, nothing is subsidized, no option is removed.
-                    The band simply becomes something a person would put on for
-                    their own reasons, and the emergency payload travels with
-                    it.
-                  </p>
-                </div>
-              </Reveal>
-
-              <Stagger
-                gap={0.12}
-                as="ol"
-                className="space-y-8 border-l border-gold-600/30 pl-8 font-sans"
+            <div className="grid items-center gap-12 md:grid-cols-[auto_1fr]">
+              <motion.div
+                key={species.key}
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="mx-auto w-52 md:w-60"
               >
-                {LEVERS.map((lever, i) => (
-                  <motion.li
-                    key={lever.title}
-                    variants={item}
-                    className="space-y-2"
-                  >
-                    <span className="block text-xs tracking-widest text-gold-600">
-                      LEVER {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h4 className="font-medium text-white">{lever.title}</h4>
-                    <p className="text-sm leading-relaxed text-bone-100/60">
-                      {lever.body}
-                    </p>
-                  </motion.li>
-                ))}
-              </Stagger>
+                <Band species={species} />
+              </motion.div>
+
+              <div className="space-y-6 font-sans">
+                <div
+                  role="radiogroup"
+                  aria-label="Design"
+                  className="flex flex-wrap gap-3"
+                  onKeyDown={onColorwayKeyDown}
+                >
+                  {SPECIES.map((s) => {
+                    const on = s.key === colorway;
+                    return (
+                      <button
+                        key={s.key}
+                        id={`colorway-${s.key}`}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        tabIndex={on ? 0 : -1}
+                        onClick={() => setColorway(s.key)}
+                        className={`h-9 w-9 rounded-full border transition-transform ${
+                          on
+                            ? "scale-110 border-coral ring-2 ring-coral/35"
+                            : "border-bone-200 hover:scale-105"
+                        }`}
+                        style={{ backgroundColor: s.color }}
+                      >
+                        <span className="sr-only">{s.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <motion.div
+                  key={`${species.key}-copy`}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35 }}
+                  className="space-y-2"
+                >
+                  <h4 className="font-serif text-2xl font-light text-ink-900">
+                    {species.name}
+                  </h4>
+                  <p className="max-w-sm text-sm leading-relaxed text-ash-600">
+                    {species.note}
+                  </p>
+                </motion.div>
+              </div>
             </div>
 
             <Reveal>
-              <div className="border border-white/10 bg-black/30 p-8 font-sans">
-                <span className="block text-xs tracking-widest text-gold-600 uppercase">
-                  What the nudge is not
+              <div className="relative overflow-hidden bg-ink-800 p-8 font-sans">
+                <AsciiSkin
+                  color="#ffc940"
+                  opacity={0.26}
+                  cell={10}
+                  tone="dark"
+                />
+                <span className="relative block text-xs tracking-widest text-gold-600 uppercase">
+                  What it deliberately is not
                 </span>
-                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-bone-100/70">
-                  There is no app, no streak, no reminder, no notification, and
-                  no account. A nudge delivered through a phone would
-                  reintroduce the very friction the band exists to remove, and
-                  it would fail in exactly the moment it is needed, when the
-                  phone is locked or dead. The entire intervention is carried in
-                  the object, which is also why the object has to be worth
-                  wearing on a day when nothing happens.
+                <p className="relative mt-4 max-w-3xl text-sm leading-relaxed text-bone-100/80">
+                  Not a tracker. There is no live location, no battery and no
+                  subscription required to make the band work at all. We cannot
+                  see where anyone is, which also means nobody else can. The
+                  only optional paid feature is an alert to the caregiver at the
+                  moment the band is scanned, and that is still to be tested.
                 </p>
               </div>
             </Reveal>
@@ -613,186 +631,74 @@ export default function VividaEducational() {
         </section>
 
         <section
-          id="species"
-          className="border-b border-bone-200 bg-white px-6 py-24"
+          id="how"
+          className="border-b border-bone-200 bg-bone-50 px-6 py-24"
         >
           <div className="mx-auto max-w-4xl space-y-12">
             <Reveal>
-              <SectionLabel>V. Five Species</SectionLabel>
+              <SectionLabel>VI. How it works</SectionLabel>
               <h3 className="mt-8 max-w-2xl text-3xl leading-snug font-light text-ink-900">
-                The colorways are the mechanism, not the packaging.
+                Four steps, and zero apps for the person who finds them.
               </h3>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ash-600">
-                Ecdysis is the shedding of an outer skin so a new one can grow,
-                and the band takes its skin literally: matte silicone pressed
-                with a snakeskin scale, finished with a single brushed-gold
-                line. Each release is a species. Pick one, and notice that
-                picking is itself lever two.
-              </p>
             </Reveal>
-
-            <Reveal>
-              <div className="grid items-center gap-12 border border-bone-200 bg-bone-50 p-8 md:grid-cols-[auto_1fr] md:p-12">
+            <Stagger gap={0.1} className="grid gap-8 font-sans sm:grid-cols-2">
+              {STEPS.map((s) => (
                 <motion.div
-                  key={species.key}
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="mx-auto w-52 md:w-64"
+                  key={s.n}
+                  variants={item}
+                  className="flex gap-5 border border-bone-200 bg-bone-100 p-6"
                 >
-                  <Band species={species} />
-                </motion.div>
-
-                <div className="space-y-6 font-sans">
-                  <div
-                    role="radiogroup"
-                    aria-label="Colorway"
-                    className="flex flex-wrap gap-3"
-                    onKeyDown={onColorwayKeyDown}
-                  >
-                    {SPECIES.map((s) => {
-                      const on = s.key === colorway;
-                      return (
-                        <button
-                          key={s.key}
-                          id={`colorway-${s.key}`}
-                          type="button"
-                          role="radio"
-                          aria-checked={on}
-                          tabIndex={on ? 0 : -1}
-                          onClick={() => setColorway(s.key)}
-                          className={`h-9 w-9 rounded-full border transition-transform ${
-                            on
-                              ? "scale-110 border-gold-600 ring-2 ring-gold-600/35"
-                              : "border-bone-200 hover:scale-105"
-                          }`}
-                          style={{ backgroundColor: s.color }}
-                        >
-                          <span className="sr-only">{s.name}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <motion.div
-                    key={species.key}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35 }}
-                    className="space-y-2"
-                  >
-                    <span
-                      className={`block text-[10px] tracking-widest uppercase ${
-                        species.accent ? "text-gold-800" : "text-ash-600"
-                      }`}
-                    >
-                      {species.tag}
-                    </span>
-                    <h4 className="font-serif text-2xl font-light text-ink-900">
-                      {species.name}
-                    </h4>
-                    <p className="max-w-sm text-sm leading-relaxed text-ash-600">
-                      {species.note}
+                  <span className="font-serif text-2xl leading-none font-light text-coral-700">
+                    {s.n}
+                  </span>
+                  <div className="space-y-2">
+                    <h4 className="font-semibold">{s.title}</h4>
+                    <p className="text-sm leading-relaxed text-ash-600">
+                      {s.body}
                     </p>
-                  </motion.div>
+                  </div>
+                </motion.div>
+              ))}
+            </Stagger>
+            <Reveal>
+              <div className="grid gap-8 font-sans md:grid-cols-2">
+                <div className="h-full space-y-4 border border-bone-200 bg-bone-100 p-8">
+                  <Nfc className="text-coral-700" size={24} />
+                  <h4 className="text-lg font-semibold">NFC tap, primary</h4>
+                  <p className="text-sm leading-relaxed text-ash-600">
+                    A passive tag, read on contact with no application installed
+                    and no network available. It draws power from the reader's
+                    phone, so it works in a stairwell with no signal. Behaviour
+                    varies across handsets, which is precisely why it is not the
+                    only path.
+                    <Ref n={10} />
+                  </p>
+                </div>
+                <div className="h-full space-y-4 border border-bone-200 bg-bone-100 p-8">
+                  <QrCode className="text-coral-700" size={24} />
+                  <h4 className="text-lg font-semibold">
+                    Interior QR, fallback
+                  </h4>
+                  <p className="text-sm leading-relaxed text-ash-600">
+                    Printed on the inner face and kept deliberately large rather
+                    than shrunk for the sake of appearance. Any camera resolves
+                    it, including on phones where NFC is switched off or
+                    unsupported.
+                  </p>
                 </div>
               </div>
             </Reveal>
-
-            <Stagger className="grid max-w-3xl gap-8 font-sans sm:grid-cols-3">
-              <motion.div variants={item} className="space-y-2">
-                <span className="block text-xs tracking-widest text-ash-600 uppercase">
-                  Armature core
-                </span>
-                <p className="text-sm leading-relaxed text-ash-600">
-                  Stainless wire bends by hand and holds its shape around a
-                  wrist, an ankle, a watch strap or the back of a necklace.
-                </p>
-              </motion.div>
-              <motion.div variants={item} className="space-y-2">
-                <span className="block text-xs tracking-widest text-ash-600 uppercase">
-                  No clasp
-                </span>
-                <p className="text-sm leading-relaxed text-ash-600">
-                  The open, snake-like form has nothing to unlatch, so there is
-                  no hinge to fail and nothing to lose.
-                </p>
-              </motion.div>
-              <motion.div variants={item} className="space-y-2">
-                <span className="block text-xs tracking-widest text-gold-800 uppercase">
-                  Medical ID cue
-                </span>
-                <p className="text-sm leading-relaxed text-ink-600">
-                  A small visible mark tells a responder what the object is
-                  before they reach for a phone. The discretion is spent on the
-                  diagnosis, never on the category.
-                </p>
-              </motion.div>
-            </Stagger>
           </div>
         </section>
 
-        <section id="read-path" className="px-6 py-24">
-          <div className="mx-auto max-w-4xl space-y-12">
-            <Reveal>
-              <SectionLabel>VI. The Read Path</SectionLabel>
-              <h3 className="mt-8 max-w-2xl text-3xl leading-snug font-light text-ink-900">
-                An object that hides the diagnosis still has to surrender it in
-                four seconds.
-              </h3>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ash-600">
-                Discretion is only defensible if retrieval is at least as fast
-                and as reliable as an engraving. The record lives on the band,
-                not on a server, so there is no account to breach and nothing to
-                charge.
-              </p>
-            </Reveal>
-
-            <Stagger gap={0.14} className="grid gap-8 font-sans md:grid-cols-2">
-              <motion.div
-                variants={item}
-                className="h-full space-y-4 border border-bone-200 bg-white p-8"
-              >
-                <Nfc className="text-gold-800" size={24} />
-                <h4 className="text-lg font-semibold">NFC tap, primary</h4>
-                <p className="text-sm leading-relaxed text-ash-600">
-                  A passive NDEF record on an embedded tag, read on contact with
-                  no application installed and no network available. The tag
-                  draws power from the reader's phone, so the band still works
-                  in a stairwell with no signal. Behavior varies across
-                  handsets, which is precisely why it is not the only path.
-                  <Ref n={7} />
-                </p>
-              </motion.div>
-              <motion.div
-                variants={item}
-                className="h-full space-y-4 border border-bone-200 bg-white p-8"
-              >
-                <QrCode className="text-gold-800" size={24} />
-                <h4 className="text-lg font-semibold">Interior QR, fallback</h4>
-                <p className="text-sm leading-relaxed text-ash-600">
-                  Printed on the inner face and kept deliberately prominent
-                  rather than shrunk for the sake of appearance. Any camera
-                  resolves it, including on phones where NFC is switched off or
-                  unsupported. The inside of the band is unapologetically
-                  clinical.
-                </p>
-              </motion.div>
-            </Stagger>
-          </div>
-        </section>
-
-        <section
-          id="falsify"
-          className="border-y border-bone-200 bg-white px-6 py-24"
-        >
+        <section id="falsify" className="px-6 py-24">
           <div className="mx-auto max-w-4xl space-y-10">
             <Reveal>
-              <SectionLabel>VII. What Would Falsify This</SectionLabel>
+              <SectionLabel>VII. What would falsify this</SectionLabel>
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ash-600">
-                Everything above is a hypothesis about behavior rather than a
-                finding, so it is worth saying what evidence would defeat it. A
-                design thesis that cannot fail is not a thesis.
+                The evidence above is published and solid. The design thesis
+                built on top of it is a hypothesis, so it is worth saying what
+                would defeat it.
               </p>
             </Reveal>
 
@@ -803,7 +709,7 @@ export default function VividaEducational() {
             >
               {FALSIFIERS.map((text, i) => (
                 <motion.li key={i} variants={item} className="flex gap-5">
-                  <span className="shrink-0 pt-1.5 text-xs tracking-widest text-gold-800">
+                  <span className="shrink-0 pt-1.5 text-xs tracking-widest text-coral-700">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <p className="text-sm leading-relaxed text-ash-600">{text}</p>
@@ -812,16 +718,17 @@ export default function VividaEducational() {
             </Stagger>
 
             <Reveal>
-              <div className="flex max-w-2xl gap-4 border border-gold-600/40 bg-bone-100 p-6 font-sans">
+              <div className="flex max-w-2xl gap-4 border border-coral/40 bg-coral/5 p-6 font-sans">
                 <TriangleAlert
-                  className="mt-0.5 shrink-0 text-gold-800"
+                  className="mt-0.5 shrink-0 text-coral-700"
                   size={18}
                 />
                 <p className="text-sm leading-relaxed text-ink-600">
-                  None of these tests has been run yet. This page reads the
-                  published literature and states a hypothesis; the wear test,
-                  the discovery interviews and the responder evidence are the
-                  open gap, and they are the next thing being built.
+                  The wandering and dementia figures are published research. The
+                  claim that comfort and stigma are what drive removal rests on
+                  30+ interviews and a caregiver survey that is still in
+                  progress, and it is marked as pending in the notes below until
+                  that survey runs.
                 </p>
               </div>
             </Reveal>
@@ -856,7 +763,7 @@ export default function VividaEducational() {
                       {note.source}
                       {note.status === "pending" && (
                         <span className="ml-2 inline-block bg-coral/10 px-1.5 py-0.5 align-middle text-[10px] tracking-widest text-coral-700 uppercase">
-                          citation pending
+                          survey in progress
                         </span>
                       )}
                       {note.status === "internal" && (
@@ -873,22 +780,20 @@ export default function VividaEducational() {
         </section>
 
         <footer className="relative overflow-hidden bg-ink-900 px-6 py-14 text-center font-sans">
-          <AsciiSkin color="#c6a15b" opacity={0.26} cell={10} tone="dark" />
+          <AsciiSkin color="#ffc940" opacity={0.22} cell={10} tone="dark" />
           <div className="relative space-y-4">
             <p className="font-serif text-2xl font-light text-white">
-              We are not asking anyone to choose between safety and
-              self-expression.
+              Every band sold gives one.
             </p>
             <p className="text-xs tracking-widest text-gold-600 uppercase">
-              Ecdysis Platform / Vivida Research
+              Vivida / Carnegie Mellon
             </p>
             <p className="mx-auto max-w-lg text-[10px] leading-relaxed text-ash-400">
-              Vivida is a durable wearable that stores user-entered emergency
-              information locally and makes it available through NFC or QR. It
-              is a passive consumer information carrier. It does not diagnose,
-              treat, monitor or manage any medical condition, it transmits
-              nothing, and it makes no FDA clearance claim. Formal regulatory
-              review comes before commercialization.
+              Vivida stores caregiver-entered emergency information on the band
+              and makes it available through NFC or QR. It is a passive
+              information carrier. It does not diagnose, treat, monitor or
+              manage any condition, it transmits nothing, it does not track
+              location, and it makes no FDA clearance claim.
             </p>
           </div>
         </footer>

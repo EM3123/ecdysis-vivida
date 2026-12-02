@@ -41,15 +41,15 @@ const Stat = ({ label, value, sub }) => (
 
 // From the deck's validation slide. These are real and already true.
 const LADDER = [
-  { label: "Locked v1 product spec and tech pack", have: true },
-  { label: "Armature wire working and holding its bend", have: true },
-  { label: "Concept renders and brand architecture", have: true },
-  { label: "Warm path to emergency medicine leadership, UC Davis", have: true },
-  { label: "25–35 discovery interviews", have: false },
-  { label: "7–14 day wear test, 10 participants", have: false },
-  { label: "Waitlist conversion from strangers", have: false },
-  { label: "Refundable deposits", have: false },
-  { label: "NFC read filmed on current iPhone and Android", have: false },
+  { label: "Rev A 3D model and two-part mold", have: true },
+  { label: "NFC read-test rig built", have: true },
+  { label: "30+ student interviews, consensus “vital”", have: true },
+  { label: "46 health and caregiver groups contacted, 10 replies", have: true },
+  { label: "Advisors at UPMC Children’s, Mount Sinai, CMU IDeATe", have: true },
+  { label: "Caregiver survey through partner groups", have: false },
+  { label: "First silicone pour", have: false },
+  { label: "$10 refundable pre-orders", have: false },
+  { label: "One clinic give-one pilot", have: false },
   { label: "Responder recognition and time-to-information", have: false },
 ];
 
@@ -74,14 +74,13 @@ export default function Investors() {
 
       <section className="relative overflow-hidden px-6 pt-32 pb-16">
         {/* Paper grain only. The financial tables below stay undecorated. */}
-        <AsciiSkin color="#9a9486" opacity={0.1} cell={11} />
+        <AsciiSkin color="#57527a" opacity={0.11} cell={11} />
         <div className="relative mx-auto max-w-4xl space-y-6">
           <span className="font-sans text-sm tracking-widest text-ash-600 uppercase">
             Investor brief
           </span>
           <h1 className="max-w-3xl text-4xl leading-[1.1] font-light tracking-tight text-ink-900 md:text-5xl">
-            A behavioral-adherence company in a category that has never shipped
-            desirability.
+            A medical ID for the people who cannot say who they are.
           </h1>
           <p className="max-w-2xl text-lg leading-relaxed text-ash-600">
             MedicAlert was founded in 1956 and still sells the read as a yearly
@@ -296,7 +295,7 @@ export default function Investors() {
 
       <footer className="bg-ink-900 px-6 py-12 text-center font-sans">
         <p className="text-xs tracking-widest text-gold-600 uppercase">
-          Ecdysis / Vivida — Investor brief
+          Vivida — Investor brief
         </p>
         <p className="mx-auto mt-4 max-w-lg text-[10px] leading-relaxed text-ash-400">
           This page is shared by link and is not indexed. Figures are management
