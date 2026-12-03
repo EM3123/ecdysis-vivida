@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, Check, Copy } from "lucide-react";
-import SiteNav from "../components/SiteNav.jsx";
+import Footer from "../components/Footer.jsx";
+import Header from "../components/Header.jsx";
 import {
   CARD_FIELDS,
   cardText,
@@ -9,24 +10,29 @@ import {
   validateCard,
 } from "../lib/card.js";
 import { capacityReport, NTAG215_USER_BYTES } from "../lib/ndef.js";
+import Button from "../ui/Button.jsx";
+import Callout from "../ui/Callout.jsx";
+import Card from "../ui/Card.jsx";
+import { Badge } from "../ui/Badge.jsx";
+import { Field, TextArea, TextInput } from "../ui/Form.jsx";
+import Section from "../ui/Section.jsx";
+import { Body, Label } from "../ui/Type.jsx";
 
-// A local preview of the emergency card. Nothing typed here leaves the page:
-// there is no request, no storage and no account. It exists so the team can see
-// what a finder would read, and whether it fits on the chip, before anyone
-// writes a real tag.
+// A local preview of the emergency card. Nothing typed here leaves the page: there
+// is no request, no storage and no account. It exists so the team can see what a
+// finder would read, and whether it fits on the chip, before a real tag is written.
 
 function Meter({ report }) {
   const pct = Math.min(100, report.percent);
-  const tone = report.fits ? "bg-teal-700" : "bg-coral-700";
   return (
-    <div className="space-y-2">
-      <div className="flex items-baseline justify-between font-sans text-sm">
-        <span className="text-ink-800">
+    <div className="space-y-3">
+      <div className="flex items-baseline justify-between text-sm">
+        <span className="text-strong">
           {report.bytes} of {NTAG215_USER_BYTES} bytes
         </span>
-        <span className={report.fits ? "text-teal-700" : "text-coral-700"}>
+        <Badge tone={report.fits ? "ok" : "alert"}>
           {report.fits ? `${report.free} free` : `${-report.free} over`}
-        </span>
+        </Badge>
       </div>
       <div
         role="meter"
@@ -34,69 +40,31 @@ function Meter({ report }) {
         aria-valuemin={0}
         aria-valuemax={NTAG215_USER_BYTES}
         aria-valuenow={Math.min(report.bytes, NTAG215_USER_BYTES)}
-        className="h-2 w-full bg-bone-200"
+        className="h-2 w-full overflow-hidden rounded-full bg-well"
       >
-        <div className={`h-2 ${tone}`} style={{ width: `${pct}%` }} />
+        <div
+          className={`h-2 rounded-full transition-[width] duration-500 ease-standard ${report.fits ? "bg-ok" : "bg-alert"}`}
+          style={{ width: `${pct}%` }}
+        />
       </div>
     </div>
   );
 }
 
-function Field({ field, value, onChange, error }) {
-  const id = `card-${field.key}`;
-  const longish = field.max > 60;
-  const Input = longish ? "textarea" : "input";
-  return (
-    <div className="space-y-1.5">
-      <label
-        htmlFor={id}
-        className="flex items-baseline justify-between font-sans text-sm text-ink-800"
-      >
-        <span>
-          {field.label}
-          {field.required && <span className="text-coral-700"> *</span>}
-        </span>
-        <span className="text-xs text-ash-600">
-          {value.length}/{field.max}
-        </span>
-      </label>
-      <Input
-        id={id}
-        value={value}
-        maxLength={field.max}
-        onChange={(e) => onChange(field.key, e.target.value)}
-        aria-invalid={error ? "true" : undefined}
-        aria-describedby={error ? `${id}-error` : `${id}-hint`}
-        rows={longish ? 2 : undefined}
-        className="w-full border border-bone-200 bg-bone-50 px-3 py-2 font-sans text-sm text-ink-900 focus:border-ink-800 focus:outline-none"
-      />
-      {error ? (
-        <p id={`${id}-error`} className="font-sans text-xs text-coral-700">
-          {error}
-        </p>
-      ) : (
-        <p id={`${id}-hint`} className="font-sans text-xs text-ash-600">
-          {field.hint}
-        </p>
-      )}
-    </div>
-  );
-}
-
-/** The card as a monospace box, the way it would look as text on a screen. */
+/** The card as a monospace box, the way it reads as text on a screen. */
 function AsciiCard({ text }) {
   const lines = text.split("\n");
   const width = Math.max(...lines.map((l) => l.length), 20);
   const bar = `+${"-".repeat(width + 2)}+`;
   const body = lines.map((l) => `| ${l.padEnd(width)} |`);
   return (
-    <pre className="overflow-x-auto border border-bone-200 bg-bone-50 p-4 font-mono text-xs leading-relaxed text-ink-800">
+    <pre className="overflow-x-auto rounded-chip border border-rule bg-panel p-4 font-mono text-xs leading-relaxed text-strong">
       {[bar, ...body, bar].join("\n")}
     </pre>
   );
 }
 
-export default function Card() {
+export default function CardPage() {
   const [card, setCard] = useState(emptyCard);
   const [copied, setCopied] = useState(false);
 
@@ -106,7 +74,6 @@ export default function Card() {
   const view = useMemo(() => finderView(card), [card]);
 
   const errorFor = (key) => check.blockers.find((b) => b.key === key)?.message;
-
   const update = (key, value) => setCard((c) => ({ ...c, [key]: value }));
 
   const copy = async () => {
@@ -115,134 +82,154 @@ export default function Card() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
-      // Clipboard access can be refused. The text is on screen either way.
       setCopied(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-bone-100 font-serif text-ink-800">
-      <SiteNav />
-      <main className="mx-auto max-w-5xl space-y-12 px-6 pt-32 pb-24">
-        <header className="max-w-2xl space-y-4">
-          <p className="font-sans text-xs tracking-widest text-ash-600 uppercase">
-            Card preview
-          </p>
-          <h1 className="text-4xl font-light tracking-tight text-ink-900">
+    <div className="flex min-h-screen flex-col bg-canvas">
+      <Header sub="Card preview" />
+
+      <main id="top" className="flex-1">
+        <Section tone="canvas" size="sm" className="pt-32" width="reading">
+          <Label as="p">Card preview</Label>
+          <h1 className="text-4xl md:text-5xl">
             What a finder reads, and whether it fits on the tag.
           </h1>
-          <p className="font-sans text-sm leading-relaxed text-ash-600">
-            Fill in the fields. The byte meter is the NTAG215 user memory the
-            band has to hold. Nothing you type is stored or sent.
-          </p>
-        </header>
+          <Body tone="muted" className="max-w-prose text-base">
+            Fill in the fields. The meter is the NTAG215 user memory the band
+            has to hold. Nothing you type is stored or sent.
+          </Body>
+        </Section>
 
-        <div className="grid gap-10 md:grid-cols-2">
-          <section aria-labelledby="fields-heading" className="space-y-6">
-            <h2
-              id="fields-heading"
-              className="font-sans text-xs tracking-widest text-ash-600 uppercase"
-            >
-              Caregiver entry
-            </h2>
-            {CARD_FIELDS.map((f) => (
-              <Field
-                key={f.key}
-                field={f}
-                value={card[f.key]}
-                onChange={update}
-                error={errorFor(f.key)}
-              />
-            ))}
-          </section>
-
-          <section aria-labelledby="tag-heading" className="space-y-8">
-            <div className="space-y-4">
-              <h2
-                id="tag-heading"
-                className="font-sans text-xs tracking-widest text-ash-600 uppercase"
-              >
-                Tag
-              </h2>
-              <Meter report={report} />
-              {!report.fits && (
-                <p className="flex items-start gap-2 font-sans text-sm text-coral-700">
-                  <AlertTriangle size={16} className="mt-0.5 shrink-0" />
-                  Too large for the tag. Shorten the notes or the medication
-                  list.
-                </p>
-              )}
+        <Section tone="canvas" size="sm" className="pt-0">
+          <div className="grid gap-10 lg:grid-cols-2">
+            <div className="space-y-6">
+              <Label as="h2" tone="mark">
+                Caregiver entry
+              </Label>
+              {CARD_FIELDS.map((f) => {
+                const id = `card-${f.key}`;
+                const error = errorFor(f.key);
+                const counter = `${card[f.key].length}/${f.max}`;
+                const label = f.label;
+                return (
+                  <Field
+                    key={f.key}
+                    id={id}
+                    label={label}
+                    hint={f.hint}
+                    error={error}
+                    required={f.required}
+                    counter={counter}
+                  >
+                    {f.max > 60 ? (
+                      <TextArea
+                        id={id}
+                        rows={2}
+                        value={card[f.key]}
+                        maxLength={f.max}
+                        hint={f.hint}
+                        error={error}
+                        onChange={(e) => update(f.key, e.target.value)}
+                      />
+                    ) : (
+                      <TextInput
+                        id={id}
+                        value={card[f.key]}
+                        maxLength={f.max}
+                        hint={f.hint}
+                        error={error}
+                        onChange={(e) => update(f.key, e.target.value)}
+                      />
+                    )}
+                  </Field>
+                );
+              })}
             </div>
 
-            {check.blockers.length > 0 && (
-              <ul className="space-y-1 font-sans text-sm text-coral-700">
-                {check.blockers.map((b) => (
-                  <li key={b.key + b.message}>{b.message}</li>
-                ))}
-              </ul>
-            )}
-            {check.warnings.length > 0 && (
-              <ul className="space-y-1 font-sans text-sm text-ash-600">
-                {check.warnings.map((w) => (
-                  <li key={w.key}>{w.message}</li>
-                ))}
-              </ul>
-            )}
-            {check.ok && report.fits && (
-              <p className="flex items-center gap-2 font-sans text-sm text-teal-700">
-                <Check size={16} /> This card can be written.
-              </p>
-            )}
-
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="font-sans text-xs tracking-widest text-ash-600 uppercase">
-                  Text on the tag
-                </h3>
-                <button
-                  type="button"
-                  onClick={copy}
-                  className="inline-flex items-center gap-1.5 font-sans text-xs text-ink-800 underline-offset-4 hover:underline"
-                >
-                  <Copy size={12} />
-                  {copied ? "Copied" : "Copy"}
-                </button>
-              </div>
-              <AsciiCard text={text} />
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="font-sans text-xs tracking-widest text-ash-600 uppercase">
-                What a finder sees
-              </h3>
-              {view.length === 0 && (
-                <p className="font-sans text-sm text-ash-600">Nothing yet.</p>
-              )}
-              {view.map((g) => (
-                <div
-                  key={g.title}
-                  className="space-y-1 border-t border-bone-200 pt-3"
-                >
-                  <p className="font-sans text-xs tracking-widest text-gold-800 uppercase">
-                    {g.title}
+            <div className="space-y-8">
+              <Card padding="lg" className="space-y-5">
+                <Label as="h2" tone="mark">
+                  Tag
+                </Label>
+                <Meter report={report} />
+                {!report.fits && (
+                  <Callout tone="alert" title="Too large for the tag">
+                    Shorten the notes or the medication list. Nothing is written
+                    until it fits.
+                  </Callout>
+                )}
+                {check.blockers.length > 0 && (
+                  <ul className="space-y-2 text-sm text-alert">
+                    {check.blockers.map((b) => (
+                      <li key={b.key + b.message} className="flex gap-2">
+                        <AlertTriangle
+                          size={15}
+                          aria-hidden="true"
+                          className="mt-0.5 shrink-0"
+                        />
+                        <span>{b.message}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {check.warnings.length > 0 && (
+                  <ul className="space-y-2 text-sm text-muted">
+                    {check.warnings.map((w) => (
+                      <li key={w.key}>{w.message}</li>
+                    ))}
+                  </ul>
+                )}
+                {check.ok && report.fits && (
+                  <p className="flex items-center gap-2 text-sm text-ok">
+                    <Check size={16} aria-hidden="true" /> This card can be
+                    written.
                   </p>
-                  {g.rows.map(([label, value]) => (
-                    <p key={label} className="font-sans text-sm text-ink-800">
-                      <span className="text-ash-600">{label}: </span>
-                      {value}
-                    </p>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
+                )}
+              </Card>
 
-        <p className="font-sans text-xs text-ash-600">
-          {CARD_FIELDS.length} fields. Limits are drafts for the v1 schema and
-          live in src/lib/card.js.
-        </p>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <Label as="h3">Text on the tag</Label>
+                  <Button variant="ghost" size="sm" icon={Copy} onClick={copy}>
+                    {copied ? "Copied" : "Copy"}
+                  </Button>
+                </div>
+                <AsciiCard text={text} />
+              </div>
+
+              <div className="space-y-4">
+                <Label as="h3">What a finder sees</Label>
+                {view.length === 0 && (
+                  <Body size="sm" tone="muted">
+                    Nothing yet.
+                  </Body>
+                )}
+                {view.map((g) => (
+                  <Card key={g.title} padding="sm" className="space-y-2">
+                    <Label as="p" tone="mark">
+                      {g.title}
+                    </Label>
+                    {g.rows.map(([name, value]) => (
+                      <p key={name} className="text-sm text-strong">
+                        <span className="text-muted">{name}: </span>
+                        {value}
+                      </p>
+                    ))}
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </div>
+          <Body size="sm" tone="muted">
+            {CARD_FIELDS.length} fields. The limits are drafts for the v1 schema
+            and live in src/lib/card.js.
+          </Body>
+        </Section>
       </main>
+
+      <Footer />
     </div>
   );
 }

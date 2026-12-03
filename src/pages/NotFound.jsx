@@ -1,38 +1,46 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import AsciiSkin from "../components/AsciiSkin.jsx";
+import Header from "../components/Header.jsx";
+import Footer from "../components/Footer.jsx";
 import { routeFor } from "../lib/pageMeta.js";
+import Button from "../ui/Button.jsx";
+import { Body, Display, Label } from "../ui/Type.jsx";
 
 // A real 404. The old catch-all sent every unknown path to the home page, which
 // hides broken links and tells search engines the page exists. This one says so
-// honestly, and still offers a way back.
+// honestly, and still offers a way back in one click.
 export default function NotFound() {
   const route = routeFor("/404");
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-bone-100 px-6 text-center font-serif text-ink-800">
-      <AsciiSkin
-        className="-z-10"
-        color="#57527a"
-        opacity={0.1}
-        snakes={3}
-        cell={11}
-      />
-      <p className="font-sans text-xs tracking-widest text-ash-600 uppercase">
-        404
-      </p>
-      <h1 className="mt-4 text-4xl font-light tracking-tight text-ink-900 md:text-5xl">
-        {route.description}
-      </h1>
-      <p className="mt-4 max-w-md font-sans text-sm leading-relaxed text-ash-600">
-        The address may be old, or mistyped. The band is still here.
-      </p>
-      <Link
-        to="/"
-        className="mt-8 inline-flex items-center gap-2 border border-ink-800 bg-ink-800 px-5 py-3 font-sans text-sm text-bone-50 hover:opacity-90"
+    <div className="flex min-h-screen flex-col bg-canvas">
+      <Header />
+      <main
+        id="top"
+        className="relative isolate flex flex-1 flex-col items-center justify-center overflow-hidden px-6 pt-32 pb-24 text-center"
       >
-        <ArrowLeft size={14} />
-        Back to the home page
-      </Link>
-    </main>
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeOpacity={0.45}
+          snakes={3}
+          cell={11}
+        />
+        <Label as="p">404 · Not found</Label>
+        <Display as="h1" size="xl" className="mt-4 max-w-2xl">
+          {route.description}
+        </Display>
+        <Body tone="muted" className="mt-5 max-w-prose">
+          The address may be old, or mistyped. The band is still here.
+        </Body>
+        <div className="mt-10">
+          <Button as={Link} to="/" variant="primary" size="lg" icon={ArrowLeft}>
+            Back to the home page
+          </Button>
+        </div>
+      </main>
+      <Footer />
+    </div>
   );
 }

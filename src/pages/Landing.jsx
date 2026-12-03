@@ -3,15 +3,17 @@ import { motion } from "framer-motion";
 import { ArrowRight, FlaskConical, Heart } from "lucide-react";
 import AsciiSkin from "../components/AsciiSkin.jsx";
 import Band from "../components/Band.jsx";
-import MotionToggle from "../components/MotionToggle.jsx";
+import Footer from "../components/Footer.jsx";
+import Header from "../components/Header.jsx";
 import { SPECIES } from "../components/species.js";
+import Button from "../ui/Button.jsx";
+import Card from "../ui/Card.jsx";
+import { Body, Display, Label, Lead } from "../ui/Type.jsx";
 
-// The 10-second page.
-//
-// Nielsen, on Liu/White/Dumais's Weibull analysis of 2bn+ dwell times: the first
-// 10 seconds are ruthless triage, and you only earn the next 30 — and through
-// them, several minutes — by landing the value proposition inside that window.
-// One claim, one number, the object, a fork. It does not scroll on a laptop.
+// The 10-second page. Nielsen, on Liu, White and Dumais's Weibull analysis of
+// more than two billion dwell times: the first 10 seconds are triage, and the
+// next 30 are earned by one clear claim. So the page makes one claim, shows one
+// number, shows the object, and offers a fork. It does not scroll on a laptop.
 
 const DOORS = [
   {
@@ -24,123 +26,101 @@ const DOORS = [
     to: "/research",
     icon: FlaskConical,
     label: "Show me the evidence",
-    line: "Wandering, the identification gap, and why IDs come off.",
+    line: "Wandering, the identification gap, and why bracelets come off.",
   },
 ];
 
 export default function Landing() {
   return (
-    <main className="relative flex min-h-screen flex-col overflow-hidden bg-bone-100 font-serif text-ink-800 selection:bg-gold-600/40">
-      <AsciiSkin
-        color="#57527a"
-        opacity={0.1}
-        snakeOpacity={0.5}
-        snakes={4}
-        cell={11}
-      />
+    <div className="flex min-h-screen flex-col bg-canvas">
+      <Header />
 
-      <div className="relative mx-auto flex w-full max-w-5xl justify-end px-6 pt-6 font-sans">
-        <MotionToggle />
-      </div>
+      <main className="relative isolate flex flex-1 flex-col overflow-hidden pt-24 pb-16">
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeOpacity={0.5}
+          snakes={4}
+          cell={11}
+        />
 
-      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 pb-16">
-        <div className="grid items-center gap-12 md:grid-cols-[1.25fr_auto]">
-          <div className="space-y-7">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="flex items-center gap-3 font-sans"
-            >
-              <span className="text-sm font-semibold tracking-widest uppercase">
-                Vivida
-              </span>
-              <span className="text-gold-800">/</span>
-              <span className="text-sm tracking-wide text-ash-600">
-                Carnegie Mellon
-              </span>
-            </motion.div>
+        <div className="relative mx-auto grid w-full max-w-page flex-1 items-center gap-14 px-6 py-12 md:grid-cols-[1.2fr_1fr] md:py-20">
+          <div className="space-y-8">
+            <Label as="p" tone="muted">
+              Carnegie Mellon · Vivida
+            </Label>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-4xl leading-[1.08] font-light tracking-tight text-ink-900 sm:text-5xl md:text-6xl"
-            >
-              The medical ID that
+            <Display as="h1" size="xl">
+              A medical ID that
               <br />
-              <span className="text-coral-700">speaks for them.</span>
-            </motion.h1>
+              <span className="text-accent">speaks for them.</span>
+            </Display>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.25 }}
-              className="max-w-lg text-lg leading-relaxed text-ash-600"
-            >
-              <strong className="font-normal text-ink-900">
+            <Lead tone="body">
+              <strong className="font-medium text-strong">
                 About 1 in 2 autistic kids try to wander from safety.
               </strong>{" "}
-              Many can't say their name, their condition, or who to call once
-              they're found. Most of them wear nothing at all, because the IDs
-              that exist feel wrong on the skin and look like medical equipment.
-            </motion.p>
+              Many cannot say their name, their condition, or who to call once
+              they are found. Most wear nothing, because the IDs that exist feel
+              wrong on the skin and look like medical equipment.
+            </Lead>
 
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex flex-col gap-3 pt-2 font-sans sm:flex-row"
-            >
+            <div className="grid gap-3 sm:grid-cols-2">
               {DOORS.map((d) => (
-                <Link
+                <Card
                   key={d.to}
+                  as={Link}
                   to={d.to}
-                  className="group flex-1 border border-bone-200 bg-bone-50/80 p-5 transition-colors hover:border-gold-800 hover:bg-bone-50"
+                  interactive
+                  tone="canvas"
+                  padding="sm"
+                  className="group flex flex-col gap-3 text-strong"
                 >
-                  <span className="flex items-center gap-2 text-sm font-medium text-ink-900">
-                    <d.icon size={16} className="text-coral-700" />
-                    {d.label}
+                  <span className="flex items-center justify-between gap-2 text-sm font-medium">
+                    <span className="flex items-center gap-2">
+                      <d.icon
+                        size={16}
+                        aria-hidden="true"
+                        className="text-accent"
+                      />
+                      {d.label}
+                    </span>
                     <ArrowRight
-                      size={14}
-                      className="text-ash-600 transition-transform group-hover:translate-x-1"
+                      size={15}
+                      aria-hidden="true"
+                      className="text-muted transition-transform duration-300 group-hover:translate-x-1"
                     />
                   </span>
-                  <span className="mt-2 block text-xs leading-relaxed text-ash-600">
+                  <Body as="span" size="sm" tone="muted">
                     {d.line}
-                  </span>
-                </Link>
+                  </Body>
+                </Card>
               ))}
-            </motion.div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <Button as={Link} to="/consumer" variant="accent" size="lg">
+                See the band
+              </Button>
+              <Body as="span" size="sm" tone="muted">
+                Nothing to install. Nothing to charge.
+              </Body>
+            </div>
           </div>
 
           <motion.div
             initial={{ opacity: 0, scale: 0.9, rotate: -8 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto w-44 sm:w-56 md:w-64"
+            transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto w-52 sm:w-64 md:w-full md:max-w-sm"
           >
             <Band species={SPECIES[0]} />
           </motion.div>
         </div>
-      </div>
+      </main>
 
-      <footer className="relative px-6 pb-8 text-center font-sans isolate overflow-hidden">
-        <AsciiSkin
-          className="-z-10"
-          color="#57527a"
-          opacity={0.1}
-          snakeOpacity={0.55}
-          snakes={4}
-          cell={11}
-        />
-
-        <p className="mx-auto max-w-xl text-[10px] leading-relaxed text-ash-600">
-          Vivida stores caregiver-entered emergency information on the band and
-          makes it available by NFC or QR. It does not diagnose, treat, monitor
-          or transmit anything, and makes no FDA clearance claim.
-        </p>
-      </footer>
-    </main>
+      <Footer />
+    </div>
   );
 }

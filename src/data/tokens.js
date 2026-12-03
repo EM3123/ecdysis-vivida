@@ -200,3 +200,149 @@ export function requiredRatio(token) {
   if (/text|copy|headline|caption/.test(use)) return 4.5;
   return null;
 }
+
+/**
+ * Semantic roles: what a colour is for. Each one points at a palette token, and
+ * tests/semantic-tokens.test.mjs checks that the stylesheet resolves it to the
+ * same palette value. `bg` is the surface the role is set on, so the contrast
+ * check is run on the pair the reader actually sees.
+ */
+export const SEMANTIC_TOKENS = [
+  { name: "canvas", ref: "bone-50", kind: "fill", use: "Page background" },
+  {
+    name: "panel",
+    ref: "bone-100",
+    kind: "fill",
+    use: "Alternate section background",
+  },
+  {
+    name: "well",
+    ref: "bone-200",
+    kind: "fill",
+    use: "Inset wells, hover fills",
+  },
+  {
+    name: "night",
+    ref: "ink-800",
+    kind: "fill",
+    use: "Dark section and primary button",
+  },
+  {
+    name: "night-deep",
+    ref: "ink-900",
+    kind: "fill",
+    use: "Deepest dark surface",
+  },
+  {
+    name: "body",
+    ref: "ink-700",
+    bg: "canvas",
+    kind: "text",
+    use: "Body text",
+  },
+  {
+    name: "strong",
+    ref: "ink-900",
+    bg: "canvas",
+    kind: "text",
+    use: "Headlines and emphasis",
+  },
+  {
+    name: "muted",
+    ref: "ash-600",
+    bg: "canvas",
+    kind: "text",
+    use: "Secondary text and captions",
+  },
+  {
+    name: "on-night",
+    ref: "bone-100",
+    bg: "night",
+    kind: "text",
+    use: "Text on dark surfaces",
+  },
+  {
+    name: "on-night-muted",
+    ref: "ash-400",
+    bg: "night",
+    kind: "text",
+    use: "Secondary text on dark surfaces",
+  },
+  {
+    name: "accent",
+    ref: "coral-700",
+    bg: "canvas",
+    kind: "text",
+    use: "Accent text on paper",
+  },
+  {
+    name: "accent-fill",
+    ref: "coral",
+    kind: "fill",
+    use: "Accent fill, behind dark text",
+  },
+  {
+    name: "mark",
+    ref: "gold-800",
+    bg: "canvas",
+    kind: "text",
+    use: "Labels and marks on paper",
+  },
+  {
+    name: "mark-on-night",
+    ref: "gold-600",
+    bg: "night",
+    kind: "text",
+    use: "Labels and marks on dark",
+  },
+  {
+    name: "highlight-fill",
+    ref: "amber-soft",
+    kind: "fill",
+    use: "Highlight fill",
+  },
+  { name: "rule", ref: "bone-200", kind: "fill", use: "Hairline dividers" },
+  {
+    name: "rule-strong",
+    ref: "ash-500",
+    kind: "ui",
+    bg: "canvas",
+    use: "Control borders",
+  },
+  {
+    name: "focus",
+    ref: "gold-800",
+    kind: "ui",
+    bg: "canvas",
+    use: "Focus ring",
+  },
+  {
+    name: "ok",
+    ref: "teal-700",
+    bg: "canvas",
+    kind: "text",
+    use: "Success text",
+  },
+  {
+    name: "alert",
+    ref: "coral-700",
+    bg: "canvas",
+    kind: "text",
+    use: "Warning text",
+  },
+];
+
+/** The scales that are not colour: type, radius, depth and motion. */
+export const SCALE_TOKENS = {
+  display: [
+    "text-display-xl",
+    "text-display-l",
+    "text-display-m",
+    "text-display-s",
+  ],
+  label: ["text-label", "tracking-label"],
+  radius: ["radius-control", "radius-chip", "radius-field", "radius-card"],
+  shadow: ["shadow-card", "shadow-lift"],
+  ease: ["ease-standard", "ease-exit"],
+  container: ["container-page", "container-reading"],
+};
