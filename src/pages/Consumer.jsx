@@ -91,7 +91,6 @@ export default function Consumer() {
         <AsciiSkin
           color="#57527a"
           opacity={0.1}
-          snakeColor="#ff6a4d"
           snakeOpacity={0.45}
           snakes={4}
           cell={11}
@@ -127,7 +126,6 @@ export default function Consumer() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeColor="#2bb5a0"
           snakeOpacity={0.7}
           snakes={4}
           cell={11}
@@ -190,7 +188,6 @@ export default function Consumer() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeColor="#ff6a4d"
           snakeOpacity={0.65}
           snakes={4}
           cell={11}
@@ -229,7 +226,6 @@ export default function Consumer() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeColor="#4257f5"
           snakeOpacity={0.6}
           snakes={4}
           cell={11}
@@ -348,7 +344,6 @@ export default function Consumer() {
         <AsciiSkin
           color="#ffc940"
           opacity={0.16}
-          snakeColor="#ffc940"
           snakeOpacity={0.6}
           snakes={3}
           cell={11}
@@ -415,7 +410,6 @@ export default function Consumer() {
           tone="dark"
           color="#ffc940"
           opacity={0.16}
-          snakeColor="#ffc940"
           snakeOpacity={0.6}
           snakes={3}
           cell={10}

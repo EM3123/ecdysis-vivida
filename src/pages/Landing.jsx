@@ -34,7 +34,6 @@ export default function Landing() {
       <AsciiSkin
         color="#57527a"
         opacity={0.1}
-        snakeColor="#2bb5a0"
         snakeOpacity={0.5}
         snakes={4}
         cell={11}
@@ -131,7 +130,6 @@ export default function Landing() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeColor="#2bb5a0"
           snakeOpacity={0.7}
           snakes={4}
           cell={11}

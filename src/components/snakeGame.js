@@ -1,12 +1,11 @@
-// A small game of Snake, played by bots, drawn in text.
+// A game of Snake, played by bots, drawn in text.
 //
 // Pure logic with no DOM, so it can be tested in Node and rendered by any
 // surface. Everything random comes from a seeded generator, so a given seed
 // replays the same game, which is what makes the tests meaningful.
 //
-// The rules are the classic ones with one change: the board wraps, so there
-// are no walls to die against. A snake dies only by running into a body (its
-// own, or another snake's) or by head-on contact.
+// The board has walls, as Snake does. A snake dies by running into a wall, into
+// a body (its own or another snake's), or head-on into another head.
 //
 // The bots play like careful players at first. They route toward the nearest
 // apple, refuse dead ends, and keep away from other heads. Then, as the game
@@ -14,18 +13,30 @@
 // snakes at all. That is what makes them run into each other after a while,
 // instead of all surviving forever or all dying at once.
 //
+// Drawing. Each playable cell is two characters wide, so a snake is a chunky
+// block and reads from across a room. The layers are returned separately so a
+// renderer can colour each snake like one of the bands, with the heads and
+// apples in the gold accent.
+//
 // Performance. A full-board search per bot cost ~8ms a tick, and a page can
-// hold eight of these. The bots only need the distance from each candidate
-// step to its nearest apple, so each search stops as soon as it finds one,
-// which is usually within a few cells. Scratch buffers are reused with a
-// generation counter instead of being reallocated, so a tick allocates almost
-// nothing.
+// hold a dozen of these. The bots only need the distance from each candidate
+// step to its nearest apple, so each search stops as soon as it finds one.
+// Scratch buffers are reused with a generation counter instead of reallocated.
 
 const DX = [0, 1, 0, -1]; // up, right, down, left
 const DY = [-1, 0, 1, 0];
 const OPPOSITE = [2, 3, 0, 1];
 const APPLE_SEARCH = 80; // give up looking for food beyond this many steps
 const ROOM_CAP = 60; // how much open space is worth counting
+
+// Head glyph per heading, two characters wide. The eyes face the direction.
+const HEAD = ["^^", "@>", "vv", "<@"];
+// Body segments alternate, so the body reads as ribbed scale.
+const SCALE_A = "/\\";
+const SCALE_B = "\\/";
+const TAIL = "..";
+const APPLE = "()";
+const CRASH = "XX";
 
 /** Seeded PRNG (mulberry32). Same seed, same game. */
 export function mulberry32(seed) {
@@ -38,7 +49,7 @@ export function mulberry32(seed) {
   };
 }
 
-const wrap = (v, n) => ((v % n) + n) % n;
+const inside = (w, x, y) => x >= 0 && y >= 0 && x < w.cols && y < w.rows;
 
 export function createWorld({
   cols,
@@ -70,7 +81,14 @@ export function createWorld({
     snakes: [],
     apples: new Map(), // key -> {x, y}
     sparkles: [],
-    stats: { eaten: 0, deaths: 0, byOther: 0, headOn: 0, self: 0 },
+    stats: {
+      eaten: 0,
+      deaths: 0,
+      byOther: 0,
+      headOn: 0,
+      self: 0,
+      wall: 0,
+    },
     lastDeaths: [],
     // Reused across every search. `stamp` marks visited cells with the current
     // generation, so nothing needs clearing between searches.
@@ -137,19 +155,31 @@ function freeCell(world, occ) {
 
 function spawnSnake(world, s) {
   const occ = occupancy(world);
-  const p = freeCell(world, occ);
-  if (!p) return false;
-  s.dir = Math.floor(world.rng() * 4);
-  s.body = [];
-  // Lay the body out behind the head so it starts connected.
-  for (let i = 0; i < world.startLength; i += 1) {
-    s.body.push({
-      x: wrap(p.x - DX[s.dir] * i, world.cols),
-      y: wrap(p.y - DY[s.dir] * i, world.rows),
-    });
+  for (let attempt = 0; attempt < 400; attempt += 1) {
+    const p = freeCell(world, occ);
+    if (!p) return false;
+    const dir = Math.floor(world.rng() * 4);
+    const body = [];
+    let ok = true;
+    // Lay the body out behind the head, and only accept a spawn that fits
+    // inside the walls and touches nothing.
+    for (let i = 0; i < world.startLength; i += 1) {
+      const x = p.x - DX[dir] * i;
+      const y = p.y - DY[dir] * i;
+      if (!inside(world, x, y) || occ.has(key(world, x, y))) {
+        ok = false;
+        break;
+      }
+      body.push({ x, y });
+    }
+    if (ok) {
+      s.dir = dir;
+      s.body = body;
+      s.alive = true;
+      return true;
+    }
   }
-  s.alive = true;
-  return true;
+  return false;
 }
 
 function replenishApples(world) {
@@ -188,7 +218,6 @@ function stepsToApple(world, owner, appleMask, self, reckless, startK) {
   world.scratch.gen += 1;
   const gen = world.scratch.gen;
   const cols = world.cols;
-  const rows = world.rows;
 
   let head = 0;
   let tail = 0;
@@ -205,12 +234,9 @@ function stepsToApple(world, owner, appleMask, self, reckless, startK) {
     const x = k % cols;
     const y = (k - x) / cols;
     for (let d = 0; d < 4; d += 1) {
-      let nx = x + DX[d];
-      if (nx < 0) nx += cols;
-      else if (nx >= cols) nx -= cols;
-      let ny = y + DY[d];
-      if (ny < 0) ny += rows;
-      else if (ny >= rows) ny -= rows;
+      const nx = x + DX[d];
+      const ny = y + DY[d];
+      if (!inside(world, nx, ny)) continue;
       const nk = ny * cols + nx;
       if (stamp[nk] === gen) continue;
       stamp[nk] = gen;
@@ -230,7 +256,6 @@ function roomFrom(world, owner, self, reckless, startK) {
   world.scratch.gen += 1;
   const gen = world.scratch.gen;
   const cols = world.cols;
-  const rows = world.rows;
 
   let head = 0;
   let tail = 0;
@@ -244,12 +269,9 @@ function roomFrom(world, owner, self, reckless, startK) {
     const x = k % cols;
     const y = (k - x) / cols;
     for (let d = 0; d < 4; d += 1) {
-      let nx = x + DX[d];
-      if (nx < 0) nx += cols;
-      else if (nx >= cols) nx -= cols;
-      let ny = y + DY[d];
-      if (ny < 0) ny += rows;
-      else if (ny >= rows) ny -= rows;
+      const nx = x + DX[d];
+      const ny = y + DY[d];
+      if (!inside(world, nx, ny)) continue;
       const nk = ny * cols + nx;
       if (stamp[nk] === gen) continue;
       stamp[nk] = gen;
@@ -265,7 +287,6 @@ function roomFrom(world, owner, self, reckless, startK) {
 /** Pick a direction for one bot. Reads the world, never writes it. */
 function decide(world, s, owner, appleMask, reckless) {
   const cols = world.cols;
-  const rows = world.rows;
   const head = s.body[0];
 
   let best = s.dir;
@@ -273,8 +294,9 @@ function decide(world, s, owner, appleMask, reckless) {
 
   for (let d = 0; d < 4; d += 1) {
     if (s.body.length > 1 && d === OPPOSITE[s.dir]) continue;
-    const nx = (head.x + DX[d] + cols) % cols;
-    const ny = (head.y + DY[d] + rows) % rows;
+    const nx = head.x + DX[d];
+    const ny = head.y + DY[d];
+    if (!inside(world, nx, ny)) continue; // a wall is never a candidate
     const nk = ny * cols + nx;
     if (blocked(owner, s, reckless, nk)) continue;
 
@@ -288,9 +310,7 @@ function decide(world, s, owner, appleMask, reckless) {
       for (const other of world.snakes) {
         if (!other.alive || other.id === s.id) continue;
         const oh = other.body[0];
-        const ddx = Math.min(Math.abs(oh.x - nx), cols - Math.abs(oh.x - nx));
-        const ddy = Math.min(Math.abs(oh.y - ny), rows - Math.abs(oh.y - ny));
-        if (ddx + ddy <= 1) headNear += 6;
+        if (Math.abs(oh.x - nx) + Math.abs(oh.y - ny) <= 1) headNear += 6;
       }
     }
 
@@ -335,17 +355,16 @@ export function tick(world) {
     const d = decide(world, s, owner, appleMask, reckless);
     s.dir = d;
     const head = s.body[0];
-    const nh = {
-      x: (head.x + DX[d] + world.cols) % world.cols,
-      y: (head.y + DY[d] + world.rows) % world.rows,
-    };
-    const eats = appleMask[nh.y * world.cols + nh.x] === 1;
-    planned.push({ s, nh, eats, next: null });
+    const nh = { x: head.x + DX[d], y: head.y + DY[d] };
+    const wall = !inside(world, nh.x, nh.y);
+    const eats = !wall && appleMask[nh.y * world.cols + nh.x] === 1;
+    planned.push({ s, nh, eats, wall, next: [] });
   }
 
   // 2. The body each snake will have after moving. Tails only vacate when the
-  //    snake did not eat.
+  //    snake did not eat. A snake that hits a wall has no body to claim.
   for (const p of planned) {
+    if (p.wall) continue;
     const next = [p.nh, ...p.s.body];
     if (!p.eats) next.pop();
     p.next = next;
@@ -364,11 +383,15 @@ export function tick(world) {
   // 4. Work out who died, and why.
   const dead = [];
   for (const p of planned) {
+    if (p.wall) {
+      dead.push({ p, cause: "wall" });
+      continue;
+    }
     const hk = key(world, p.nh.x, p.nh.y);
     if ((claims.get(hk) || 0) <= 1) continue;
     let cause = "self";
     for (const q of planned) {
-      if (q === p) continue;
+      if (q === p || q.wall) continue;
       if (q.next.some((c) => c.x === p.nh.x && c.y === p.nh.y)) {
         cause = q.nh.x === p.nh.x && q.nh.y === p.nh.y ? "headOn" : "other";
         break;
@@ -389,25 +412,29 @@ export function tick(world) {
     p.s.body = p.next;
   }
 
-  // 6. The dead leave food behind, and go away for a while.
+  // 6. The dead leave food where they were, and go away for a while. They are
+  //    still in their old body here, so the food comes from that.
   for (const { p, cause } of dead) {
     world.stats.deaths += 1;
     if (cause === "other") world.stats.byOther += 1;
     else if (cause === "headOn") world.stats.headOn += 1;
+    else if (cause === "wall") world.stats.wall += 1;
     else world.stats.self += 1;
+
+    const at = p.s.body[0];
     world.lastDeaths.push({
       id: p.s.id,
       cause,
       step: world.step,
-      x: p.nh.x,
-      y: p.nh.y,
+      x: at.x,
+      y: at.y,
     });
-    p.s.alive = false;
-    p.s.respawnIn = world.respawnSteps;
-    p.next.forEach((c, i) => {
+    p.s.body.forEach((c, i) => {
       if (i % 2 === 0)
         world.apples.set(key(world, c.x, c.y), { x: c.x, y: c.y });
     });
+    p.s.alive = false;
+    p.s.respawnIn = world.respawnSteps;
     p.s.body = [];
   }
 
@@ -435,7 +462,7 @@ export function tick(world) {
 function updateSparkles(world) {
   for (const sp of world.sparkles) sp.life -= 1;
   world.sparkles = world.sparkles.filter((sp) => sp.life > 0);
-  const want = Math.round((world.cols * world.rows) / 260);
+  const want = Math.round((world.cols * world.rows) / 300);
   while (world.sparkles.length < want) {
     const x = Math.floor(world.rng() * world.cols);
     const y = Math.floor(world.rng() * world.rows);
@@ -448,24 +475,99 @@ function updateSparkles(world) {
   }
 }
 
-/** The grid as rows of text. Priority: heads, bodies, apples, sparkles. */
-export function render(world) {
-  const grid = Array.from({ length: world.rows }, () =>
-    new Array(world.cols).fill(" "),
-  );
-  for (const sp of world.sparkles) grid[sp.y][sp.x] = sp.ch;
-  for (const a of world.apples.values()) grid[a.y][a.x] = "%";
+// ---- drawing ---------------------------------------------------------------
+
+function emptyGrid(w, h) {
+  return Array.from({ length: h }, () => new Array(w).fill(null));
+}
+
+/**
+ * The board as separate layers of two-character cells. Grid coordinates are
+ * offset by one for the border, so playable (x, y) sits at grid (x + 1, y + 1).
+ */
+function gridsFor(world) {
+  const W = world.cols + 2;
+  const H = world.rows + 2;
+  const frame = emptyGrid(W, H);
+  const accent = emptyGrid(W, H);
+  const bodies = world.snakes.map(() => emptyGrid(W, H));
+
+  // The border. Corners and edges are drawn in the frame layer.
+  for (let x = 0; x < W; x += 1) {
+    const corner = x === 0 || x === W - 1;
+    frame[0][x] = corner ? "++" : "--";
+    frame[H - 1][x] = corner ? "++" : "--";
+  }
+  for (let y = 1; y < H - 1; y += 1) {
+    frame[y][0] = "| ";
+    frame[y][W - 1] = " |";
+  }
+
+  for (const a of world.apples.values()) accent[a.y + 1][a.x + 1] = APPLE;
+  for (const sp of world.sparkles) accent[sp.y + 1][sp.x + 1] = ` ${sp.ch}`;
+
   for (const s of world.snakes) {
     if (!s.alive) continue;
+    const g = bodies[s.id];
     s.body.forEach((c, i) => {
-      if (i === 0) {
-        grid[c.y][c.x] = ["^", ">", "v", "<"][s.dir];
-      } else {
-        grid[c.y][c.x] = i === s.body.length - 1 ? "." : "o";
-      }
+      const x = c.x + 1;
+      const y = c.y + 1;
+      if (i === 0) accent[y][x] = HEAD[s.dir];
+      else if (i === s.body.length - 1) g[y][x] = TAIL;
+      else g[y][x] = i % 2 === 1 ? SCALE_A : SCALE_B;
     });
   }
-  // A crash shows as an X for one step, where the head went in.
-  for (const d of world.lastDeaths) grid[d.y][d.x] = "X";
-  return grid.map((line) => line.join(""));
+
+  for (const d of world.lastDeaths) accent[d.y + 1][d.x + 1] = CRASH;
+
+  return { frame, accent, bodies };
+}
+
+const rowsOf = (grid) => grid.map((r) => r.map((c) => c ?? "  ").join(""));
+
+/** Write text into the top border, starting after the corner. */
+function label(row, text) {
+  const room = row.length - 4;
+  const t = text.slice(0, room);
+  return row.slice(0, 2) + t + row.slice(2 + t.length);
+}
+
+/**
+ * Each layer as rows of text, ready to drop into its own <pre>. The border
+ * carries the score, so it is obvious a game is being played.
+ */
+export function renderLayers(world) {
+  const g = gridsFor(world);
+  const frameRows = rowsOf(g.frame);
+  const score = String(world.stats.eaten).padStart(4, "0");
+  frameRows[0] = label(frameRows[0], ` SNAKE ${score} `);
+  return {
+    frame: frameRows,
+    accent: rowsOf(g.accent),
+    bodies: g.bodies.map(rowsOf),
+  };
+}
+
+/** All layers merged into one text grid, for tests and quick inspection. */
+export function render(world) {
+  const g = gridsFor(world);
+  const W = world.cols + 2;
+  const H = world.rows + 2;
+  const out = [];
+  for (let y = 0; y < H; y += 1) {
+    let line = "";
+    for (let x = 0; x < W; x += 1) {
+      const layers = [g.accent, ...g.bodies, g.frame];
+      let cell = "  ";
+      for (const layer of layers) {
+        if (layer[y][x] !== null) {
+          cell = layer[y][x];
+          break;
+        }
+      }
+      line += cell;
+    }
+    out.push(line);
+  }
+  return out;
 }

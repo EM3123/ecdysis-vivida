@@ -140,28 +140,41 @@ reads no layout, which is what keeps it off the critical path.
 
 ## The ASCII field, and the game in it
 
-Every section carries an `AsciiSkin` field behind its content (`-z-10` inside an
-`isolate` section, so text is never covered). A field is two `<pre>` layers:
+Every section carries an `AsciiSkin` field, layered behind its content (`-z-10`
+inside an `isolate` section, so text is never covered). A field is a stack of
+`<pre>` layers, each a different colour:
 
 1. **the skin**: a scale texture, structure-based ASCII, with a molt wave passing
    down it. Ecdysis is the shedding of an outer skin, so the molt is the point.
-2. **the game**: a real game of Snake played by bots, from `src/components/snakeGame.js`.
+2. **the frame**: a bordered board, with the score written into its top edge
+   (`SNAKE 0042`), so it is obvious a game is being played.
+3. **one layer per snake**, each in one of the five band designs (indigo, teal,
+   blue, yellow, coral). The body is scale ribbing, `/\` and `\/`, so a snake
+   reads as a band.
+4. **the accent**: heads (`@>`, `<@`, `^^`, `vv`), apples `()` and crashes `XX`,
+   in the band gold.
 
-The bots hunt apples, refuse dead ends, and keep away from each other while they
-are careful. Each one then gets a growing chance per step to stop checking other
-snakes, so they start running into each other after about 8 to 50 seconds. A
-crash shows as an `X` for one step, and the dead leave apples behind. The board
-wraps, so nothing dies against a wall.
+The game itself is `src/components/snakeGame.js`, pure logic with no DOM. The
+board has walls, as Snake does. The bots hunt apples, refuse dead ends, and keep
+away from each other while they are careful. Each one then gets a growing chance
+per step to stop checking other snakes, so they start running into each other
+after about 8 to 50 seconds. A crash shows as an `XX` for one step, and the dead
+leave apples where they were.
 
-The rules are pure logic with no DOM, which is why they are tested. Run them with:
+Each playable cell is two characters wide and the game text is 21px, so a snake
+is a chunky block you can read from across a room. The skin and the game use
+different font sizes, so they have separate grids.
+
+The rules are tested. Run them with:
 
 ```bash
 npm run test:snake
 ```
 
 The test plays 15 simulated minutes on three seeds and checks that bots eat, the
-board never goes empty, every body stays a connected chain, crashes wait for the
-grace period, and an `X` is drawn when one happens.
+board never goes empty, no snake ever leaves the walls, every body stays a
+connected chain, crashes wait for the grace period, and an `XX` is drawn when one
+happens.
 
 Three things that look right in the code and were wrong in practice:
 

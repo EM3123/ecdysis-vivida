@@ -77,7 +77,6 @@ export default function Investors() {
         <AsciiSkin
           color="#57527a"
           opacity={0.1}
-          snakeColor="#57527a"
           snakeOpacity={0.65}
           snakes={4}
           cell={11}
@@ -104,7 +103,6 @@ export default function Investors() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeColor="#2bb5a0"
           snakeOpacity={0.7}
           snakes={4}
           cell={11}
@@ -136,7 +134,6 @@ export default function Investors() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeColor="#ff6a4d"
           snakeOpacity={0.65}
           snakes={4}
           cell={11}
@@ -192,7 +189,6 @@ export default function Investors() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeColor="#4257f5"
           snakeOpacity={0.6}
           snakes={4}
           cell={11}
@@ -219,7 +215,6 @@ export default function Investors() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeColor="#2bb5a0"
           snakeOpacity={0.7}
           snakes={4}
           cell={11}
@@ -306,7 +301,6 @@ export default function Investors() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeColor="#ff6a4d"
           snakeOpacity={0.65}
           snakes={4}
           cell={11}
@@ -356,7 +350,6 @@ export default function Investors() {
           tone="dark"
           color="#ffc940"
           opacity={0.16}
-          snakeColor="#ffc940"
           snakeOpacity={0.6}
           snakes={3}
           cell={10}

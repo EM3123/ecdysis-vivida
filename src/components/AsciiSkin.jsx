@@ -1,63 +1,85 @@
 import { useEffect, useRef } from "react";
-import { createWorld, render, tick } from "./snakeGame.js";
+import { createWorld, renderLayers, tick } from "./snakeGame.js";
 
-// A snakeskin field, rendered as text, with a game of snake played across it.
+// A snakeskin field, drawn in text, with a game of snake played across it.
 //
-// Two layers, two <pre> elements sharing one grid, so each can carry its own
-// colour without wrapping thousands of characters in spans:
-//   1. the skin: a scale field (structure-based ASCII, Xu, Zhang & Wong 2010),
-//      characters tracing each scale's arc, with a molt wave passing down it
-//   2. the game: bot snakes hunting apples, avoiding each other, and eventually
-//      running into each other. The rules live in snakeGame.js and are tested
-//      there, so this file only draws and times.
+// Layers, each a <pre> sharing the box:
+//   1. the skin: a scale texture (structure-based ASCII, Xu, Zhang & Wong 2010)
+//      with a molt wave passing down it. Ecdysis is the shedding of an outer
+//      skin, so the molt is the point of the skin.
+//   2. the frame: the board's border, with the score written into its top edge
+//   3. one layer per snake, each in a design colour from the band range
+//   4. the accent: heads, apples and crashes, in the gold
 //
-// Ecdysis is the shedding of an outer skin, so the molt is the point of the
-// skin, and the snakes are the animal the brand is named for.
+// The game itself lives in snakeGame.js and is tested there. This file only
+// measures, draws and times.
 
 const RAMP = " ·:-=";
 const SCALE_W = 11;
 const SCALE_H = 4;
-const FIELD_FPS = 14; // the molt wave; a background texture doesn't need more
+const FIELD_FPS = 14; // the molt; a background texture does not need more
 const STEP_HZ = 7; // how often the snakes move: a retro game pace
 const SETTLE_STEPS = 30; // run the game a little before the first paint
 const MOLT_SPEED = 0.035; // rows per second the molt wave travels
+const CHAR_W = 0.6; // monospace advance, as a fraction of the font size
 
-// Each mounted instance gets its own seed so no two fields play the same game.
+// The five designs, as they read on cream and on ink.
+const LIGHT_PALETTE = ["#1c1a3a", "#2bb5a0", "#4257f5", "#ff6a4d"];
+const DARK_PALETTE = ["#ffc940", "#2bb5a0", "#ff6a4d", "#fed468"];
+
+// Each mounted field gets its own seed, so no two play the same game.
 let instances = 0;
+
+const monoFont =
+  'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace';
 
 export default function AsciiSkin({
   className = "",
   color = "#57527a",
-  opacity = 0.14,
-  snakeColor,
-  snakeOpacity,
+  opacity = 0.1,
+  palette,
+  accent,
   snakes = 3,
+  snakeOpacity = 0.85,
+  frameOpacity,
   cell = 11,
+  gameCell = 21,
   tone = "light",
 }) {
+  const dark = tone === "dark";
+  const colours = palette ?? (dark ? DARK_PALETTE : LIGHT_PALETTE);
+  const accentColour = accent ?? (dark ? "#ffc940" : "#a86f00");
+  const count = Math.min(snakes, colours.length);
+
   const host = useRef(null);
   const skinRef = useRef(null);
-  const gameRef = useRef(null);
+  const frameRef = useRef(null);
+  const accentRef = useRef(null);
+  const bodyRefs = useRef([]);
 
   useEffect(() => {
     const box = host.current;
     const skinEl = skinRef.current;
-    const gameEl = gameRef.current;
-    if (!box || !skinEl || !gameEl) return;
+    const frameEl = frameRef.current;
+    const accentEl = accentRef.current;
+    if (!box || !skinEl || !frameEl || !accentEl) return;
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    const charW = cell * 0.6;
-    const charH = cell;
-
     instances += 1;
     const seed = 1000 + instances * 7919;
 
-    let cols = 0;
-    let rows = 0;
+    // Skin grid, in the small cell.
+    let sCols = 0;
+    let sRows = 0;
+    // Game board, in the large cell. Two characters wide per cell, and the
+    // border takes one cell on each side.
+    let gCols = 0;
+    let gRows = 0;
     let world = null;
+
     let visible = true;
     let raf = 0;
     let last = 0;
@@ -68,17 +90,17 @@ export default function AsciiSkin({
     const drawField = () => {
       const out = [];
       const top = RAMP.length - 1;
-      for (let row = 0; row < rows; row += 1) {
+      for (let row = 0; row < sRows; row += 1) {
         const r = row / SCALE_H;
         const band = Math.floor(r);
         const fy = r - band;
         // The molt: a soft band of brightness travelling down the field. The
-        // scales it crosses are the newer skin, so it reads as shedding.
-        let p = row / rows - t * MOLT_SPEED;
+        // scales it crosses are the newer skin.
+        let p = row / sRows - t * MOLT_SPEED;
         p -= Math.floor(p);
         const molt = Math.exp(-(((p - 0.5) / 0.16) ** 2)) * 0.5;
         let line = "";
-        for (let col = 0; col < cols; col += 1) {
+        for (let col = 0; col < sCols; col += 1) {
           const c = col / SCALE_W + (band % 2) * 0.5;
           const fx = c - Math.floor(c) - 0.5;
           const dome = 0.12 + 3.2 * fx * fx;
@@ -91,21 +113,32 @@ export default function AsciiSkin({
     };
 
     const drawGame = () => {
-      if (world) gameEl.textContent = render(world).join("\n");
+      if (!world) return;
+      const layers = renderLayers(world);
+      frameEl.textContent = layers.frame.join("\n");
+      accentEl.textContent = layers.accent.join("\n");
+      layers.bodies.forEach((rows, i) => {
+        const el = bodyRefs.current[i];
+        if (el) el.textContent = rows.join("\n");
+      });
     };
 
-    /** Size the grid to the box. Returns true if the grid changed. */
+    /** Size both grids to the box. Returns true if the game board changed. */
     const measure = () => {
       const r = box.getBoundingClientRect();
-      const nc = Math.max(12, Math.ceil(r.width / charW));
-      const nr = Math.max(8, Math.ceil(r.height / charH));
-      if (world && nc === cols && nr === rows) return false;
-      cols = nc;
-      rows = nr;
+      sCols = Math.max(12, Math.ceil(r.width / (cell * CHAR_W)));
+      sRows = Math.max(8, Math.ceil(r.height / cell));
+
+      const blockW = 2 * gameCell * CHAR_W;
+      const nc = Math.max(8, Math.floor(r.width / blockW) - 2);
+      const nr = Math.max(6, Math.floor(r.height / gameCell) - 2);
+      if (world && nc === gCols && nr === gRows) return false;
+      gCols = nc;
+      gRows = nr;
       world = createWorld({
-        cols,
-        rows,
-        snakes,
+        cols: gCols,
+        rows: gRows,
+        snakes: count,
         seed,
         stepsPerSecond: STEP_HZ,
       });
@@ -141,10 +174,9 @@ export default function AsciiSkin({
     drawGame();
 
     const ro = new ResizeObserver(() => {
-      if (measure()) {
-        drawField();
-        drawGame();
-      }
+      const changed = measure();
+      drawField();
+      if (changed) drawGame();
     });
     ro.observe(box);
 
@@ -183,17 +215,28 @@ export default function AsciiSkin({
       io.disconnect();
       mo.disconnect();
     };
-  }, [cell, snakes]);
+  }, [cell, gameCell, count]);
 
-  const base = {
+  const skinStyle = {
     margin: 0,
     fontSize: `${cell}px`,
     lineHeight: 1,
-    fontFamily:
-      'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
+    fontFamily: monoFont,
     whiteSpace: "pre",
     letterSpacing: 0,
-    mixBlendMode: tone === "dark" ? "screen" : "multiply",
+    mixBlendMode: dark ? "screen" : "multiply",
+  };
+  const gameStyle = {
+    margin: 0,
+    position: "absolute",
+    inset: 0,
+    fontSize: `${gameCell}px`,
+    lineHeight: 1,
+    fontFamily: monoFont,
+    whiteSpace: "pre",
+    letterSpacing: 0,
+    fontWeight: 700,
+    mixBlendMode: dark ? "screen" : "multiply",
   };
 
   return (
@@ -202,16 +245,27 @@ export default function AsciiSkin({
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden select-none ${className}`}
     >
-      <pre ref={skinRef} style={{ ...base, color, opacity }} />
+      <pre ref={skinRef} style={{ ...skinStyle, color, opacity }} />
       <pre
-        ref={gameRef}
+        ref={frameRef}
         style={{
-          ...base,
-          position: "absolute",
-          inset: 0,
-          color: snakeColor ?? color,
-          opacity: snakeOpacity ?? Math.min(1, opacity * 2.6),
+          ...gameStyle,
+          color,
+          opacity: frameOpacity ?? Math.min(0.6, opacity * 3),
         }}
+      />
+      {colours.slice(0, count).map((c, i) => (
+        <pre
+          key={`body-${i}`}
+          ref={(el) => {
+            bodyRefs.current[i] = el;
+          }}
+          style={{ ...gameStyle, color: c, opacity: snakeOpacity }}
+        />
+      ))}
+      <pre
+        ref={accentRef}
+        style={{ ...gameStyle, color: accentColour, opacity: snakeOpacity }}
       />
     </div>
   );

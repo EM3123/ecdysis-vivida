@@ -244,7 +244,6 @@ export default function VividaEducational() {
             <AsciiSkin
               color="#57527a"
               opacity={0.1}
-              snakeColor="#2bb5a0"
               snakeOpacity={0.5}
               snakes={4}
               cell={11}
@@ -320,7 +319,6 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeColor="#2bb5a0"
             snakeOpacity={0.7}
             snakes={4}
             cell={11}
@@ -386,7 +384,6 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeColor="#ff6a4d"
             snakeOpacity={0.65}
             snakes={4}
             cell={11}
@@ -416,7 +413,6 @@ export default function VividaEducational() {
                     className="-z-10"
                     color="#57527a"
                     opacity={0.1}
-                    snakeColor="#4257f5"
                     snakeOpacity={0.6}
                     snakes={4}
                     cell={11}
@@ -437,7 +433,6 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeColor="#2bb5a0"
             snakeOpacity={0.7}
             snakes={4}
             cell={11}
@@ -572,7 +567,6 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeColor="#ff6a4d"
             snakeOpacity={0.65}
             snakes={4}
             cell={11}
@@ -603,7 +597,6 @@ export default function VividaEducational() {
           <AsciiSkin
             color="#57527a"
             opacity={0.1}
-            snakeColor="#4257f5"
             snakeOpacity={0.4}
             snakes={3}
             cell={11}
@@ -679,13 +672,13 @@ export default function VividaEducational() {
             </div>
 
             <Reveal>
-              <div className="relative overflow-hidden bg-ink-800 p-8 font-sans">
+              <div className="relative isolate overflow-hidden bg-ink-800 p-8 font-sans">
                 <AsciiSkin
+                  className="-z-10"
                   color="#ffc940"
                   opacity={0.16}
-                  snakeColor="#ffc940"
-                  snakeOpacity={0.6}
-                  snakes={3}
+                  snakeOpacity={0.45}
+                  snakes={2}
                   cell={10}
                   tone="dark"
                 />
@@ -712,7 +705,6 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeColor="#4257f5"
             snakeOpacity={0.6}
             snakes={4}
             cell={11}
@@ -783,7 +775,6 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeColor="#2bb5a0"
             snakeOpacity={0.7}
             snakes={4}
             cell={11}
@@ -840,7 +831,6 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeColor="#ff6a4d"
             snakeOpacity={0.65}
             snakes={4}
             cell={11}
@@ -893,7 +883,6 @@ export default function VividaEducational() {
           <AsciiSkin
             color="#ffc940"
             opacity={0.16}
-            snakeColor="#ffc940"
             snakeOpacity={0.6}
             snakes={3}
             cell={10}
