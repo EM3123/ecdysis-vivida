@@ -76,10 +76,10 @@ export default function Investors() {
         {/* Paper grain only. The financial tables below stay undecorated. */}
         <AsciiSkin
           color="#57527a"
-          opacity={0.09}
+          opacity={0.1}
           snakeColor="#57527a"
-          snakeOpacity={0.3}
-          snakes={2}
+          snakeOpacity={0.65}
+          snakes={4}
           cell={11}
         />
         <div className="relative mx-auto max-w-4xl space-y-6">
@@ -99,7 +99,17 @@ export default function Investors() {
       </section>
 
       {/* The honesty banner. This page is a frame, not a filing. */}
-      <section className="px-6 pb-14">
+      <section className="px-6 pb-14 relative isolate overflow-hidden">
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeColor="#2bb5a0"
+          snakeOpacity={0.7}
+          snakes={4}
+          cell={11}
+        />
+
         <div className="mx-auto max-w-4xl">
           <div className="flex gap-4 border border-coral/40 bg-coral/5 p-6 font-sans">
             <AlertTriangle
@@ -121,7 +131,17 @@ export default function Investors() {
         </div>
       </section>
 
-      <section className="border-y border-bone-200 bg-white px-6 py-20">
+      <section className="border-y border-bone-200 bg-white px-6 py-20 relative isolate overflow-hidden">
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeColor="#ff6a4d"
+          snakeOpacity={0.65}
+          snakes={4}
+          cell={11}
+        />
+
         <div className="mx-auto max-w-4xl space-y-10">
           <Reveal>
             <h2 className="font-sans text-sm tracking-widest text-ash-600 uppercase">
@@ -167,7 +187,17 @@ export default function Investors() {
         </div>
       </section>
 
-      <section className="px-6 py-20">
+      <section className="px-6 py-20 relative isolate overflow-hidden">
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeColor="#4257f5"
+          snakeOpacity={0.6}
+          snakes={4}
+          cell={11}
+        />
+
         <div className="mx-auto max-w-4xl space-y-10">
           <Reveal>
             <h2 className="font-sans text-sm tracking-widest text-ash-600 uppercase">
@@ -184,7 +214,17 @@ export default function Investors() {
         </div>
       </section>
 
-      <section className="border-y border-bone-200 bg-white px-6 py-20">
+      <section className="border-y border-bone-200 bg-white px-6 py-20 relative isolate overflow-hidden">
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeColor="#2bb5a0"
+          snakeOpacity={0.7}
+          snakes={4}
+          cell={11}
+        />
+
         <div className="mx-auto max-w-4xl space-y-10">
           <Reveal>
             <h2 className="font-sans text-sm tracking-widest text-ash-600 uppercase">
@@ -261,7 +301,17 @@ export default function Investors() {
         </div>
       </section>
 
-      <section className="px-6 py-20">
+      <section className="px-6 py-20 relative isolate overflow-hidden">
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeColor="#ff6a4d"
+          snakeOpacity={0.65}
+          snakes={4}
+          cell={11}
+        />
+
         <div className="mx-auto max-w-4xl space-y-10">
           <Reveal>
             <h2 className="font-sans text-sm tracking-widest text-ash-600 uppercase">
@@ -300,7 +350,18 @@ export default function Investors() {
         </div>
       </section>
 
-      <footer className="bg-ink-900 px-6 py-12 text-center font-sans">
+      <footer className="bg-ink-900 px-6 py-12 text-center font-sans relative isolate overflow-hidden">
+        <AsciiSkin
+          className="-z-10"
+          tone="dark"
+          color="#ffc940"
+          opacity={0.16}
+          snakeColor="#ffc940"
+          snakeOpacity={0.6}
+          snakes={3}
+          cell={10}
+        />
+
         <p className="text-xs tracking-widest text-gold-600 uppercase">
           Vivida — Investor brief
         </p>

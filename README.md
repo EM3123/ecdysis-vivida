@@ -138,30 +138,46 @@ The scroll-spy measures section offsets once and re-measures only on resize and 
 `document.fonts.ready`. Its scroll handler is passive, coalesced into one rAF, and
 reads no layout, which is what keeps it off the critical path.
 
-## The ASCII skin, and the snakes
+## The ASCII field, and the game in it
 
-`AsciiSkin.jsx` paints two text layers over one grid, as two `<pre>` elements so
-each can carry its own colour without wrapping thousands of characters in spans:
+Every section carries an `AsciiSkin` field behind its content (`-z-10` inside an
+`isolate` section, so text is never covered). A field is two `<pre>` layers:
 
-1. **the skin** — a static scale field, structure-based ASCII, characters
-   tracing each scale's parabolic arc
-2. **the snakes** — agents that wander the grid and leave a body behind them
+1. **the skin**: a scale texture, structure-based ASCII, with a molt wave passing
+   down it. Ecdysis is the shedding of an outer skin, so the molt is the point.
+2. **the game**: a real game of Snake played by bots, from `src/components/snakeGame.js`.
 
-The snakes are why it moves. It is a band named after a snake, in five designs a
-child picks, so the motion is the animal the brand is named for. Each one has a
-heading driven by two slow sines of different periods (noise, never
-`Math.random` per frame — random each tick reads as jitter, not as something
-alive) and a travelling sine down the body, which is roughly how a real snake
-moves and what separates a slither from a line being dragged. Body glyphs are
-direction-aware: `~` on horizontals, `|` on verticals, `/` and `\` on diagonals.
+The bots hunt apples, refuse dead ends, and keep away from each other while they
+are careful. Each one then gets a growing chance per step to stop checking other
+snakes, so they start running into each other after about 8 to 50 seconds. A
+crash shows as an `X` for one step, and the dead leave apples behind. The board
+wraps, so nothing dies against a wall.
 
-Two things that are easy to get wrong here. The trail stores one point per tick
-and a tick advances well under one cell, so the trail has to be long in POINTS
-for the body to be long in CELLS — 16 points renders as about six characters.
-And the slither amplitude has to stay under about half a cell: at 0.9 with a
-short wavelength, neighbouring segments land a cell apart in opposite directions
-and the body breaks into dots. There is a connectivity check worth re-running
-after any tuning — every filled cell should have a filled 8-neighbour.
+The rules are pure logic with no DOM, which is why they are tested. Run them with:
+
+```bash
+npm run test:snake
+```
+
+The test plays 15 simulated minutes on three seeds and checks that bots eat, the
+board never goes empty, every body stays a connected chain, crashes wait for the
+grace period, and an `X` is drawn when one happens.
+
+Three things that look right in the code and were wrong in practice:
+
+- The apple search is bounded to the nearest food, not run across the whole
+  board. A full-board search per bot was about 8 ms a tick, and a page holds a
+  dozen of these. Bounded, it is about 0.4 ms. Re-profile before changing it.
+- Array destructuring inside a hot loop allocates an iterator per step. It cost
+  about 18 ms a tick. Use index loops in anything that runs per cell.
+- A snake's trail has to be long in points for its body to be long in cells,
+  because one tick moves well under one cell. And the slither amplitude has to
+  stay under half a cell, or neighbouring segments land a cell apart in opposite
+  directions and the body breaks into dots.
+
+The fields are visible but deliberately quiet on paper: the skin at about 0.1
+opacity, the snakes at about 0.6 on the light sections and 0.6 on ink. Those are
+the dials. `snakes`, `snakeOpacity` and `opacity` are props on each call site.
 
 ## Motion, and switching it off
 

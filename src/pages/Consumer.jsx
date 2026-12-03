@@ -90,7 +90,7 @@ export default function Consumer() {
       <section className="relative overflow-hidden px-6 pt-32 pb-20">
         <AsciiSkin
           color="#57527a"
-          opacity={0.12}
+          opacity={0.1}
           snakeColor="#ff6a4d"
           snakeOpacity={0.45}
           snakes={4}
@@ -122,7 +122,17 @@ export default function Consumer() {
         </div>
       </section>
 
-      <section className="border-y border-bone-200 bg-white px-6 py-20">
+      <section className="border-y border-bone-200 bg-white px-6 py-20 relative isolate overflow-hidden">
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeColor="#2bb5a0"
+          snakeOpacity={0.7}
+          snakes={4}
+          cell={11}
+        />
+
         <div className="mx-auto max-w-4xl space-y-10">
           <Reveal>
             <h2 className="text-3xl leading-snug font-light text-ink-900">
@@ -175,7 +185,17 @@ export default function Consumer() {
         </div>
       </section>
 
-      <section className="px-6 py-20">
+      <section className="px-6 py-20 relative isolate overflow-hidden">
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeColor="#ff6a4d"
+          snakeOpacity={0.65}
+          snakes={4}
+          cell={11}
+        />
+
         <div className="mx-auto max-w-4xl space-y-10">
           <Reveal>
             <h2 className="text-3xl leading-snug font-light text-ink-900">
@@ -201,7 +221,20 @@ export default function Consumer() {
       </section>
 
       {/* Refundable reservation. Pays through a Stripe-hosted link; see data/reservations.js. */}
-      <section id="reserve" className="px-6 py-20">
+      <section
+        id="reserve"
+        className="px-6 py-20 relative isolate overflow-hidden"
+      >
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeColor="#4257f5"
+          snakeOpacity={0.6}
+          snakes={4}
+          cell={11}
+        />
+
         <div className="mx-auto max-w-4xl space-y-10">
           <Reveal>
             <h2 className="text-3xl leading-snug font-light text-ink-900">
@@ -314,9 +347,9 @@ export default function Consumer() {
       <section className="relative overflow-hidden bg-ink-800 px-6 py-24 text-bone-100">
         <AsciiSkin
           color="#ffc940"
-          opacity={0.22}
+          opacity={0.16}
           snakeColor="#ffc940"
-          snakeOpacity={0.75}
+          snakeOpacity={0.6}
           snakes={3}
           cell={11}
           tone="dark"
@@ -376,7 +409,18 @@ export default function Consumer() {
         </div>
       </section>
 
-      <footer className="bg-ink-900 px-6 py-12 text-center font-sans">
+      <footer className="bg-ink-900 px-6 py-12 text-center font-sans relative isolate overflow-hidden">
+        <AsciiSkin
+          className="-z-10"
+          tone="dark"
+          color="#ffc940"
+          opacity={0.16}
+          snakeColor="#ffc940"
+          snakeOpacity={0.6}
+          snakes={3}
+          cell={10}
+        />
+
         <p className="text-xs tracking-widest text-gold-600 uppercase">
           Vivida / Carnegie Mellon
         </p>

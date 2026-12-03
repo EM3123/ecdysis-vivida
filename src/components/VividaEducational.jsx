@@ -243,7 +243,7 @@ export default function VividaEducational() {
           >
             <AsciiSkin
               color="#57527a"
-              opacity={0.12}
+              opacity={0.1}
               snakeColor="#2bb5a0"
               snakeOpacity={0.5}
               snakes={4}
@@ -314,8 +314,18 @@ export default function VividaEducational() {
 
         <section
           id="wandering"
-          className="border-y border-bone-200 bg-bone-50 px-6 py-24"
+          className="border-y border-bone-200 bg-bone-50 px-6 py-24 relative isolate overflow-hidden"
         >
+          <AsciiSkin
+            className="-z-10"
+            color="#57527a"
+            opacity={0.1}
+            snakeColor="#2bb5a0"
+            snakeOpacity={0.7}
+            snakes={4}
+            cell={11}
+          />
+
           <div className="mx-auto max-w-4xl">
             <Reveal>
               <SectionLabel>I. Wandering</SectionLabel>
@@ -368,7 +378,20 @@ export default function VividaEducational() {
           </div>
         </section>
 
-        <section id="dementia" className="px-6 py-24">
+        <section
+          id="dementia"
+          className="px-6 py-24 relative isolate overflow-hidden"
+        >
+          <AsciiSkin
+            className="-z-10"
+            color="#57527a"
+            opacity={0.1}
+            snakeColor="#ff6a4d"
+            snakeOpacity={0.65}
+            snakes={4}
+            cell={11}
+          />
+
           <div className="mx-auto max-w-4xl space-y-10">
             <Reveal>
               <SectionLabel>II. It doesn't stop with kids</SectionLabel>
@@ -388,7 +411,16 @@ export default function VividaEducational() {
                 <p className="text-2xl leading-snug font-light text-ink-900">
                   "Even a bracelet with essential information would be helpful."
                 </p>
-                <footer className="mt-3 font-sans text-xs text-ash-600">
+                <footer className="mt-3 font-sans text-xs text-ash-600 relative isolate overflow-hidden">
+                  <AsciiSkin
+                    className="-z-10"
+                    color="#57527a"
+                    opacity={0.1}
+                    snakeColor="#4257f5"
+                    snakeOpacity={0.6}
+                    snakes={4}
+                    cell={11}
+                  />
                   Rowe et al., BMC Geriatrics, 2011. The sample was drawn from
                   news reports, which over-represents severe outcomes.
                 </footer>
@@ -399,8 +431,18 @@ export default function VividaEducational() {
 
         <section
           id="comes-off"
-          className="border-y border-bone-200 bg-bone-50 px-6 py-24"
+          className="border-y border-bone-200 bg-bone-50 px-6 py-24 relative isolate overflow-hidden"
         >
+          <AsciiSkin
+            className="-z-10"
+            color="#57527a"
+            opacity={0.1}
+            snakeColor="#2bb5a0"
+            snakeOpacity={0.7}
+            snakes={4}
+            cell={11}
+          />
+
           <div className="mx-auto max-w-4xl space-y-12">
             <Reveal>
               <SectionLabel>III. Why IDs come off</SectionLabel>
@@ -522,7 +564,20 @@ export default function VividaEducational() {
           </div>
         </section>
 
-        <section id="loop" className="px-6 py-24">
+        <section
+          id="loop"
+          className="px-6 py-24 relative isolate overflow-hidden"
+        >
+          <AsciiSkin
+            className="-z-10"
+            color="#57527a"
+            opacity={0.1}
+            snakeColor="#ff6a4d"
+            snakeOpacity={0.65}
+            snakes={4}
+            cell={11}
+          />
+
           <div className="mx-auto max-w-4xl space-y-12">
             <Reveal>
               <SectionLabel>IV. The loop it creates</SectionLabel>
@@ -627,10 +682,10 @@ export default function VividaEducational() {
               <div className="relative overflow-hidden bg-ink-800 p-8 font-sans">
                 <AsciiSkin
                   color="#ffc940"
-                  opacity={0.18}
+                  opacity={0.16}
                   snakeColor="#ffc940"
-                  snakeOpacity={0.7}
-                  snakes={2}
+                  snakeOpacity={0.6}
+                  snakes={3}
                   cell={10}
                   tone="dark"
                 />
@@ -651,8 +706,18 @@ export default function VividaEducational() {
 
         <section
           id="how"
-          className="border-b border-bone-200 bg-bone-50 px-6 py-24"
+          className="border-b border-bone-200 bg-bone-50 px-6 py-24 relative isolate overflow-hidden"
         >
+          <AsciiSkin
+            className="-z-10"
+            color="#57527a"
+            opacity={0.1}
+            snakeColor="#4257f5"
+            snakeOpacity={0.6}
+            snakes={4}
+            cell={11}
+          />
+
           <div className="mx-auto max-w-4xl space-y-12">
             <Reveal>
               <SectionLabel>VI. How it works</SectionLabel>
@@ -710,7 +775,20 @@ export default function VividaEducational() {
           </div>
         </section>
 
-        <section id="falsify" className="px-6 py-24">
+        <section
+          id="falsify"
+          className="px-6 py-24 relative isolate overflow-hidden"
+        >
+          <AsciiSkin
+            className="-z-10"
+            color="#57527a"
+            opacity={0.1}
+            snakeColor="#2bb5a0"
+            snakeOpacity={0.7}
+            snakes={4}
+            cell={11}
+          />
+
           <div className="mx-auto max-w-4xl space-y-10">
             <Reveal>
               <SectionLabel>VII. What would falsify this</SectionLabel>
@@ -754,7 +832,20 @@ export default function VividaEducational() {
           </div>
         </section>
 
-        <section id="notes" className="px-6 py-24">
+        <section
+          id="notes"
+          className="px-6 py-24 relative isolate overflow-hidden"
+        >
+          <AsciiSkin
+            className="-z-10"
+            color="#57527a"
+            opacity={0.1}
+            snakeColor="#ff6a4d"
+            snakeOpacity={0.65}
+            snakes={4}
+            cell={11}
+          />
+
           <div className="mx-auto max-w-4xl space-y-10">
             <Reveal>
               <SectionLabel>Notes &amp; Sources</SectionLabel>
@@ -803,8 +894,8 @@ export default function VividaEducational() {
             color="#ffc940"
             opacity={0.16}
             snakeColor="#ffc940"
-            snakeOpacity={0.65}
-            snakes={2}
+            snakeOpacity={0.6}
+            snakes={3}
             cell={10}
             tone="dark"
           />

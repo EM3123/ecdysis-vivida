@@ -33,7 +33,7 @@ export default function Landing() {
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-bone-100 font-serif text-ink-800 selection:bg-gold-600/40">
       <AsciiSkin
         color="#57527a"
-        opacity={0.12}
+        opacity={0.1}
         snakeColor="#2bb5a0"
         snakeOpacity={0.5}
         snakes={4}
@@ -126,7 +126,17 @@ export default function Landing() {
         </div>
       </div>
 
-      <footer className="relative px-6 pb-8 text-center font-sans">
+      <footer className="relative px-6 pb-8 text-center font-sans isolate overflow-hidden">
+        <AsciiSkin
+          className="-z-10"
+          color="#57527a"
+          opacity={0.1}
+          snakeColor="#2bb5a0"
+          snakeOpacity={0.7}
+          snakes={4}
+          cell={11}
+        />
+
         <p className="mx-auto max-w-xl text-[10px] leading-relaxed text-ash-600">
           Vivida stores caregiver-entered emergency information on the band and
           makes it available by NFC or QR. It does not diagnose, treat, monitor

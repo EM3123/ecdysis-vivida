@@ -1,31 +1,29 @@
 import { useEffect, useRef } from "react";
+import { createWorld, render, tick } from "./snakeGame.js";
 
-// A snakeskin field rendered as text, with snakes moving across it.
+// A snakeskin field, rendered as text, with a game of snake played across it.
 //
 // Two layers, two <pre> elements sharing one grid, so each can carry its own
 // colour without wrapping thousands of characters in spans:
-//   1. the skin — a static scale field, structure-based ASCII (Xu, Zhang &
-//      Wong 2010), characters tracing each scale's parabolic arc
-//   2. the snakes — agents that wander the grid and leave a body behind them
+//   1. the skin: a scale field (structure-based ASCII, Xu, Zhang & Wong 2010),
+//      characters tracing each scale's arc, with a molt wave passing down it
+//   2. the game: bot snakes hunting apples, avoiding each other, and eventually
+//      running into each other. The rules live in snakeGame.js and are tested
+//      there, so this file only draws and times.
 //
-// The snakes are why this moves. It is a band named after a snake, in five
-// designs a child picks, and the motion is the animal the brand is named for.
-// Locomotion is a travelling sine down the body, which is roughly how a real
-// snake moves and what separates a slither from a line being dragged.
+// Ecdysis is the shedding of an outer skin, so the molt is the point of the
+// skin, and the snakes are the animal the brand is named for.
 
 const RAMP = " ·:-=";
 const SCALE_W = 11;
 const SCALE_H = 4;
-const FPS = 15;
+const FIELD_FPS = 14; // the molt wave; a background texture doesn't need more
+const STEP_HZ = 7; // how often the snakes move: a retro game pace
+const SETTLE_STEPS = 30; // run the game a little before the first paint
+const MOLT_SPEED = 0.035; // rows per second the molt wave travels
 
-const HEAD = "@";
-const TAIL = ".";
-// Structure-based body: the glyph follows the segment's direction.
-const dirGlyph = (dx, dy) => {
-  if (Math.abs(dx) >= Math.abs(dy) * 2) return "~";
-  if (Math.abs(dy) >= Math.abs(dx) * 2) return "|";
-  return dx * dy > 0 ? "\\" : "/";
-};
+// Each mounted instance gets its own seed so no two fields play the same game.
+let instances = 0;
 
 export default function AsciiSkin({
   className = "",
@@ -39,13 +37,13 @@ export default function AsciiSkin({
 }) {
   const host = useRef(null);
   const skinRef = useRef(null);
-  const snakeRef = useRef(null);
+  const gameRef = useRef(null);
 
   useEffect(() => {
     const box = host.current;
     const skinEl = skinRef.current;
-    const snakeEl = snakeRef.current;
-    if (!box || !skinEl || !snakeEl) return;
+    const gameEl = gameRef.current;
+    if (!box || !skinEl || !gameEl) return;
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -54,40 +52,37 @@ export default function AsciiSkin({
     const charW = cell * 0.6;
     const charH = cell;
 
+    instances += 1;
+    const seed = 1000 + instances * 7919;
+
     let cols = 0;
     let rows = 0;
+    let world = null;
     let visible = true;
     let raf = 0;
     let last = 0;
-    let acc = 0;
+    let fieldAcc = 0;
+    let stepAcc = 0;
     let t = 0;
 
-    // Deterministic per-snake constants. Noise, never Math.random per frame:
-    // random each tick reads as jitter rather than as a living thing.
-    const herd = Array.from({ length: snakes }, (_, i) => ({
-      seed: i * 2.399963,
-      speed: 10 + (i % 3) * 3,
-      // ~0.7 cells per tick, so ~48 points is a body about 32 cells long.
-      len: 60 + (i % 4) * 18,
-      trail: [],
-      x: 0,
-      y: 0,
-    }));
-
-    /** The scale arc. Static, so it is built once per resize, not per frame. */
-    const buildSkin = () => {
+    const drawField = () => {
       const out = [];
       const top = RAMP.length - 1;
       for (let row = 0; row < rows; row += 1) {
+        const r = row / SCALE_H;
+        const band = Math.floor(r);
+        const fy = r - band;
+        // The molt: a soft band of brightness travelling down the field. The
+        // scales it crosses are the newer skin, so it reads as shedding.
+        let p = row / rows - t * MOLT_SPEED;
+        p -= Math.floor(p);
+        const molt = Math.exp(-(((p - 0.5) / 0.16) ** 2)) * 0.5;
         let line = "";
         for (let col = 0; col < cols; col += 1) {
-          const r = row / SCALE_H;
-          const band = Math.floor(r);
           const c = col / SCALE_W + (band % 2) * 0.5;
           const fx = c - Math.floor(c) - 0.5;
-          const fy = r - band;
           const dome = 0.12 + 3.2 * fx * fx;
-          const v = 1 - Math.abs(fy - dome) * 7.2;
+          const v = 1 - Math.abs(fy - dome) * 7.2 + molt;
           line += RAMP[Math.max(0, Math.min(top, Math.round(v * top)))];
         }
         out.push(line);
@@ -95,62 +90,27 @@ export default function AsciiSkin({
       skinEl.textContent = out.join("\n");
     };
 
+    const drawGame = () => {
+      if (world) gameEl.textContent = render(world).join("\n");
+    };
+
+    /** Size the grid to the box. Returns true if the grid changed. */
     const measure = () => {
       const r = box.getBoundingClientRect();
-      cols = Math.max(8, Math.ceil(r.width / charW));
-      rows = Math.max(6, Math.ceil(r.height / charH));
-      herd.forEach((s, i) => {
-        s.x = ((i + 1) / (herd.length + 1)) * cols;
-        s.y = ((i * 2.7) % 1) * rows;
-        s.trail = [];
+      const nc = Math.max(12, Math.ceil(r.width / charW));
+      const nr = Math.max(8, Math.ceil(r.height / charH));
+      if (world && nc === cols && nr === rows) return false;
+      cols = nc;
+      rows = nr;
+      world = createWorld({
+        cols,
+        rows,
+        snakes,
+        seed,
+        stepsPerSecond: STEP_HZ,
       });
-      buildSkin();
-    };
-
-    const wrap = (v, n) => ((v % n) + n) % n;
-
-    const step = (dt) => {
-      for (const s of herd) {
-        // Two slow sines of different periods: a wandering heading that never
-        // repeats on a short loop and never snaps.
-        const heading =
-          Math.sin(t * 0.31 + s.seed) * 1.15 +
-          Math.sin(t * 0.13 + s.seed * 2.1) * 0.6;
-        s.x += Math.cos(heading) * s.speed * dt;
-        // Halved on y because a monospace cell is about 1.67x taller than wide,
-        // so equal cell counts are not equal distances.
-        s.y += Math.sin(heading) * s.speed * dt * 0.55;
-        s.x = wrap(s.x, cols);
-        s.y = wrap(s.y, rows);
-        s.trail.unshift({ x: s.x, y: s.y });
-        if (s.trail.length > s.len) s.trail.length = s.len;
-      }
-    };
-
-    const drawSnakes = () => {
-      const grid = Array.from({ length: rows }, () =>
-        new Array(cols).fill(" "),
-      );
-      for (const s of herd) {
-        for (let i = 0; i < s.trail.length; i += 1) {
-          const p = s.trail[i];
-          const prev = s.trail[Math.min(i + 1, s.trail.length - 1)];
-          const dx = p.x - prev.x;
-          const dy = p.y - prev.y;
-          // The slither: a wave travelling backwards down the body, offset
-          // perpendicular to the direction of travel.
-          const len = Math.hypot(dx, dy) || 1;
-          const nx = -dy / len;
-          const ny = dx / len;
-          const wave = Math.sin(i * 0.26 - t * 5) * 0.55;
-          const px = Math.round(wrap(p.x + nx * wave, cols));
-          const py = Math.round(wrap(p.y + ny * wave * 0.6, rows));
-          if (py < 0 || py >= rows || px < 0 || px >= cols) continue;
-          grid[py][px] =
-            i === 0 ? HEAD : i > s.trail.length - 3 ? TAIL : dirGlyph(dx, dy);
-        }
-      }
-      snakeEl.textContent = grid.map((r) => r.join("")).join("\n");
+      for (let i = 0; i < SETTLE_STEPS; i += 1) tick(world);
+      return true;
     };
 
     const loop = (now) => {
@@ -159,28 +119,36 @@ export default function AsciiSkin({
       if (!last) last = now;
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
-      acc += dt;
-      if (acc < 1 / FPS) return;
-      t += acc;
-      step(acc);
-      acc = 0;
-      drawSnakes();
+      t += dt;
+
+      fieldAcc += dt;
+      if (fieldAcc >= 1 / FIELD_FPS) {
+        fieldAcc = 0;
+        drawField();
+      }
+
+      stepAcc += dt;
+      const stepDur = 1 / STEP_HZ;
+      if (stepAcc >= stepDur) {
+        stepAcc %= stepDur;
+        tick(world);
+        drawGame();
+      }
     };
 
     measure();
-    // Settle the herd so the snakes have bodies before the first paint.
-    for (let i = 0; i < 140; i += 1) {
-      t += 1 / FPS;
-      step(1 / FPS);
-    }
-    drawSnakes();
+    drawField();
+    drawGame();
 
     const ro = new ResizeObserver(() => {
-      measure();
-      drawSnakes();
+      if (measure()) {
+        drawField();
+        drawGame();
+      }
     });
     ro.observe(box);
 
+    // Offscreen fields cost nothing.
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
@@ -236,7 +204,7 @@ export default function AsciiSkin({
     >
       <pre ref={skinRef} style={{ ...base, color, opacity }} />
       <pre
-        ref={snakeRef}
+        ref={gameRef}
         style={{
           ...base,
           position: "absolute",
