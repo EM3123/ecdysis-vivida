@@ -3,6 +3,7 @@ import AsciiSkin from "../components/AsciiSkin.jsx";
 import { motion } from "framer-motion";
 import { Check, Nfc, QrCode, ShieldCheck, Zap } from "lucide-react";
 import Band from "../components/Band.jsx";
+import Faq from "../components/Faq.jsx";
 import SiteNav from "../components/SiteNav.jsx";
 import { SPECIES } from "../components/species.js";
 import { WAITLIST_ENDPOINT, isWaitlistLive } from "../data/waitlist.js";
@@ -126,7 +127,7 @@ export default function Consumer() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeOpacity={0.7}
+          snakeOpacity={0.55}
           snakes={4}
           cell={11}
         />
@@ -188,7 +189,7 @@ export default function Consumer() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeOpacity={0.65}
+          snakeOpacity={0.55}
           snakes={4}
           cell={11}
         />
@@ -226,7 +227,7 @@ export default function Consumer() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeOpacity={0.6}
+          snakeOpacity={0.55}
           snakes={4}
           cell={11}
         />
@@ -339,12 +340,19 @@ export default function Consumer() {
         </div>
       </section>
 
+      {/* Questions a caregiver asks before they buy. */}
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-4xl">
+          <Faq />
+        </div>
+      </section>
+
       {/* The waitlist. Its conversion rate is the evidence the venture is missing. */}
       <section className="relative overflow-hidden bg-ink-800 px-6 py-24 text-bone-100">
         <AsciiSkin
           color="#ffc940"
           opacity={0.16}
-          snakeOpacity={0.6}
+          snakeOpacity={0.5}
           snakes={3}
           cell={11}
           tone="dark"
@@ -410,7 +418,7 @@ export default function Consumer() {
           tone="dark"
           color="#ffc940"
           opacity={0.16}
-          snakeOpacity={0.6}
+          snakeOpacity={0.5}
           snakes={3}
           cell={10}
         />

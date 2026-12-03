@@ -55,3 +55,37 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Printing the investor brief. The chrome, the ASCII fields and the controls
+   come off, and the figures print on white with their tables intact. */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  .no-print,
+  [aria-hidden="true"].absolute,
+  nav,
+  #main pre,
+  .skip-link {
+    display: none !important;
+  }
+  section,
+  footer {
+    break-inside: avoid;
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

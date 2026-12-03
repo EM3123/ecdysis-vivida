@@ -65,7 +65,8 @@ for (const seed of SEEDS) {
         const seen = new Set();
         for (let j = 0; j < s.body.length; j += 1) {
           const c = s.body[j];
-          if (c.x < 0 || c.y < 0 || c.x >= COLS || c.y >= ROWS) outOfBounds += 1;
+          if (c.x < 0 || c.y < 0 || c.x >= COLS || c.y >= ROWS)
+            outOfBounds += 1;
           const k = c.y * COLS + c.x;
           if (seen.has(k)) overlapBreaks += 1;
           seen.add(k);
@@ -81,7 +82,9 @@ for (const seed of SEEDS) {
     }
   }
 
-  console.log(`\n-- seed ${seed}: ${(DURATION_STEPS / STEPS_PER_SEC / 60).toFixed(0)} min simulated --`);
+  console.log(
+    `\n-- seed ${seed}: ${(DURATION_STEPS / STEPS_PER_SEC / 60).toFixed(0)} min simulated --`,
+  );
   console.log(
     `   eaten ${w.stats.eaten}, deaths ${w.stats.deaths} (into a body ${w.stats.byOther}, head-on ${w.stats.headOn}, own body ${w.stats.self}, a wall ${w.stats.wall})`,
   );
@@ -101,7 +104,10 @@ for (const seed of SEEDS) {
     firstOtherDeathTime !== null && firstOtherDeathTime >= w.grace,
     `snake-on-snake collisions wait for the grace period (first at ${firstOtherDeathTime?.toFixed(1)}s, grace ${w.grace}s)`,
   );
-  check(w.stats.byOther > 0, "some deaths are a snake running into another snake");
+  check(
+    w.stats.byOther > 0,
+    "some deaths are a snake running into another snake",
+  );
   check(crashFrames > 0, "crashes are drawn as XX on the frame they happen");
 }
 
@@ -111,16 +117,33 @@ for (let i = 0; i < 60; i += 1) tick(sample);
 const rows = render(sample);
 const text = rows.join("");
 check(rows.length === 12 + 2, "the board has its border: rows = playable + 2");
-check(rows.every((r) => r.length === (30 + 2) * 2), "every row is the full width, two characters per cell");
+check(
+  rows.every((r) => r.length === (30 + 2) * 2),
+  "every row is the full width, two characters per cell",
+);
 check(text.includes("()"), "apples render as ()");
-check(HEADS.some((h) => text.includes(h)), "snake heads render with eyes facing the way they move");
-check(BODIES.some((b) => text.includes(b)), "snake bodies render as scale ribbing");
+check(
+  HEADS.some((h) => text.includes(h)),
+  "snake heads render with eyes facing the way they move",
+);
+check(
+  BODIES.some((b) => text.includes(b)),
+  "snake bodies render as scale ribbing",
+);
 check(text.includes("++") && text.includes("--"), "the border is drawn");
 
 const layers = renderLayers(sample);
 check(layers.frame[0].includes("SNAKE"), "the top border carries the score");
-check(layers.bodies.length === 3, "each snake has its own body layer, so each can take a band colour");
-check(layers.frame.length === layers.accent.length, "frame and accent layers line up");
+check(
+  layers.bodies.length === 3,
+  "each snake has its own body layer, so each can take a band colour",
+);
+check(
+  layers.frame.length === layers.accent.length,
+  "frame and accent layers line up",
+);
 
-console.log(failures === 0 ? "\nall checks passed" : `\n${failures} check(s) FAILED`);
+console.log(
+  failures === 0 ? "\nall checks passed" : `\n${failures} check(s) FAILED`,
+);
 process.exit(failures === 0 ? 0 : 1);

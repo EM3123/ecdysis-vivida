@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /card
+Disallow: /system
 Disallow: /investors
+
+Sitemap: https://ecdysis-vivida.vercel.app/sitemap.xml

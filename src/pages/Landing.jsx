@@ -130,7 +130,7 @@ export default function Landing() {
           className="-z-10"
           color="#57527a"
           opacity={0.1}
-          snakeOpacity={0.7}
+          snakeOpacity={0.55}
           snakes={4}
           cell={11}
         />

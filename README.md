@@ -254,3 +254,88 @@ the dataviz validator before picking its color.
 
 Stack: Vite, React 19, Tailwind v4, framer-motion, lucide-react. Type is
 Newsreader for serif and Inter for sans, loaded in `index.html`.
+
+## Platform
+
+| Route | Indexed | What it is |
+| --- | --- | --- |
+| `/` | yes | The landing page. The only page with structured data. |
+| `/consumer` | yes | The band, the designs, the FAQ and the waitlist. |
+| `/research` | yes | The evidence, with copy, download and share for the sources. |
+| `/card` | no | The emergency card simulator: what a finder reads, and whether it fits the tag. |
+| `/system` | no | The design system, with live contrast for every token. |
+| `/investors` | no | The investor brief: scenarios, unit economics, roadmap, print view. |
+| anything else | no | A real 404, not a redirect to the home page. |
+
+`src/lib/pageMeta.js` is the one route table. The router, the document head,
+`public/sitemap.xml` and `public/robots.txt` all read from it. `npm run build`
+regenerates the two static files before every build, and a test fails if the
+committed copies have drifted.
+
+Routes other than the landing page are split into their own chunks and load on
+demand. The landing page stays in the main bundle, so the first paint is light.
+
+## Checks
+
+```bash
+npm run lint      # oxlint
+npm test          # 78 unit tests, node:test, no dependencies
+npm run test:snake  # 15 simulated minutes of the snake game, three seeds
+npm run build     # regenerates SEO files, then the production bundle
+npm run check     # lint, unit tests and build, in order
+```
+
+CI runs lint, the tests, the snake simulation and the build on every push and
+pull request (`.github/workflows/ci.yml`). It also fails if the generated SEO
+files were not committed.
+
+## The card simulator
+
+`src/lib/ndef.js` encodes the text the tag would carry, byte for byte, to the NFC
+Forum NDEF specification: the short and long record forms, the Text type's status
+byte, and the Type 2 TLV wrapper. The tests check the encoder against bytes
+worked out by hand from the spec, not against itself.
+
+The NTAG215 has 504 bytes of user memory. The simulator shows how much of it a
+card uses before anything is written. The field limits in `src/lib/card.js` are
+drafts for the v1 schema, which belongs to the clinical-data lead. Change them in
+one place and the meter moves.
+
+Nothing typed on `/card` is stored or sent.
+
+## Investor model
+
+`src/lib/scenarios.js` runs the same inputs through three scenarios: base,
+downside (burn 25% higher, half the inflows), and stress (burn 50% higher, no
+inflows, launch two months late). It also computes unit margin and the break-even
+band count. Every function takes an inputs object, so the tests use fixtures and
+the page uses `src/data/financials.js`, and neither touches the other.
+
+The sensitivity grid on the investor page is labelled as a sensitivity, not a
+forecast. It shows how margin moves at four landed costs so the quotes can be read
+against it.
+
+## Evidence tools
+
+The copy, download and share buttons on `/research` all run in the browser. The
+source list is built from `src/components/notes.js`, the same data the page
+renders, so the two cannot disagree. Pending and internal items are labelled in
+the export and are never presented as published sources.
+
+Share uses the system share sheet where the browser has one, and falls back to
+copying the link.
+
+## Design system
+
+Tokens live in `src/index.css`, and `src/data/tokens.js` describes them for
+people. `tests/tokens.test.mjs` parses the `@theme` block and fails if the page
+and the stylesheet disagree on a name or a value, or if any text token falls
+below the contrast its use requires. `/system` shows the same numbers the tests
+check.
+
+## Content rules
+
+`tests/content.test.mjs` scans every FAQ answer, roadmap item and note for claims
+the product cannot make: HIPAA compliance, FDA approval or clearance, guarantees,
+clinical proof. It also checks that an answer about an unfinished feature says it
+is unfinished. A failure there means a sentence has drifted past the evidence.

@@ -1,0 +1,45 @@
+# Runs on every push and pull request. The same three checks a developer runs
+# locally: lint, the test suite (which includes the snake simulation), and a
+# production build. A failure in any one blocks the merge.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Snake simulation
+        run: npm run test:snake
+
+      - name: Build
+        run: npm run build
+
+      - name: Check generated SEO files are committed
+        run: git diff --exit-code -- public/sitemap.xml public/robots.txt

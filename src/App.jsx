@@ -1,22 +1,49 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import RobotsPolicy from "./components/RobotsPolicy.jsx";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import ErrorBoundary from "./components/ErrorBoundary.jsx";
+import PageMeta from "./components/PageMeta.jsx";
+import SkipLink from "./components/SkipLink.jsx";
 import Landing from "./pages/Landing.jsx";
-import Consumer from "./pages/Consumer.jsx";
-import Investors from "./pages/Investors.jsx";
-import VividaEducational from "./components/VividaEducational.jsx";
+
+// The landing page is the first thing a visitor sees, so it is in the main
+// bundle. Everything else is split out and loads on demand, which keeps the
+// first paint light on a phone.
+const Consumer = lazy(() => import("./pages/Consumer.jsx"));
+const Research = lazy(() => import("./components/VividaEducational.jsx"));
+const Card = lazy(() => import("./pages/Card.jsx"));
+const System = lazy(() => import("./pages/System.jsx"));
+const Investors = lazy(() => import("./pages/Investors.jsx"));
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
+
+function RouteFallback() {
+  return (
+    <div role="status" aria-busy="true" className="min-h-screen bg-bone-100">
+      <span className="sr-only">Loading</span>
+    </div>
+  );
+}
 
 export default function App() {
   return (
     <BrowserRouter>
-      <RobotsPolicy />
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/consumer" element={<Consumer />} />
-        <Route path="/research" element={<VividaEducational />} />
-        {/* Unlisted: no nav link, noindex, disallowed in robots.txt. */}
-        <Route path="/investors" element={<Investors />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <PageMeta />
+      <SkipLink />
+      <ErrorBoundary>
+        <Suspense fallback={<RouteFallback />}>
+          <div id="main" tabIndex={-1} className="outline-none">
+            <Routes>
+              <Route path="/" element={<Landing />} />
+              <Route path="/consumer" element={<Consumer />} />
+              <Route path="/research" element={<Research />} />
+              <Route path="/card" element={<Card />} />
+              <Route path="/system" element={<System />} />
+              {/* Unlisted: no nav link, noindex, disallowed in robots.txt. */}
+              <Route path="/investors" element={<Investors />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </div>
+        </Suspense>
+      </ErrorBoundary>
     </BrowserRouter>
   );
 }

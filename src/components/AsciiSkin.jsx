@@ -40,7 +40,7 @@ export default function AsciiSkin({
   palette,
   accent,
   snakes = 3,
-  snakeOpacity = 0.85,
+  snakeOpacity = 0.55,
   frameOpacity,
   cell = 11,
   gameCell = 21,

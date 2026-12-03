@@ -19,6 +19,7 @@ import DotGrid from "./DotGrid.jsx";
 import ParadoxDiagram from "./ParadoxDiagram.jsx";
 import PresentBiasChart from "./PresentBiasChart.jsx";
 import ScrollProgress from "./ScrollProgress.jsx";
+import SourceTools from "./SourceTools.jsx";
 import SectionRail from "./SectionRail.jsx";
 import { ScaleRule } from "./SnakeSkin.jsx";
 import { SECTIONS } from "./sections.js";
@@ -319,7 +320,7 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeOpacity={0.7}
+            snakeOpacity={0.55}
             snakes={4}
             cell={11}
           />
@@ -384,7 +385,7 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeOpacity={0.65}
+            snakeOpacity={0.55}
             snakes={4}
             cell={11}
           />
@@ -413,7 +414,7 @@ export default function VividaEducational() {
                     className="-z-10"
                     color="#57527a"
                     opacity={0.1}
-                    snakeOpacity={0.6}
+                    snakeOpacity={0.55}
                     snakes={4}
                     cell={11}
                   />
@@ -433,7 +434,7 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeOpacity={0.7}
+            snakeOpacity={0.55}
             snakes={4}
             cell={11}
           />
@@ -567,7 +568,7 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeOpacity={0.65}
+            snakeOpacity={0.55}
             snakes={4}
             cell={11}
           />
@@ -705,7 +706,7 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeOpacity={0.6}
+            snakeOpacity={0.55}
             snakes={4}
             cell={11}
           />
@@ -775,7 +776,7 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeOpacity={0.7}
+            snakeOpacity={0.55}
             snakes={4}
             cell={11}
           />
@@ -831,7 +832,7 @@ export default function VividaEducational() {
             className="-z-10"
             color="#57527a"
             opacity={0.1}
-            snakeOpacity={0.65}
+            snakeOpacity={0.55}
             snakes={4}
             cell={11}
           />
@@ -839,6 +840,9 @@ export default function VividaEducational() {
           <div className="mx-auto max-w-4xl space-y-10">
             <Reveal>
               <SectionLabel>Notes &amp; Sources</SectionLabel>
+              <div className="mt-6">
+                <SourceTools />
+              </div>
             </Reveal>
             <Stagger
               gap={0.06}
@@ -883,7 +887,7 @@ export default function VividaEducational() {
           <AsciiSkin
             color="#ffc940"
             opacity={0.16}
-            snakeOpacity={0.6}
+            snakeOpacity={0.5}
             snakes={3}
             cell={10}
             tone="dark"
