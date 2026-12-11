@@ -24,6 +24,23 @@ import { Body, Display, Label, Lead } from "../ui/Type.jsx";
 // the buyer, and the page keeps three promises: nothing to install, nothing to
 // charge, and nothing that is not built yet is described as built.
 
+const RENDERS = [
+  {
+    src: "/images/vivida-band-lineup.webp",
+    w: 532,
+    h: 303,
+    alt: "Five Vivida bands side by side in black, blue, green, cream and red, each an open cuff with no clasp.",
+    caption: "The five designs, side by side.",
+  },
+  {
+    src: "/images/vivida-band-single.webp",
+    w: 499,
+    h: 366,
+    alt: "A single black Vivida band with a thin gold line, shown as an open cuff.",
+    caption: "One band, open at the gap where it slides on.",
+  },
+];
+
 const FACTS = [
   {
     icon: Zap,
@@ -174,6 +191,51 @@ export default function Consumer() {
           <Body tone="body" className="max-w-prose">
             {species.note}
           </Body>
+        </Section>
+
+        {/* Concept renders of the band. They are labelled as renders on the page
+            because the first silicone pour has not happened yet, and this page
+            never describes as built what is not built. */}
+        <Section
+          ascii
+          asciiProps={{
+            color: "#57527a",
+            opacity: 0.06,
+            snakeOpacity: 0.4,
+            snakes: 3,
+            cell: 11,
+          }}
+        >
+          <SectionHeader
+            label="The band"
+            title="What it looks like."
+            lead="An open silicone cuff with no clasp, in the five designs. These are concept renders while the first prototype is made with CMU IDeATe."
+          />
+          <div className="grid gap-5 md:grid-cols-[1.35fr_1fr]">
+            {RENDERS.map((r) => (
+              <figure key={r.src} className="space-y-3">
+                <Card padding="none" tone="night" className="overflow-hidden">
+                  <img
+                    src={r.src}
+                    alt={r.alt}
+                    width={r.w}
+                    height={r.h}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-auto w-full"
+                  />
+                </Card>
+                <figcaption className="flex flex-wrap items-baseline gap-x-3">
+                  <Label as="span" tone="muted">
+                    Concept render
+                  </Label>
+                  <Body as="span" size="sm" tone="muted">
+                    {r.caption}
+                  </Body>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </Section>
 
         {/* What a stranger does with it. */}
