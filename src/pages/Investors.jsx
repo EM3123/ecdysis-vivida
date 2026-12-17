@@ -30,7 +30,7 @@ const LADDER = [
   { label: "Rev A 3D model and two-part mold", have: true },
   { label: "NFC read-test rig built", have: true },
   { label: "30+ student interviews, consensus “vital”", have: true },
-  { label: "46 health and caregiver groups contacted, 10 replies", have: true },
+  { label: "About 100 health and caregiver groups contacted, 16 detailed replies", have: true },
   { label: "Advisors at UPMC Children’s, Mount Sinai, CMU IDeATe", have: true },
   { label: "Caregiver survey through partner groups", have: false },
   { label: "First silicone pour", have: false },

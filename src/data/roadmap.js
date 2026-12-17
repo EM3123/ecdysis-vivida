@@ -13,7 +13,7 @@ export const ROADMAP = [
     stage: "01",
     title: "Prove the mold and the read",
     summary:
-      "A stable silicone mold around the working wire, and an NFC read proven and filmed on current phones.",
+      "A stable silicone mold, and an NFC read proven and filmed on current phones.",
     items: [
       { label: "Rev A 3D model and two-part mold", status: "done" },
       { label: "NFC read-test rig built", status: "done" },
@@ -31,8 +31,9 @@ export const ROADMAP = [
       "Discovery interviews, a ten-person wear test, responder input, and refundable deposits from strangers.",
     items: [
       { label: "30+ student interviews", status: "done" },
-      { label: "46 health and caregiver groups contacted", status: "done" },
+      { label: "About 100 health and caregiver groups contacted", status: "done" },
       { label: "Caregiver survey through partner groups", status: "progress" },
+      { label: "Supplier quote requests sent", status: "progress" },
       { label: "$10 refundable pre-orders", status: "next" },
       { label: "One clinic give-one pilot", status: "next" },
     ],
@@ -43,7 +44,7 @@ export const ROADMAP = [
     summary:
       "Two supplier quotes turned into a real margin range, then the first run through the storefront.",
     items: [
-      { label: "Two landed-cost supplier quotes", status: "next" },
+      { label: "Two landed-cost supplier quotes back", status: "next" },
       { label: "First production run", status: "next" },
       {
         label: "Clinic channel at diagnosis, starting in Pittsburgh",

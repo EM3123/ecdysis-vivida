@@ -38,7 +38,7 @@ export const RESERVATION = {
   // The planned price of one band, in whole US dollars. REQUIRED, because a
   // deposit with no price beside it is not evidence of what anyone will pay.
   // Set by Edmund on 2026-10-23.
-  unitPriceUsd: 80,
+  unitPriceUsd: 29,
 
   // Where refund requests go. REQUIRED. Terms promise a reply to it.
   refundEmail: null,

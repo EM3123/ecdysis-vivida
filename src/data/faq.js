@@ -33,6 +33,6 @@ export const FAQ = [
   },
   {
     q: "Is there a subscription?",
-    a: "No. The band works without one. An optional alert that tells the caregiver when the band is scanned is planned at up to $2.99 a month, and it is still to be tested.",
+    a: "No. The band works without one. An optional alert that tells the caregiver when the band is scanned is planned: free for the first year, then $24 a year or $2.99 a month. It is still to be tested.",
   },
 ];
