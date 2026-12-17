@@ -33,7 +33,7 @@ export const ROADMAP = [
       { label: "30+ student interviews", status: "done" },
       { label: "About 100 health and caregiver groups contacted", status: "done" },
       { label: "Caregiver survey through partner groups", status: "progress" },
-      { label: "Supplier quote requests sent", status: "progress" },
+      { label: "Supplier quote requests drafted, going out this week", status: "progress" },
       { label: "$10 refundable pre-orders", status: "next" },
       { label: "One clinic give-one pilot", status: "next" },
     ],
