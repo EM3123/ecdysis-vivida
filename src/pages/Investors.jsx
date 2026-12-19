@@ -32,7 +32,7 @@ const LADDER = [
   { label: "30+ student interviews, consensus “vital”", have: true },
   { label: "175 health and caregiver groups contacted, 29 replied", have: true },
   { label: "Advisors at UPMC Children’s, Mount Sinai, CMU IDeATe", have: true },
-  { label: "Caregiver survey through partner groups", have: false },
+  { label: "Caregiver survey through partner groups, closed Dec 18, results in review", have: true },
   { label: "First silicone pour", have: false },
   { label: "$10 refundable pre-orders", have: false },
   { label: "One clinic give-one pilot", have: false },
@@ -90,11 +90,10 @@ function ScenarioTable({ rows }) {
 }
 
 function Economics({ landedCogs, burn }) {
-  const { priceCore, pricePremium, priceLimited } = FINANCIALS.unitEconomics;
+  const { priceCore, pricePremium } = FINANCIALS.unitEconomics;
   const ladder = priceLadder(landedCogs, [
-    { name: "Core", price: priceCore },
-    { name: "Premium", price: pricePremium },
-    { name: "Limited", price: priceLimited },
+    { name: "Kids' band", price: priceCore },
+    { name: "Adult band", price: pricePremium },
   ]);
 
   const columns = [
@@ -150,14 +149,14 @@ function Economics({ landedCogs, burn }) {
     },
     {
       key: "core",
-      label: "Core margin",
+      label: "Kids' band margin",
       align: "right",
       numeric: true,
       render: (g) => (g.core === null ? "—" : `${g.core}%`),
     },
     {
       key: "premium",
-      label: "Premium margin",
+      label: "Adult band margin",
       align: "right",
       numeric: true,
       render: (g) => (g.premium === null ? "—" : `${g.premium}%`),
@@ -400,7 +399,7 @@ export default function Investors() {
             <Stat
               label="Margin per band"
               value={margin ? `${margin.marginPct}%` : null}
-              note="Core price less landed cost. Needs two supplier quotes."
+              note="Kids' band price less landed cost. Needs two supplier quotes."
             />
           </div>
         </Section>

@@ -573,8 +573,8 @@ export default function VividaEducational() {
           <Callout tone="mark" title="Honest about">
             The wandering and dementia figures are published research. The claim
             that comfort and stigma drive removal rests on interviews and a
-            caregiver survey that is still in progress, and it is marked pending
-            in the notes until that survey runs.
+            caregiver survey that closed on December 18. Its results are in review,
+            and the claim stays marked pending in the notes until they are checked.
           </Callout>
         </Section>
 
@@ -602,7 +602,7 @@ export default function VividaEducational() {
                   <p className="flex flex-wrap items-center gap-2 text-xs leading-relaxed text-muted">
                     <span>{note.source}</span>
                     {note.status === "pending" && (
-                      <Badge tone="alert">survey in progress</Badge>
+                      <Badge tone="alert">survey in review</Badge>
                     )}
                     {note.status === "internal" && (
                       <Badge tone={statusTone("next")}>internal data</Badge>

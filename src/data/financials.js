@@ -104,13 +104,13 @@ export const FINANCIALS = {
   ],
 
   // ── Unit economics ─────────────────────────────────────────────────────────
-  // Price points are the deck's hypotheses. Landed COGS is unknown until two
-  // supplier quotes come back; the deck flags the 60% margin target as unbacked.
+  // Working prices as of Dec 19, 2026: kids' band $29, adult band $39. Both are
+  // still to be tested. Landed COGS is unknown until two supplier quotes come
+  // back; the 60% margin target is unbacked.
   unitEconomics: {
-    priceCore: 59, // deck hypothesis, to be tested with Van Westendorp
-    pricePremium: 79, // deck hypothesis
-    priceLimited: 89, // deck hypothesis
-    landedCogs: null, // REQUIRED — silicone, steel, NFC inlay, ferrite, print,
+    priceCore: 29, // kids' band, working price
+    pricePremium: 39, // adult band, working price
+    landedCogs: null, // REQUIRED — silicone, NFC tag, print,
     //                   assembly, packaging, QC, freight, duties, defects
     marginTargetPct: 60, // deck target, explicitly unbacked
   },
