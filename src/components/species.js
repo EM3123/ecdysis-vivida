@@ -6,12 +6,12 @@ export const SPECIES = [
   {
     key: "mamba",
     name: "Midnight Mamba",
-    tag: "Favourite",
+    tag: "Design 1",
     accent: true,
     color: "#1c1a3a",
     texture: "#c9c4e6",
     textureOpacity: 0.5,
-    note: "Deep indigo with pale lavender scales. The one most kids reach for first, and the one that disappears against a school uniform.",
+    note: "Deep indigo with pale lavender scales. Quiet enough to disappear against a school uniform.",
   },
   {
     key: "komodo",
@@ -29,7 +29,7 @@ export const SPECIES = [
     color: "#4257f5",
     texture: "#fffdf8",
     textureOpacity: 0.42,
-    note: "Electric blue. Chosen most often by older kids who want the band to look like something they picked, not something they were given.",
+    note: "Electric blue. For the kid who wants the band to look like something they picked, not something they were given.",
   },
   {
     key: "leucistic",
@@ -38,7 +38,7 @@ export const SPECIES = [
     color: "#fed468",
     texture: "#8a5f00",
     textureOpacity: 0.4,
-    note: "Warm yellow. The softest-looking of the set, and the one caregivers pick most often for toddlers.",
+    note: "Warm yellow. The softest-looking of the set.",
   },
   {
     key: "coral",

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, FlaskConical, Heart } from "lucide-react";
 import AsciiSkin from "../components/AsciiSkin.jsx";
 import Band from "../components/Band.jsx";
+import BandTilt from "../components/BandTilt.jsx";
 import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
 import { SPECIES } from "../components/species.js";
@@ -115,7 +116,9 @@ export default function Landing() {
             transition={{ duration: 1.1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto w-52 sm:w-64 md:w-full md:max-w-sm"
           >
-            <Band species={SPECIES[0]} />
+            <BandTilt>
+              <Band species={SPECIES[0]} />
+            </BandTilt>
           </motion.div>
         </div>
       </main>

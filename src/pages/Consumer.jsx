@@ -2,6 +2,9 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Nfc, QrCode, ShieldCheck, Zap } from "lucide-react";
 import Band from "../components/Band.jsx";
+import BandTilt from "../components/BandTilt.jsx";
+import ScaleReveal from "../components/ScaleReveal.jsx";
+import TapDemo from "../components/TapDemo.jsx";
 import Faq from "../components/Faq.jsx";
 import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
@@ -146,7 +149,9 @@ export default function Consumer() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto w-52 md:w-72"
           >
-            <Band species={species} />
+            <BandTilt>
+              <Band species={species} />
+            </BandTilt>
           </motion.div>
         </Section>
 
@@ -209,12 +214,13 @@ export default function Consumer() {
           <SectionHeader
             label="The band"
             title="What it looks like."
-            lead="An open silicone cuff with no clasp, in the five designs. These are concept renders while the first prototype is made with CMU IDeATe."
+            lead="An open silicone cuff with no clasp, in the five designs. Rub through the scales to see it. These are concept renders while the first prototype is made with CMU IDeATe."
           />
           <div className="grid gap-5 md:grid-cols-[1.35fr_1fr]">
             {RENDERS.map((r) => (
               <figure key={r.src} className="space-y-3">
                 <Card padding="none" tone="night" className="overflow-hidden">
+                  <ScaleReveal>
                   <img
                     src={r.src}
                     alt={r.alt}
@@ -224,6 +230,7 @@ export default function Consumer() {
                     decoding="async"
                     className="block h-auto w-full"
                   />
+                  </ScaleReveal>
                 </Card>
                 <figcaption className="flex flex-wrap items-baseline gap-x-3">
                   <Label as="span" tone="muted">
@@ -253,6 +260,7 @@ export default function Consumer() {
             label="How it is found"
             title="How a stranger reaches you."
           />
+          <TapDemo species={species} />
           <ul className="grid gap-5 sm:grid-cols-2">
             {FACTS.map((f) => (
               <li key={f.title}>

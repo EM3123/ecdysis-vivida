@@ -1,0 +1,140 @@
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { Phone, RotateCcw } from "lucide-react";
+import Band from "./Band.jsx";
+import Button from "../ui/Button.jsx";
+import { Body, Label } from "../ui/Type.jsx";
+
+// The one thing the band does, as something the visitor does themselves: bring
+// a phone to it and the card opens. The motion is the concept. A phone moving
+// toward the band is what a stranger does in a car park, so the page lets the
+// reader be that stranger for a second.
+//
+// The phone can be dragged with a pointer, and the button does the same thing
+// for anyone on a keyboard or a screen reader. Nothing is read from a real tag
+// here: the card shown is an example, and it says so.
+
+const READ_DISTANCE = 120; // px between centres that counts as a tap
+
+const EXAMPLE = {
+  name: "Sam, age 7",
+  lines: ["Autistic. May not speak to you.", "Stays calm if you keep your voice low."],
+  contact: "Call Mum",
+};
+
+function centre(el) {
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+
+export default function TapDemo({ species }) {
+  const bandRef = useRef(null);
+  const phoneRef = useRef(null);
+  const [read, setRead] = useState(false);
+  const [dragging, setDragging] = useState(false);
+
+  const check = () => {
+    if (!bandRef.current || !phoneRef.current) return;
+    const a = centre(bandRef.current);
+    const b = centre(phoneRef.current);
+    if (Math.hypot(a.x - b.x, a.y - b.y) < READ_DISTANCE) setRead(true);
+  };
+
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-[1fr_1.1fr]">
+      <div className="relative mx-auto flex h-80 w-full max-w-md items-center justify-between gap-4">
+        <div ref={bandRef} className="relative w-40 shrink-0 sm:w-48">
+          <Band species={species} />
+          {/* The read pulse: one ring, once, when the phone arrives. */}
+          {read && (
+            <motion.span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-accent"
+              initial={{ opacity: 0.7, scale: 0.6 }}
+              animate={{ opacity: 0, scale: 1.25 }}
+              transition={{ duration: 0.9, ease: "easeOut" }}
+            />
+          )}
+        </div>
+
+        <motion.div
+          ref={phoneRef}
+          drag
+          dragSnapToOrigin
+          dragElastic={0.2}
+          onDragStart={() => setDragging(true)}
+          onDrag={check}
+          onDragEnd={() => {
+            check();
+            setDragging(false);
+          }}
+          whileDrag={{ scale: 1.04 }}
+          className="relative z-10 w-36 shrink-0 cursor-grab touch-none rounded-[1.6rem] border border-night bg-night p-2 shadow-lift active:cursor-grabbing sm:w-40"
+          aria-hidden="true"
+        >
+          <div className="flex h-60 flex-col justify-between rounded-[1.2rem] bg-canvas p-3 text-left">
+            {read ? (
+              <>
+                <div className="space-y-2">
+                  <p className="font-mono text-[10px] uppercase tracking-label text-accent">
+                    Medical ID
+                  </p>
+                  <p className="text-base font-medium leading-tight text-strong">
+                    {EXAMPLE.name}
+                  </p>
+                  {EXAMPLE.lines.map((l) => (
+                    <p key={l} className="text-xs leading-snug text-body">
+                      {l}
+                    </p>
+                  ))}
+                </div>
+                <p className="flex items-center justify-center gap-1.5 rounded-full bg-night px-3 py-2 text-xs font-medium text-on-night">
+                  <Phone size={12} aria-hidden="true" />
+                  {EXAMPLE.contact}
+                </p>
+              </>
+            ) : (
+              <p className="m-auto text-center text-xs leading-snug text-muted">
+                {dragging ? "Closer…" : "Drag me to the band"}
+              </p>
+            )}
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="space-y-5">
+        <Label as="p" tone="muted">
+          Try it
+        </Label>
+        <Body tone="body" className="max-w-prose">
+          Drag the phone to the band. That is everything a stranger has to do.
+          No app opens, nothing is installed, and nobody makes an account.
+        </Body>
+        <p aria-live="polite" className="min-h-6 text-sm text-strong">
+          {read
+            ? `The phone shows: ${EXAMPLE.name}. ${EXAMPLE.lines.join(" ")} ${EXAMPLE.contact}.`
+            : ""}
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          {read ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={RotateCcw}
+              onClick={() => setRead(false)}
+            >
+              Reset
+            </Button>
+          ) : (
+            <Button variant="primary" size="sm" onClick={() => setRead(true)}>
+              Hold the phone to the band
+            </Button>
+          )}
+          <Body as="span" size="sm" tone="muted">
+            An example card. The real one says what the caregiver writes.
+          </Body>
+        </div>
+      </div>
+    </div>
+  );
+}
