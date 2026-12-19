@@ -31,9 +31,9 @@ export const ROADMAP = [
       "Discovery interviews, a ten-person wear test, responder input, and refundable deposits from strangers.",
     items: [
       { label: "30+ student interviews", status: "done" },
-      { label: "About 100 health and caregiver groups contacted", status: "done" },
+      { label: "175 health and caregiver groups contacted, 29 replied (outreach closed Dec 17)", status: "done" },
       { label: "Caregiver survey through partner groups", status: "progress" },
-      { label: "Supplier quote requests drafted, going out this week", status: "progress" },
+      { label: "Supplier quote requests being finalized", status: "progress" },
       { label: "$10 refundable pre-orders", status: "next" },
       { label: "One clinic give-one pilot", status: "next" },
     ],
