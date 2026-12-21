@@ -55,8 +55,7 @@ export default function Landing() {
             <Display
               as="h1"
               size="xl"
-              className="tracking-[-0.03em]"
-              style={{ fontSize: "clamp(2.4rem, 1.3rem + 3.3vw, 4rem)" }}
+              className="text-[clamp(2.4rem,1.3rem+3.2vw,3.9rem)]! leading-[1.05]! tracking-[-0.03em]"
             >
               A medical ID that
               <br />
