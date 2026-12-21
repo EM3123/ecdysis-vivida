@@ -6,7 +6,31 @@ import { cx, describedBy } from "./logic.js";
 // error has words, and a required field says so in text.
 
 const CONTROL =
-  "w-full rounded-field border border-rule-strong bg-canvas px-3.5 py-2.5 text-body placeholder:text-muted/70 transition-[border-color,box-shadow] duration-200 focus:border-strong focus:outline-none focus:ring-3 focus:ring-focus/25 disabled:cursor-not-allowed disabled:opacity-50";
+  "w-full rounded-field border px-3.5 py-2.5 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:ring-3 disabled:cursor-not-allowed disabled:opacity-50";
+
+// The surface the control sits on. "night" is the dark section, where the
+// default ink border and focus ring cannot be seen.
+const CONTROL_TONES = {
+  canvas:
+    "border-rule-strong bg-canvas text-body placeholder:text-muted/70 focus:border-strong focus:ring-focus/25",
+  night:
+    "border-on-night-muted/60 bg-night-deep/60 text-on-night placeholder:text-on-night-muted focus:border-mark-on-night focus:ring-mark-on-night/40",
+};
+
+const FIELD_TONES = {
+  canvas: {
+    label: "text-strong",
+    required: "text-accent",
+    hint: "text-muted",
+    error: "text-accent",
+  },
+  night: {
+    label: "text-on-night",
+    required: "text-mark-on-night",
+    hint: "text-on-night-muted",
+    error: "text-coral",
+  },
+};
 
 /** The shell around any control: label, hint, error, and an optional counter. */
 export function Field({
@@ -15,38 +39,43 @@ export function Field({
   hint,
   error,
   required = false,
+  tone = "canvas",
   counter,
   children,
   className = "",
 }) {
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
+  const t = FIELD_TONES[tone];
   return (
     <div className={cx("space-y-2", className)}>
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-sm font-medium text-strong">
+        <label
+          htmlFor={id}
+          className={cx("text-sm font-medium", t.label)}
+        >
           {label}
           {required && (
-            <span className="ml-1 text-accent" aria-hidden="true">
+            <span className={cx("ml-1", t.required)} aria-hidden="true">
               *
             </span>
           )}
           {required && <span className="sr-only"> (required)</span>}
         </label>
         {counter && (
-          <span className="font-mono text-xs text-muted tabular-nums">
+          <span className={cx("font-mono text-xs tabular-nums", t.hint)}>
             {counter}
           </span>
         )}
       </div>
       {children}
       {error ? (
-        <p id={errorId} className="text-sm text-accent">
+        <p id={errorId} className={cx("text-sm", t.error)}>
           {error}
         </p>
       ) : (
         hint && (
-          <p id={hintId} className="text-xs leading-relaxed text-muted">
+          <p id={hintId} className={cx("text-xs leading-relaxed", t.hint)}>
             {hint}
           </p>
         )
@@ -55,19 +84,27 @@ export function Field({
   );
 }
 
-export function TextInput({ id, className = "", error, hint, ...rest }) {
+export function TextInput({
+  id,
+  tone = "canvas",
+  className = "",
+  error,
+  hint,
+  ...rest
+}) {
   return (
     <input
       id={id}
       {...rest}
       {...describedBy(id, { hint, error })}
-      className={cx(CONTROL, className)}
+      className={cx(CONTROL, CONTROL_TONES[tone], className)}
     />
   );
 }
 
 export function TextArea({
   id,
+  tone = "canvas",
   className = "",
   error,
   hint,
@@ -80,7 +117,7 @@ export function TextArea({
       rows={rows}
       {...rest}
       {...describedBy(id, { hint, error })}
-      className={cx(CONTROL, "resize-y", className)}
+      className={cx(CONTROL, CONTROL_TONES[tone], "resize-y", className)}
     />
   );
 }

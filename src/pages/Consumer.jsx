@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Nfc, QrCode, ShieldCheck, Zap } from "lucide-react";
-import Band from "../components/Band.jsx";
-import ScaleReveal from "../components/ScaleReveal.jsx";
+import { Check } from "lucide-react";
 import TapDemo from "../components/TapDemo.jsx";
 import Faq from "../components/Faq.jsx";
 import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
-import { SPECIES } from "../components/species.js";
+import { renderAlt, SPECIES } from "../components/species.js";
 import {
   REFUND_TERMS,
   RESERVATION,
@@ -17,7 +15,6 @@ import {
 import { isWaitlistLive, WAITLIST_ENDPOINT } from "../data/waitlist.js";
 import Button from "../ui/Button.jsx";
 import Callout from "../ui/Callout.jsx";
-import Card from "../ui/Card.jsx";
 import { Field, TextInput, ToggleChip } from "../ui/Form.jsx";
 import Section, { SectionHeader } from "../ui/Section.jsx";
 import { Body, Display, Label, Lead } from "../ui/Type.jsx";
@@ -45,23 +42,19 @@ const RENDERS = [
 
 const FACTS = [
   {
-    icon: Zap,
-    title: "Power and signal",
-    body: "There's no battery in the band and no app to install. The phone that reads it powers the tag, so it works where there's no signal.",
+    term: "Power and signal",
+    body: "There's no battery in the band and no app to install. The phone that reads it powers the NFC tag, so it works where there's no signal.",
   },
   {
-    icon: Nfc,
-    title: "Tapping the band",
-    body: "A helper holds a phone near the star and the card opens, with a name and a number to call.",
+    term: "NFC tag",
+    body: "A helper holds a phone near the star and the card opens, with a name and a number to call. We're still testing the tap on different phones.",
   },
   {
-    icon: QrCode,
-    title: "Scanning the QR code",
-    body: "There's a QR code on the outside of the band. If the tap doesn't work on the helper's phone, they can scan the code with the camera. We're still testing the tap on different phones.",
+    term: "QR code",
+    body: "The QR code is on the outside of the band. If the tap doesn't work on the helper's phone, they can scan the code with the camera.",
   },
   {
-    icon: ShieldCheck,
-    title: "Location and privacy",
+    term: "Location and privacy",
     body: "There's no GPS in the band, so it can't show where someone is. You choose what information goes on it.",
   },
 ];
@@ -69,7 +62,7 @@ const FACTS = [
 const STATUS = [
   "The Rev A 3D model, two-part mold and NFC read-test rig are built.",
   "The next step is the production silicone pour. Until that's done, the band is a prototype.",
-  "The QR code is the more dependable way to read the band today. The NFC tap is still being tested on different phones, and we'll say so if it isn't reliable enough.",
+  "The band has an NFC tag and a QR code. We're still testing how well different phones read the tag, and we'll say so if it isn't reliable enough.",
   "The band holds information the caregiver writes. It isn't a medical device and it doesn't monitor anything.",
 ];
 
@@ -108,7 +101,13 @@ export default function Consumer() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div
+      className="flex min-h-screen flex-col bg-canvas"
+      style={{
+        "--color-accent": species.accent,
+        "--color-accent-fill": species.fill,
+      }}
+    >
       <Header sub="The band" />
 
       <main id="top" className="flex-1">
@@ -141,15 +140,24 @@ export default function Consumer() {
               know about them, and your number.
             </Lead>
           </div>
-          <motion.div
+          <motion.figure
             key={species.key}
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto w-52 md:w-72"
+            className="mx-auto w-full max-w-sm space-y-3"
           >
-              <Band species={species} />
-          </motion.div>
+            <img
+              src={species.image}
+              width={900}
+              height={900}
+              alt={renderAlt(species)}
+              className="block h-auto w-full"
+            />
+            <Label as="figcaption" className="text-center">
+              Computer render, {species.name}
+            </Label>
+          </motion.figure>
         </Section>
 
         {/* The designs. Choosing one is the first thing a child does with the band. */}
@@ -179,7 +187,7 @@ export default function Consumer() {
                 key={s.key}
                 selected={s.key === colorway}
                 onSelect={() => setColorway(s.key)}
-                swatch={s.color}
+                swatch={s.ring}
               >
                 {s.name}
               </ToggleChip>
@@ -206,24 +214,20 @@ export default function Consumer() {
           <SectionHeader
             label="The band"
             title="What it looks like"
-            lead="The band is slim silicone with no buckle and comes in five colours. These are computer renders, because the first bands aren't made yet. Move your pointer over the scales or press the button to see each picture."
+            lead="The band is slim silicone with no buckle and comes in five colours. These are computer renders, because the first bands aren't made yet."
           />
           <div className="grid gap-5 md:grid-cols-[1.35fr_1fr]">
             {RENDERS.map((r) => (
               <figure key={r.src} className="space-y-3">
-                <Card padding="none" tone="night" className="overflow-hidden">
-                  <ScaleReveal>
-                  <img
-                    src={r.src}
-                    alt={r.alt}
-                    width={r.w}
-                    height={r.h}
-                    loading="lazy"
-                    decoding="async"
-                    className="block h-auto w-full"
-                  />
-                  </ScaleReveal>
-                </Card>
+                <img
+                  src={r.src}
+                  alt={r.alt}
+                  width={r.w}
+                  height={r.h}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full rounded-card"
+                />
                 <figcaption className="flex flex-wrap items-baseline gap-x-3">
                   <Label as="span" tone="muted">
                     Computer render
@@ -253,23 +257,19 @@ export default function Consumer() {
             title="How a helper finds your number"
           />
           <TapDemo species={species} />
-          <ul className="grid gap-5 sm:grid-cols-2">
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {FACTS.map((f) => (
-              <li key={f.title}>
-                <Card padding="md" className="h-full space-y-4">
-                  <f.icon
-                    size={22}
-                    aria-hidden="true"
-                    className="text-accent"
-                  />
-                  <h3 className="text-xl">{f.title}</h3>
-                  <Body size="sm" tone="muted">
-                    {f.body}
-                  </Body>
-                </Card>
-              </li>
+              <div
+                key={f.term}
+                className="space-y-2 border-t border-rule-strong pt-4"
+              >
+                <Label as="dt">{f.term}</Label>
+                <Body as="dd" size="sm">
+                  {f.body}
+                </Body>
+              </div>
             ))}
-          </ul>
+          </dl>
         </Section>
 
         {/* Reservation. Pays through a Stripe-hosted link; see data/reservations.js. */}
@@ -433,10 +433,11 @@ export default function Consumer() {
                     id="waitlist-email"
                     label="Email address"
                     hint={live ? null : "Signups aren't open yet."}
-                    className="[&_label]:text-on-night [&_p]:text-on-night-muted"
+                    tone="night"
                   >
                     <TextInput
                       id="waitlist-email"
+                      tone="night"
                       type="email"
                       autoComplete="email"
                       required
@@ -444,7 +445,6 @@ export default function Consumer() {
                       value={email}
                       disabled={!live || state === "sending"}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="border-white/20 bg-night-deep/60 text-on-night placeholder:text-on-night-muted"
                     />
                   </Field>
                 </div>
@@ -461,9 +461,9 @@ export default function Consumer() {
             )}
 
             {state === "error" && (
-              <Body size="sm" tone="onNightMuted" className="text-coral">
+              <p role="alert" className="text-sm leading-relaxed text-coral">
                 That didn&rsquo;t go through. Please try again in a moment.
-              </Body>
+              </p>
             )}
           </div>
         </Section>

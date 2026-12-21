@@ -54,8 +54,10 @@ export const RESERVATION = {
 // the text that belongs in the Stripe Payment Link description. Edit only if
 // you are prepared to honour every word of it.
 export const REFUND_TERMS = [
-  "Fully refundable at any time before your band ships, for any reason or none. You do not need to explain.",
-  "Email us and the refund is issued within one business day, back to the original card.",
+  "Your deposit is fully refundable any time before your band ships, and you don't need to give a reason.",
+  RESERVATION.refundEmail
+    ? `Email ${RESERVATION.refundEmail} and we'll issue the refund within one business day, back to the original card.`
+    : "Once you ask for a refund, we issue it within one business day, back to the original card.",
   "If the project does not reach production, every deposit is refunded automatically and we say so publicly.",
   "The deposit reserves a place in the first run. It is not a purchase, and it is not the final price.",
 ];

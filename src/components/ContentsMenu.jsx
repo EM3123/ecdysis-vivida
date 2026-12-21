@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { List, X } from "lucide-react";
+import Button from "../ui/Button.jsx";
 import { SECTIONS } from "./sections.js";
 
 /**
@@ -31,21 +32,23 @@ export default function ContentsMenu({ active, onJump }) {
 
   return (
     <div ref={wrap} className="relative lg:hidden">
-      <button
-        type="button"
+      {/* The label alone on a phone, so the header still fits. */}
+      <Button
+        variant="secondary"
+        size="sm"
+        icon={open ? X : List}
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="contents-panel"
-        className="flex items-center gap-1.5 border border-bone-200 px-2.5 py-1.5 text-xs tracking-widest text-ink-700 uppercase transition-colors hover:bg-bone-100"
+        className="min-w-11 max-sm:[--px:0.6em] max-sm:[&>svg]:hidden"
       >
-        {open ? <X size={13} /> : <List size={13} />}
         Contents
-      </button>
+      </Button>
 
       {open && (
         <div
           id="contents-panel"
-          className="absolute right-0 mt-2 w-64 border border-bone-200 bg-bone-50 p-2 shadow-lg"
+          className="absolute right-0 mt-2 w-64 rounded-card border border-rule-strong bg-canvas p-2"
         >
           <ul>
             {SECTIONS.map((s) => {
@@ -59,14 +62,14 @@ export default function ContentsMenu({ active, onJump }) {
                       setOpen(false);
                     }}
                     aria-current={on ? "true" : undefined}
-                    className={`flex w-full items-baseline gap-2.5 px-2.5 py-2 text-left text-sm transition-colors ${
+                    className={`flex min-h-11 w-full items-center gap-2.5 rounded-chip px-2.5 py-2 text-left text-sm transition-colors ${
                       on
                         ? "bg-bone-100 font-medium text-ink-900"
                         : "text-ash-600 hover:bg-bone-100 hover:text-ink-800"
                     }`}
                   >
                     <span
-                      className={`w-5 shrink-0 text-[10px] tracking-widest ${
+                      className={`w-6 shrink-0 font-mono text-label ${
                         on ? "text-gold-800" : "text-ash-600"
                       }`}
                     >

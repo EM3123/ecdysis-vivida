@@ -39,7 +39,7 @@ export default function MotionToggle() {
       onClick={toggle}
       aria-pressed={!on}
       title={on ? "Pause background motion" : "Resume background motion"}
-      className="flex items-center gap-1.5 text-xs tracking-widest text-ash-600 uppercase transition-colors hover:text-ink-800"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-control font-mono text-label text-muted transition-colors duration-150 hover:text-strong"
     >
       {on ? <Pause size={13} /> : <Play size={13} />}
       <span className="sr-only">

@@ -207,6 +207,14 @@
   }
 }
 
+/* The header's pause control. The canvas and SVG motion check the same attribute. */
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* Printing the investor brief. The chrome, the ASCII fields and the controls
    come off, and the figures print on white with their tables intact. */
 @media print {

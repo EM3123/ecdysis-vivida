@@ -7,6 +7,7 @@ import {
   sourcesFilename,
   sharePage,
 } from "../lib/citations.js";
+import { downloadText } from "../lib/download.js";
 
 // The evidence page's source tools. Each action runs locally: the copy and the
 // download never touch a server, and the share sheet is the system's own.

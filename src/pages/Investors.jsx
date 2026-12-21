@@ -173,11 +173,12 @@ function Economics({ landedCogs, burn }) {
       />
       <div className="space-y-4">
         <Label as="p" tone="mark">
-          Sensitivity, not a forecast
+          Margin at different landed costs
         </Label>
         <Body size="sm" tone="muted" className="max-w-prose">
-          Each row assumes a landed cost. None of them is a quoted cost. Use
-          them to read the supplier quotes against, once they arrive.
+          Each row assumes a landed cost, and none of them is a quoted cost.
+          When the supplier quotes arrive, you can compare them with these
+          rows. This table isn&rsquo;t a forecast.
         </Body>
         <DataTable
           caption="Margin at four landed costs"
@@ -210,7 +211,7 @@ function RoadmapView() {
           className="h-1.5 w-full overflow-hidden rounded-full bg-well"
         >
           <div
-            className="h-1.5 rounded-full bg-mark transition-[width] duration-700 ease-standard"
+            className="h-1.5 rounded-full bg-mark transition-[width] duration-300 ease-standard"
             style={{ width: `${progress.percent}%` }}
           />
         </div>
@@ -340,14 +341,15 @@ export default function Investors() {
           </div>
           <div className="space-y-6">
             <h1 className="text-5xl md:text-6xl">
-              A medical ID for the people who cannot say who they are.
+              A medical ID for people who can&rsquo;t say who they are
             </h1>
             <Body size="sm" tone="body" className="text-lg leading-relaxed">
-              Everyone in this category sells features. Nobody designs for the
-              wearer who pulls it off. Thirty dollars a band, one donated
-              through a clinic partner for every band sold, and optional scan
-              alerts as the only ongoing charge. We are building the evidence
-              that proves or kills that claim.
+              Other companies in this category sell features, and we think none
+              of them designs for the wearer who pulls the ID off. We plan to
+              charge thirty dollars a band and to donate one through a clinic
+              partner for every band sold. Optional scan alerts would be the
+              only ongoing charge. We&rsquo;re still collecting the evidence
+              that will show whether this idea holds up.
             </Body>
           </div>
         </Section>
@@ -355,12 +357,12 @@ export default function Investors() {
         <Section tone="canvas" size="sm" className="pt-0" width="reading">
           <Callout
             tone="alert"
-            title="The financial figures on this page are not yet filled in."
+            title="The financial figures on this page aren&rsquo;t filled in yet"
           >
-            The model is real and the arithmetic runs, but every input is blank
-            until actual numbers are supplied. Nothing here is estimated from a
-            comparable company or inferred from the deck. Where a figure is
-            missing you will see a marker, not a zero.
+            The financial model works, but its inputs stay blank until we have
+            the numbers. We haven&rsquo;t estimated anything from a comparable
+            company or inferred it from the deck. Where a figure is missing,
+            the page shows a marker in its place.
           </Callout>
         </Section>
 
@@ -378,7 +380,7 @@ export default function Investors() {
         >
           <SectionHeader
             label="Position"
-            title="Where the company stands today."
+            title="Where the company stands today"
           />
           <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             <Stat
@@ -417,8 +419,8 @@ export default function Investors() {
         >
           <SectionHeader
             label="Scenarios"
-            title="The same plan under three stresses."
-            lead="Companies miss on burn drift and late inflows far more often than on the headline plan, so the downside is the one to read."
+            title="The plan under three scenarios"
+            lead="The base case is the plan as written. The other two raise the monthly costs and cut the money coming in. We suggest reading the downside first."
           />
           <ScenarioTable rows={scenarios} />
         </Section>
@@ -426,8 +428,8 @@ export default function Investors() {
         <Section id="plan" tone="panel">
           <SectionHeader
             label="24-month rolling plan"
-            title="Cash, month by month."
-            lead="Across the three stages in the roadmap: prove the mold and the read, run the pilot, then launch."
+            title="Cash by month"
+            lead="The plan follows the roadmap. We test the mold and the NFC read first, then run the pilot, and launch after that."
           />
           <Card padding="md">
             <RunwayChart model={model} />
@@ -447,8 +449,8 @@ export default function Investors() {
         >
           <SectionHeader
             label="Unit economics"
-            title="Margin at each price, and the bands a month that cover burn."
-            lead="The landed cost is the one number the supplier quotes will settle."
+            title="Margin at each price and the monthly sales that cover burn"
+            lead="We won't know the landed cost until the supplier quotes come back."
           />
           <Economics
             landedCogs={f.unitEconomics.landedCogs}
@@ -459,15 +461,15 @@ export default function Investors() {
         <Section id="roadmap" tone="panel">
           <SectionHeader
             label="Roadmap"
-            title="Three stages, in the order the deck states them."
+            title="The three stages in the deck"
           />
           <RoadmapView />
         </Section>
 
         <Section id="bills">
           <SectionHeader
-            label="The bills"
-            title="What leaves the account every month."
+            label="Monthly bills"
+            title="Recurring costs each month"
           />
           <DataTable
             caption="Recurring monthly costs"
@@ -498,8 +500,8 @@ export default function Investors() {
         <Section id="evidence" tone="panel">
           <SectionHeader
             label="Evidence ladder"
-            title={`${ladderDone} of ${LADDER.length} steps are true today.`}
-            lead="What is true today, and what Round 1 has to show. The gap is demand evidence, and we would rather name it than dress it."
+            title={`${ladderDone} of ${LADDER.length} steps are done`}
+            lead="The list shows what is done and what Round 1 still has to show. The main thing missing is evidence of demand."
           />
           <div className="flex items-center gap-3">
             <Figure tone="muted">
@@ -538,7 +540,7 @@ export default function Investors() {
 
       <Footer
         tone="night"
-        note="This page is shared by link and is not indexed. Figures are management estimates for discussion, not audited accounts, and are incomplete where marked. Vivida is a passive information carrier. It does not diagnose, treat or monitor any condition and makes no FDA clearance claim."
+        note="This page is shared by link and isn't indexed by search engines. The figures are management estimates for discussion. They haven't been audited, and they are incomplete where marked. The band only carries information. It does not diagnose, treat or monitor any condition and makes no FDA clearance claim."
       />
     </div>
   );

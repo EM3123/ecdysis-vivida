@@ -20,7 +20,7 @@ const CELLS = Array.from({ length: COLS * ROWS }, (_, i) => ({
 
 const dot = {
   hidden: { opacity: 0, scale: 0.4 },
-  show: { opacity: 1, scale: 1, transition: { duration: 0.3 } },
+  show: { opacity: 1, scale: 1, transition: { duration: 0.1 } },
 };
 
 export default function DotGrid() {
@@ -38,7 +38,7 @@ export default function DotGrid() {
         whileInView="show"
         viewport={{ once: true, margin: "-60px" }}
         variants={{
-          show: { transition: { staggerChildren: 0.012 } },
+          show: { transition: { staggerChildren: 0.002 } },
         }}
       >
         {CELLS.map((c) => (
@@ -49,7 +49,7 @@ export default function DotGrid() {
             r={RADIUS}
             variants={dot}
             fill={c.wears ? "none" : "#1c1a3a"}
-            stroke={c.wears ? "#7a6436" : "none"}
+            stroke={c.wears ? "#c23a22" : "none"}
             strokeWidth={c.wears ? 2 : 0}
           />
         ))}

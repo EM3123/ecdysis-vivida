@@ -43,7 +43,7 @@ function Meter({ report }) {
         className="h-2 w-full overflow-hidden rounded-full bg-well"
       >
         <div
-          className={`h-2 rounded-full transition-[width] duration-500 ease-standard ${report.fits ? "bg-ok" : "bg-alert"}`}
+          className={`h-2 rounded-full transition-[width] duration-300 ease-standard ${report.fits ? "bg-ok" : "bg-alert"}`}
           style={{ width: `${pct}%` }}
         />
       </div>

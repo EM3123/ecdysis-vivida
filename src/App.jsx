@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import PageMeta from "./components/PageMeta.jsx";
@@ -25,25 +26,27 @@ function RouteFallback() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <PageMeta />
-      <SkipLink />
-      <ErrorBoundary>
-        <Suspense fallback={<RouteFallback />}>
-          <div id="main" tabIndex={-1} className="outline-none">
-            <Routes>
-              <Route path="/" element={<Landing />} />
-              <Route path="/consumer" element={<Consumer />} />
-              <Route path="/research" element={<Research />} />
-              <Route path="/card" element={<Card />} />
-              <Route path="/system" element={<System />} />
-              {/* Unlisted: no nav link, noindex, disallowed in robots.txt. */}
-              <Route path="/investors" element={<Investors />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </div>
-        </Suspense>
-      </ErrorBoundary>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <PageMeta />
+        <SkipLink />
+        <ErrorBoundary>
+          <Suspense fallback={<RouteFallback />}>
+            <div id="main" tabIndex={-1} className="outline-none">
+              <Routes>
+                <Route path="/" element={<Landing />} />
+                <Route path="/consumer" element={<Consumer />} />
+                <Route path="/research" element={<Research />} />
+                <Route path="/card" element={<Card />} />
+                <Route path="/system" element={<System />} />
+                {/* Unlisted: no nav link, noindex, disallowed in robots.txt. */}
+                <Route path="/investors" element={<Investors />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </div>
+          </Suspense>
+        </ErrorBoundary>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

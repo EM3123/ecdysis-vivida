@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import AsciiSkin from "../components/AsciiSkin.jsx";
 import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
+import { renderAlt, SPECIES } from "../components/species.js";
 import Button from "../ui/Button.jsx";
 import { Body, Display, Label, Lead } from "../ui/Type.jsx";
 
@@ -10,13 +11,7 @@ import { Body, Display, Label, Lead } from "../ui/Type.jsx";
 // page takes its colour from the band the reader picks, and the snakes in the
 // background keep off the words and come to wherever the reader taps.
 
-const WAYS = [
-  { id: "black", name: "Onyx", ring: "#2b2b2e", accent: "#1c1a3a", fill: "#ffc940" },
-  { id: "cobalt", name: "Cobalt", ring: "#2742c9", accent: "#2a3fd0", fill: "#9aa8ff" },
-  { id: "green", name: "Fern", ring: "#12855f", accent: "#1a7d6e", fill: "#2bb5a0" },
-  { id: "cream", name: "Shell", ring: "#d9d2bd", accent: "#8a5f00", fill: "#fed468" },
-  { id: "coral", name: "Coral", ring: "#f0654a", accent: "#c23a22", fill: "#ff6a4d" },
-];
+const DEFAULT_DESIGN = SPECIES.find((s) => s.key === "coral");
 
 const SPECS = [
   ["Width", "10 mm"],
@@ -26,7 +21,7 @@ const SPECS = [
 ];
 
 export default function Landing() {
-  const [way, setWay] = useState(WAYS[4]);
+  const [way, setWay] = useState(DEFAULT_DESIGN);
 
   return (
     <div
@@ -101,25 +96,25 @@ export default function Landing() {
           </div>
 
           <figure className="mx-auto w-full max-w-sm space-y-4" data-ascii-avoid>
-              <img
-                key={way.id}
-                src={`/images/band-${way.id}.webp`}
-                width={900}
-                height={900}
-                alt={`The Vivida band in ${way.name}: a slim silicone band covered in fine scales, with a Star of Life on top.`}
-                className="block h-auto w-full"
-              />
+            <img
+              key={way.key}
+              src={way.image}
+              width={900}
+              height={900}
+              alt={renderAlt(way)}
+              className="block h-auto w-full"
+            />
             <div
               role="group"
-              aria-label="Band colour"
+              aria-label="Choose a design"
               className="flex items-center justify-center gap-3"
             >
-              {WAYS.map((w) => (
+              {SPECIES.map((w) => (
                 <button
-                  key={w.id}
+                  key={w.key}
                   type="button"
                   aria-label={w.name}
-                  aria-pressed={w.id === way.id}
+                  aria-pressed={w.key === way.key}
                   onClick={() => setWay(w)}
                   className="h-11 w-11 rounded-full border-[7px] transition-transform duration-150 hover:scale-105 aria-pressed:scale-110"
                   style={{ borderColor: w.ring }}
@@ -128,9 +123,9 @@ export default function Landing() {
             </div>
             <figcaption className="text-center">
               <Body as="span" size="sm" tone="muted">
-                This is a computer render of the band in {way.name}, because the
-                first bands aren&apos;t made yet. You can tap the page to feed
-                the snakes in the background.
+                This is the {way.name} design. It&apos;s a computer render,
+                because the first bands aren&apos;t made yet. Tap the page to
+                feed the snakes in the background.
               </Body>
             </figcaption>
           </figure>

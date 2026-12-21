@@ -39,7 +39,7 @@ export default function DataTable({
                 key={c.key}
                 scope="col"
                 className={cx(
-                  "py-3 pr-4 font-mono text-label font-normal uppercase tracking-label text-muted last:pr-0",
+                  "py-3 pr-4 font-mono text-label font-normal text-muted last:pr-0",
                   ALIGN[c.align ?? "left"],
                 )}
               >

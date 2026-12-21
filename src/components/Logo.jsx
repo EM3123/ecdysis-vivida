@@ -41,13 +41,13 @@ export default function Logo({ to = "/", sub, className = "" }) {
     >
       <BandMark
         size={26}
-        className="text-strong transition-transform duration-500 group-hover:-rotate-12"
+        className="text-strong transition-transform duration-200 group-hover:-rotate-12"
       />
       <span className="font-display text-xl font-medium tracking-tight text-strong">
         Vivida
       </span>
       {sub && (
-        <span className="hidden font-mono text-label uppercase tracking-label text-muted sm:inline">
+        <span className="hidden font-mono text-label text-muted sm:inline">
           {sub}
         </span>
       )}

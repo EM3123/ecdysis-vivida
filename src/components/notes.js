@@ -73,7 +73,7 @@ export const NOTES = [
   {
     id: 10,
     claim:
-      "How well a phone reads NFC depends on the model and operating system, so the band also has a large QR code as a backup.",
+      "How well a phone reads the NFC tag depends on the model and operating system, so the band also has a large QR code.",
     source:
       "Vivida internal testing. The Rev A 3D model, two-part mold and NFC read-test rig are built. We haven't yet measured how often a tap works or how long it takes to reach the information.",
     status: "internal",

@@ -52,11 +52,13 @@ export default function TapDemo({ species }) {
               className="pointer-events-none absolute inset-0 rounded-full border-2 border-accent"
               initial={{ opacity: 0.7, scale: 0.6 }}
               animate={{ opacity: 0, scale: 1.25 }}
-              transition={{ duration: 0.9, ease: "easeOut" }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
             />
           )}
         </div>
 
+        {/* The screen's radius is the phone's radius less its 1px border and
+            0.5rem padding, so the two curves share a centre. */}
         <motion.div
           ref={phoneRef}
           drag
@@ -69,14 +71,14 @@ export default function TapDemo({ species }) {
             setDragging(false);
           }}
           whileDrag={{ scale: 1.04 }}
-          className="relative z-10 w-36 shrink-0 cursor-grab touch-none rounded-[1.6rem] border border-night bg-night p-2 shadow-lift active:cursor-grabbing sm:w-40"
+          className="relative z-10 w-36 shrink-0 cursor-grab touch-none rounded-[1.6rem] border border-night bg-night p-2 active:cursor-grabbing sm:w-40"
           aria-hidden="true"
         >
-          <div className="flex h-60 flex-col justify-between rounded-[1.2rem] bg-canvas p-3 text-left">
+          <div className="flex h-60 flex-col justify-between rounded-[calc(1.6rem-1px-0.5rem)] bg-canvas p-3 text-left">
             {read ? (
               <>
                 <div className="space-y-2">
-                  <p className="font-mono text-[10px] uppercase tracking-label text-accent">
+                  <p className="font-mono text-label text-accent">
                     Medical ID
                   </p>
                   <p className="text-base font-medium leading-tight text-strong">

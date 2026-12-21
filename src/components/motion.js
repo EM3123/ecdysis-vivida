@@ -12,7 +12,7 @@
 //   DotGrid          dots arrive one at a time because the unit is a person
 //   PresentBiasChart bars grow because the cost accumulates
 //   RunwayChart      the line draws because it is time passing
-//   ParadoxDiagram   the pulse circles because the loop repeats
+//   ParadoxDiagram   the pulse runs the path once, on view and on toggle
 //   AsciiSkin        the field molts because ecdysis is shedding a skin
 //   Band             one focal entrance on the hero
 //   Tab panel        feedback that a selection changed

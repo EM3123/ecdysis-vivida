@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { EyeOff, Hand, Nfc, PhoneOff, QrCode } from "lucide-react";
-import Band from "./Band.jsx";
+import { EyeOff, Hand, PhoneOff } from "lucide-react";
 import ContentsMenu from "./ContentsMenu.jsx";
 import DotGrid from "./DotGrid.jsx";
 import Footer from "./Footer.jsx";
@@ -13,7 +12,7 @@ import SectionRail from "./SectionRail.jsx";
 import SourceTools from "./SourceTools.jsx";
 import { ScaleRule } from "./SnakeSkin.jsx";
 import { SECTIONS } from "./sections.js";
-import { SPECIES } from "./species.js";
+import { renderAlt, SPECIES } from "./species.js";
 import { NOTES } from "./notes.js";
 import { useActiveSection } from "./useActiveSection.js";
 import { VIEWPORT, draw, item, reveal, stagger } from "./motion.js";
@@ -67,7 +66,7 @@ const MECHANISMS = [
     mechanism:
       "A rough texture, a seam, some weight or a hard edge on the wrist can feel unbearable to them. An engraved steel plate on a woven strap has all four.",
     consequence:
-      "The ID comes off in the first hour and isn't put back on. The family has already paid for it, so sales figures don't show that the child isn't wearing it.",
+      "The ID comes off and stays off. The family has already paid for it, so sales figures don't show that the child isn't wearing it.",
     implication:
       "We're making the band from soft silicone, with no metal, seams or hard edges.",
     ref: 8,
@@ -212,14 +211,23 @@ export default function VividaEducational() {
               <ScaleRule id="skin-rule-hero" color="#57527a" opacity={0.8} />
             </motion.div>
           </div>
-          <motion.div
+          <motion.figure
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.25 }}
-            className="mx-auto w-48 md:w-60"
+            className="mx-auto w-60 space-y-3 md:w-72"
           >
-            <Band species={SPECIES[0]} />
-          </motion.div>
+            <img
+              src={SPECIES[0].image}
+              width={900}
+              height={900}
+              alt={renderAlt(SPECIES[0])}
+              className="block h-auto w-full"
+            />
+            <Label as="figcaption" className="text-center">
+              Computer render, {SPECIES[0].name}
+            </Label>
+          </motion.figure>
         </Section>
 
         {/* I. Wandering. */}
@@ -360,39 +368,26 @@ export default function VividaEducational() {
                   {m.finding}
                   {m.ref && <Ref n={m.ref} />}
                 </Lead>
-                <motion.ul
-                  variants={stagger(0.06)}
-                  initial="hidden"
-                  animate="show"
-                  className="grid gap-5 md:grid-cols-3"
-                >
-                  <motion.li variants={item}>
-                    <Card padding="sm" className="h-full space-y-3">
-                      <Label as="p">Why it happens</Label>
-                      <Body size="sm">{m.mechanism}</Body>
-                    </Card>
-                  </motion.li>
-                  <motion.li variants={item}>
-                    <Card padding="sm" className="h-full space-y-3">
-                      <Label as="p">What it leads to</Label>
-                      <Body size="sm">{m.consequence}</Body>
-                    </Card>
-                  </motion.li>
-                  <motion.li variants={item}>
-                    <Card
-                      padding="sm"
-                      tone="night"
-                      className="h-full space-y-3"
-                    >
-                      <Label as="p" tone="onNightMuted">
-                        What we&rsquo;re doing
-                      </Label>
-                      <Body size="sm" tone="onNight">
-                        {m.implication}
-                      </Body>
-                    </Card>
-                  </motion.li>
-                </motion.ul>
+                <dl className="grid gap-x-8 gap-y-6 md:grid-cols-3">
+                  <div className="space-y-2 border-t border-rule-strong pt-4">
+                    <Label as="dt">Why it happens</Label>
+                    <Body as="dd" size="sm">
+                      {m.mechanism}
+                    </Body>
+                  </div>
+                  <div className="space-y-2 border-t border-rule-strong pt-4">
+                    <Label as="dt">What it leads to</Label>
+                    <Body as="dd" size="sm">
+                      {m.consequence}
+                    </Body>
+                  </div>
+                  <div className="space-y-2 border-t border-rule-strong pt-4">
+                    <Label as="dt">What we&rsquo;re doing</Label>
+                    <Body as="dd" size="sm" tone="strong">
+                      {m.implication}
+                    </Body>
+                  </div>
+                </dl>
                 {m.id === "sensory" && <PresentBiasChart />}
               </motion.div>
             </TabPanel>
@@ -432,15 +427,25 @@ export default function VividaEducational() {
             lead="There are five designs, and the wearer picks one."
           />
           <div className="grid items-center gap-12 md:grid-cols-[auto_1fr]">
-            <motion.div
+            <motion.figure
               key={species.key}
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.2 }}
-              className="mx-auto w-52 md:w-64"
+              className="mx-auto w-64 space-y-3 md:w-80"
             >
-              <Band species={species} />
-            </motion.div>
+              <img
+                src={species.image}
+                width={900}
+                height={900}
+                loading="lazy"
+                alt={renderAlt(species)}
+                className="block h-auto w-full"
+              />
+              <Label as="figcaption" className="text-center">
+                Computer render
+              </Label>
+            </motion.figure>
             <div className="space-y-6">
               <div
                 role="group"
@@ -452,7 +457,7 @@ export default function VividaEducational() {
                     key={s.key}
                     selected={s.key === colorway}
                     onSelect={() => setColorway(s.key)}
-                    swatch={s.color}
+                    swatch={s.ring}
                   >
                     {s.name}
                   </ToggleChip>
@@ -489,44 +494,40 @@ export default function VividaEducational() {
             initial="hidden"
             whileInView="show"
             viewport={VIEWPORT}
-            className="grid gap-5 sm:grid-cols-2"
+            className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4"
           >
             {STEPS.map((s) => (
-              <motion.li key={s.n} variants={item}>
-                <Card padding="md" className="flex h-full gap-5">
-                  <span className="font-display text-4xl font-medium leading-none text-accent">
-                    {s.n}
-                  </span>
-                  <div className="space-y-2">
-                    <h3 className="text-xl">{s.title}</h3>
-                    <Body size="sm" tone="muted">
-                      {s.body}
-                    </Body>
-                  </div>
-                </Card>
+              <motion.li
+                key={s.n}
+                variants={item}
+                className="space-y-2 border-t border-rule-strong pt-4"
+              >
+                <span className="block font-mono text-sm text-accent">
+                  {s.n}
+                </span>
+                <h3 className="text-xl">{s.title}</h3>
+                <Body size="sm">{s.body}</Body>
               </motion.li>
             ))}
           </motion.ol>
-          <Reveal className="grid gap-5 md:grid-cols-2">
-            <Card padding="md" className="space-y-3">
-              <Nfc size={22} aria-hidden="true" className="text-accent" />
-              <h3 className="text-xl">NFC tag, the main way to read it</h3>
-              <Body size="sm" tone="muted">
+          <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+            <div className="space-y-2 border-t border-rule-strong pt-4">
+              <Label as="dt">NFC tag</Label>
+              <Body as="dd" size="sm">
                 The tag has no battery. A phone held close powers it, and it
-                works with no signal. Phones differ in how well they read NFC,
-                so the band also has a QR code.
+                works with no signal. Phones differ in how well they read the
+                tag, so the band also has a QR code.
                 <Ref n={10} />
               </Body>
-            </Card>
-            <Card padding="md" className="space-y-3">
-              <QrCode size={22} aria-hidden="true" className="text-accent" />
-              <h3 className="text-xl">Interior QR code, the backup</h3>
-              <Body size="sm" tone="muted">
-                The code is printed on the band and kept large. A phone camera
-                can read it, even if NFC is switched off.
+            </div>
+            <div className="space-y-2 border-t border-rule-strong pt-4">
+              <Label as="dt">QR code</Label>
+              <Body as="dd" size="sm">
+                The code is printed on the outside of the band and kept large. A
+                phone camera can read it, even if NFC is switched off.
               </Body>
-            </Card>
-          </Reveal>
+            </div>
+          </dl>
         </Section>
 
         {/* VII. What would falsify this. */}
@@ -596,7 +597,7 @@ export default function VividaEducational() {
         </Section>
       </main>
 
-      <Footer note="Vivida stores caregiver-entered information on the band and makes it available through NFC or QR. It does not diagnose, treat, monitor or transmit anything, it does not track location, and it makes no FDA clearance claim. Formal regulatory review comes before any commercial release." />
+      <Footer note="Vivida stores caregiver-entered information on the band and makes it available through an NFC tag and a QR code. It does not diagnose, treat, monitor or transmit anything, it does not track location, and it makes no FDA clearance claim. Formal regulatory review comes before any commercial release." />
     </div>
   );
 }

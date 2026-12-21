@@ -33,7 +33,7 @@ export default class ErrorBoundary extends Component {
         role="alert"
         className="flex min-h-screen flex-col items-center justify-center gap-5 bg-bone-100 px-6 text-center font-sans text-ink-800"
       >
-        <p className="text-xs tracking-widest text-coral-700 uppercase">
+        <p className="font-mono text-label text-coral-700">
           Something went wrong
         </p>
         <h1 className="font-serif text-3xl font-light text-ink-900">

@@ -1,3 +1,4 @@
+import { Children } from "react";
 import { cx } from "./logic.js";
 
 // One button for the whole site. Variants describe what the button does, not how
@@ -23,6 +24,28 @@ const SIZES = {
   md: "text-sm",
   lg: "text-base [--h:3rem]",
 };
+
+// Text goes in a span, because CSS cannot see a bare text node: without it, an
+// icon passed after the text would count as the first child. Neighbouring pieces
+// of text ("Reserve ", name) share one span so no gap opens between them.
+function wrapText(children) {
+  const out = [];
+  let text = "";
+  const flush = () => {
+    if (text) out.push(<span key={`text-${out.length}`}>{text}</span>);
+    text = "";
+  };
+  Children.toArray(children).forEach((child) => {
+    if (typeof child === "string" || typeof child === "number") {
+      text += child;
+    } else {
+      flush();
+      out.push(child);
+    }
+  });
+  flush();
+  return out;
+}
 
 export default function Button({
   as: Tag = "button",
@@ -54,7 +77,7 @@ export default function Button({
       )}
     >
       {Icon && <Icon size={size === "lg" ? 18 : 15} aria-hidden="true" />}
-      {loading ? <span>Working…</span> : children}
+      {loading ? <span>Working…</span> : wrapText(children)}
     </Tag>
   );
 }

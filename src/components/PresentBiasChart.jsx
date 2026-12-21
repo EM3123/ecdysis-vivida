@@ -20,7 +20,7 @@ const INK = "#1c1a3a";
 
 const bar = {
   hidden: { scaleY: 0 },
-  show: { scaleY: 1, transition: { duration: 0.35 } },
+  show: { scaleY: 1, transition: { duration: 0.15 } },
 };
 
 export default function PresentBiasChart() {
@@ -34,7 +34,7 @@ export default function PresentBiasChart() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-60px" }}
-        variants={{ show: { transition: { staggerChildren: 0.03 } } }}
+        variants={{ show: { transition: { staggerChildren: 0.005 } } }}
       >
         {/* Baseline */}
         <line
@@ -71,7 +71,7 @@ export default function PresentBiasChart() {
           fill={INK}
           variants={{
             hidden: { scaleY: 0 },
-            show: { scaleY: 1, transition: { duration: 0.6, delay: 0.5 } },
+            show: { scaleY: 1, transition: { duration: 0.15 } },
           }}
           style={{ transformOrigin: `${EVENT_X}px ${BASE}px` }}
         />
@@ -89,7 +89,7 @@ export default function PresentBiasChart() {
           strokeDasharray="3 2"
           variants={{
             hidden: { opacity: 0 },
-            show: { opacity: 1, transition: { duration: 0.4, delay: 1.25 } },
+            show: { opacity: 1, transition: { duration: 0.15 } },
           }}
         />
 
@@ -106,7 +106,7 @@ export default function PresentBiasChart() {
             show: {
               pathLength: 1,
               opacity: 1,
-              transition: { duration: 0.7, delay: 1.35 },
+              transition: { duration: 0.15 },
             },
           }}
         />

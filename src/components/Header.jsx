@@ -63,7 +63,7 @@ export default function Header({ links = DEFAULT_LINKS, sub, right = null }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           {right}
           <MotionToggle />
           <button

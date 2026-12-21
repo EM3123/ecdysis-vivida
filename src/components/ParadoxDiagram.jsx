@@ -1,6 +1,8 @@
-import { useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 import { RotateCcw, Zap } from "lucide-react";
+import Button from "../ui/Button.jsx";
+import { Label } from "../ui/Type.jsx";
 
 const NODE_W = 148;
 const GAP = 35;
@@ -8,6 +10,7 @@ const NODE_Y = 74;
 const NODE_H = 92;
 const MID_Y = NODE_Y + NODE_H / 2;
 const LEFT = 10;
+const PULSE_DUR = "2.2s";
 
 const cx = (i) => LEFT + i * (NODE_W + GAP) + NODE_W / 2;
 const FIRST = cx(0);
@@ -24,7 +27,7 @@ const LOOP_STAGES = [
   { title: "Diagnosis", a: "a child who cannot", b: "say who they are" },
   { title: "ID bought", a: "engraved steel", b: "on a woven strap" },
   { title: "It irritates", a: "the seam and the edge", b: "bother their skin" },
-  { title: "Taken off", a: "within the hour,", b: "and not put back" },
+  { title: "Taken off", a: "and not", b: "put back on" },
   { title: "Not worn", a: "when they wander,", b: "the ID is at home" },
 ];
 
@@ -39,33 +42,46 @@ const OPEN_STAGES = [
 export default function ParadoxDiagram() {
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
+  const svgRef = useRef(null);
+  const pulseRef = useRef(null);
+  const inView = useInView(svgRef, { once: true, amount: 0.4 });
+
+  useEffect(() => {
+    if (!inView || reduced) return;
+    if (document.documentElement.dataset.motion === "off") return;
+    pulseRef.current
+      ?.querySelectorAll("animate, animateMotion")
+      .forEach((el) => el.beginElement?.());
+  }, [open, inView, reduced]);
+
   const stages = open ? OPEN_STAGES : LOOP_STAGES;
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-sans text-xs tracking-widest text-ash-600 uppercase">
+        <Label>
           {open ? "With a soft band they choose" : "With an engraved steel ID"}
-        </p>
-        <button
-          type="button"
+        </Label>
+        <Button
+          variant="secondary"
+          size="sm"
+          icon={open ? RotateCcw : Zap}
           onClick={() => setOpen((v) => !v)}
           aria-pressed={open}
-          className="inline-flex items-center gap-2 border border-gold-600/50 bg-bone-100 px-3 py-1.5 font-sans text-xs tracking-wide text-ink-700 transition-colors hover:bg-bone-200"
         >
-          {open ? <RotateCcw size={13} /> : <Zap size={13} />}
           {open ? "Show the steel ID" : "Show the soft band"}
-        </button>
+        </Button>
       </div>
 
       <svg
+        ref={svgRef}
         viewBox="0 0 900 300"
         className="h-auto w-full"
         role="img"
         aria-label={
           open
             ? "Five stages showing what we hope happens with a soft band. After a diagnosis, the child picks the design. The band is soft silicone with no metal, so it is kept on, and a phone can read it if they wander."
-            : "Five stages. After a diagnosis, the family buys an engraved steel ID. It irritates the child's skin, so it is taken off within the hour and is not worn when they wander. An arrow leads from the last stage back to buying an ID."
+            : "Five stages. After a diagnosis, the family buys an engraved steel ID. It irritates the child's skin, so it is taken off and not put back on, and they are not wearing it when they wander. An arrow leads from the last stage back to buying an ID."
         }
       >
         <defs>
@@ -106,9 +122,8 @@ export default function ParadoxDiagram() {
           textAnchor="middle"
           className="fill-coral-700 font-sans"
           fontSize="11"
-          letterSpacing="1.4"
         >
-          WHAT WE CHANGE
+          What we change
         </text>
         <text
           x={cx(2)}
@@ -149,7 +164,6 @@ export default function ParadoxDiagram() {
                 y={NODE_Y + 24}
                 className="fill-ash-600 font-sans"
                 fontSize="9.5"
-                letterSpacing="1.2"
               >
                 {String(i + 1).padStart(2, "0")}
               </text>
@@ -206,20 +220,27 @@ export default function ParadoxDiagram() {
           />
         )}
 
-        {/* The travelling pulse. Loops forever while the cycle is closed; runs once
-            and stops at "Worn" when it is open. Suppressed under reduced motion. */}
-        {!reduced && (
-          <circle key={open ? "open" : "loop"} r="9" fill="url(#pd-pulse)">
-            <animateMotion
-              dur={open ? "2.2s" : "6s"}
-              repeatCount={open ? "1" : "indefinite"}
-              fill="freeze"
-              rotate="auto"
-            >
-              <mpath href={open ? "#pd-open-path" : "#pd-loop-path"} />
-            </animateMotion>
-          </circle>
-        )}
+        {/* The travelling pulse. It runs the path once when the diagram comes
+            into view and once after each toggle. The effect above starts it, and
+            leaves it hidden when motion is off. */}
+        <circle
+          key={open ? "open" : "loop"}
+          ref={pulseRef}
+          r="9"
+          fill="url(#pd-pulse)"
+          opacity="0"
+        >
+          <animate
+            attributeName="opacity"
+            values="1;1;0"
+            keyTimes="0;0.9;1"
+            dur={PULSE_DUR}
+            begin="indefinite"
+          />
+          <animateMotion dur={PULSE_DUR} begin="indefinite" rotate="auto">
+            <mpath href={open ? "#pd-open-path" : "#pd-loop-path"} />
+          </animateMotion>
+        </circle>
 
         <text
           x="450"

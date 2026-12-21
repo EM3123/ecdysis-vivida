@@ -10,7 +10,7 @@ import { Label } from "../ui/Type.jsx";
 // device. Tone decides whether it sits on paper or on ink.
 
 export const LEGAL =
-  "Vivida stores caregiver-entered information on the band and makes it available through NFC or QR. It does not diagnose, treat, monitor or transmit anything, it does not track location, and it makes no FDA clearance claim. Formal regulatory review comes before any commercial release.";
+  "Vivida stores caregiver-entered information on the band and makes it available through an NFC tag and a QR code. It does not diagnose, treat, monitor or transmit anything, it does not track location, and it makes no FDA clearance claim. Formal regulatory review comes before any commercial release.";
 
 const LINKS = [
   { to: "/", label: "Home" },
