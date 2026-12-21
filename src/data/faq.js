@@ -17,7 +17,7 @@ export const FAQ = [
   },
   {
     q: "Can the wearer take it off?",
-    a: "The closure is still being designed. The aim is a band the wearer cannot easily undo and a caregiver opens with a small key, and it has not been tested on a wrist yet.",
+    a: "The closure is still being designed. The aim is a band the wearer cannot easily undo and a caregiver opens with a pin, and it has not been tested on a wrist yet.",
   },
   {
     q: "Who makes Vivida?",

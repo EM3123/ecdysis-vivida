@@ -27,7 +27,7 @@ export const ROUTES = [
     name: "The band",
     title: "The Vivida medical ID band: designs and how it works",
     description:
-      "A soft silicone medical ID band read by any phone. Pick a design, see what a stranger sees, and join the list for the first run.",
+      "A soft silicone medical ID band a phone reads by tap or QR code. Pick a design, see what a stranger sees, and join the list.",
     indexed: true,
     sitemap: true,
     priority: 0.9,
@@ -158,7 +158,7 @@ export function jsonLdFor(pathname) {
         material: "Silicone",
         brand: org,
         description:
-          "A soft silicone ID band with an NFC tag and a QR code. Any phone reads a name and a number to call, with no app and no battery.",
+          "A soft silicone ID band with an NFC tag and a QR code. A phone reads a name and a number to call, with no app and no battery.",
       },
     ],
   };
@@ -184,15 +184,15 @@ export function sitemapXml(routes = ROUTES) {
 }
 
 // Search crawlers that feed AI assistants. They are named so the rules for them
-// are explicit. Each group repeats the same rules as everyone else.
+// are explicit. Each group repeats the same rules as everyone else. Crawlers that
+// collect training data (GPTBot, ClaudeBot) are a separate choice and are not
+// named here; they fall under the general rule.
 export const AI_SEARCH_BOTS = [
   "OAI-SearchBot",
   "ChatGPT-User",
   "Claude-SearchBot",
   "Claude-User",
   "PerplexityBot",
-  "GPTBot",
-  "ClaudeBot",
 ];
 
 /** robots.txt, with the sitemap and the unlisted routes disallowed. */

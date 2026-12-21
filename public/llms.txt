@@ -4,7 +4,7 @@
 
 ## Pages
 - [Vivida — The medical ID that speaks for them](https://ecdysis-vivida.vercel.app/): A soft, sensory-friendly ID band for kids and adults who cannot say who they are. Tap or scan, no app, no battery.
-- [The Vivida medical ID band: designs and how it works](https://ecdysis-vivida.vercel.app/consumer): A soft silicone medical ID band read by any phone. Pick a design, see what a stranger sees, and join the list for the first run.
+- [The Vivida medical ID band: designs and how it works](https://ecdysis-vivida.vercel.app/consumer): A soft silicone medical ID band a phone reads by tap or QR code. Pick a design, see what a stranger sees, and join the list.
 - [Why medical ID bracelets come off: the evidence — Vivida](https://ecdysis-vivida.vercel.app/research): Why identification bracelets come off: wandering, dementia, stigma and sensory comfort, with the sources.
 
 ## Questions and answers
@@ -19,7 +19,7 @@ It is for anyone who may not be able to explain their condition when it matters:
 Not yet. No band is for sale today, and you can join the list for the first run. The planned price is $29 for the kids' band and $39 for the adult band.
 
 ### Can the wearer take it off?
-The closure is still being designed. The aim is a band the wearer cannot easily undo and a caregiver opens with a small key, and it has not been tested on a wrist yet.
+The closure is still being designed. The aim is a band the wearer cannot easily undo and a caregiver opens with a pin, and it has not been tested on a wrist yet.
 
 ### Who makes Vivida?
 Vivida is being built by a first-year student at Carnegie Mellon University, with support from the university's Swartz Center for Entrepreneurship.
