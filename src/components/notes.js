@@ -22,7 +22,7 @@ export const NOTES = [
   {
     id: 3,
     claim:
-      "Most of these children wear no identification at all: 24% of caregivers use an ID bracelet or shoe tag, 7% MedicAlert, 6% a GPS tracker.",
+      "Most autistic children don't wear an ID. 24% of caregivers use an ID bracelet or shoe tag, 7% use MedicAlert and 6% use a GPS tracker.",
     source:
       "Andersen et al., Journal of Autism and Developmental Disorders, 2020. Caregivers of autistic children.",
     status: "cited",
@@ -44,7 +44,7 @@ export const NOTES = [
   {
     id: 6,
     claim:
-      "Visible assistive and medical devices mark the wearer as different, and people refuse them for that reason.",
+      "Visible assistive and medical devices mark the wearer as different, and some people refuse to wear them for that reason.",
     source: "Shinohara and Wobbrock, Proceedings of CHI, 2011.",
     status: "cited",
   },
@@ -57,7 +57,7 @@ export const NOTES = [
   {
     id: 8,
     claim:
-      "Children with sensory sensitivities and people with dementia remove what bothers their skin.",
+      "Children with sensory sensitivities and people with dementia take off things that bother their skin.",
     source:
       "Vivida caregiver survey, in progress. 30+ interviews completed; the survey through partner groups has not yet run.",
     status: "pending",
@@ -73,9 +73,9 @@ export const NOTES = [
   {
     id: 10,
     claim:
-      "NFC read behaviour varies by handset and operating system, which is why the QR fallback stays visually prominent.",
+      "How well a phone reads NFC depends on the model and operating system, so the band also has a large QR code as a backup.",
     source:
-      "Vivida internal testing. Rev A 3D model, two-part mold and an NFC read-test rig exist; tap success rate and time-to-information are still to be measured.",
+      "Vivida internal testing. The Rev A 3D model, two-part mold and NFC read-test rig are built. We haven't yet measured how often a tap works or how long it takes to reach the information.",
     status: "internal",
   },
 ];

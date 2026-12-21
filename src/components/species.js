@@ -11,7 +11,7 @@ export const SPECIES = [
     color: "#1c1a3a",
     texture: "#c9c4e6",
     textureOpacity: 0.5,
-    note: "Deep indigo with pale lavender scales. Quiet enough to disappear against a school uniform.",
+    note: "Deep indigo with pale lavender scales. It's dark enough to go with a school uniform.",
   },
   {
     key: "komodo",
@@ -20,7 +20,7 @@ export const SPECIES = [
     color: "#2bb5a0",
     texture: "#fffdf8",
     textureOpacity: 0.45,
-    note: "Bright teal. High-visibility without reading as medical, which matters when a child has wandered and someone is scanning a crowd.",
+    note: "Bright teal, so it's easier to spot if a child has wandered into a crowd. It doesn't look like a medical band.",
   },
   {
     key: "boa",
@@ -29,7 +29,7 @@ export const SPECIES = [
     color: "#4257f5",
     texture: "#fffdf8",
     textureOpacity: 0.42,
-    note: "Electric blue. For the kid who wants the band to look like something they picked, not something they were given.",
+    note: "Electric blue, for kids who want a bright band.",
   },
   {
     key: "leucistic",
@@ -38,7 +38,7 @@ export const SPECIES = [
     color: "#fed468",
     texture: "#8a5f00",
     textureOpacity: 0.4,
-    note: "Warm yellow. The softest-looking of the set.",
+    note: "Warm yellow, the lightest colour of the five.",
   },
   {
     key: "coral",
@@ -48,6 +48,6 @@ export const SPECIES = [
     color: "#ff6a4d",
     texture: "#fffdf8",
     textureOpacity: 0.45,
-    note: "Coral. The loudest design, named for the real snake whose banding is a warning — the only place this brand lets a colour shout.",
+    note: "Bright coral, named after the real snake whose banding is a warning.",
   },
 ];

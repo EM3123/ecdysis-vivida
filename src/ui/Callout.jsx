@@ -8,28 +8,28 @@ import { cx } from "./logic.js";
 
 const TONES = {
   info: {
-    box: "border-rule-strong bg-panel",
+    box: "border-rule-strong",
     icon: Info,
     iconClass: "text-body",
     title: "Note",
   },
   alert: {
-    box: "border-alert/40 bg-alert/5",
+    box: "border-alert",
     icon: AlertTriangle,
     iconClass: "text-alert",
     title: "Check this",
   },
   ok: {
-    box: "border-ok/40 bg-ok/5",
+    box: "border-ok",
     icon: CheckCircle2,
     iconClass: "text-ok",
     title: "Good",
   },
   mark: {
-    box: "border-mark/40 bg-highlight-fill/30",
+    box: "border-mark",
     icon: Info,
     iconClass: "text-mark",
-    title: "Honest about",
+    title: "Not confirmed yet",
   },
 };
 
@@ -45,10 +45,10 @@ export default function Callout({
     <aside
       role={tone === "alert" ? "note" : undefined}
       aria-label={title ?? t.title}
-      className={cx("flex gap-4 rounded-card border p-6", t.box, className)}
+      className={cx("flex gap-3 border-l-2 py-1 pl-4", t.box, className)}
     >
       <Icon
-        size={20}
+        size={16}
         aria-hidden="true"
         className={cx("mt-0.5 shrink-0", t.iconClass)}
       />

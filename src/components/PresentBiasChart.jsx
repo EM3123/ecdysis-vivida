@@ -30,7 +30,7 @@ export default function PresentBiasChart() {
         viewBox="0 0 640 268"
         className="w-full"
         role="img"
-        aria-label="A schematic comparing two quantities over time. A small social cost repeats every single day from today onward. A single large benefit arrives once, on one unplanned future day. Valued from today, that benefit shrinks to almost nothing, which is why the repeating daily cost wins."
+        aria-label="A sketch comparing two things over time. A small discomfort repeats every day from today onward. One large benefit comes once, on an unplanned future day. Seen from today, that benefit looks very small, so the daily discomfort can outweigh it."
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-60px" }}
@@ -158,7 +158,7 @@ export default function PresentBiasChart() {
           className="fill-ash-600 font-sans"
           fontSize="11"
         >
-          once, without warning
+          happens without warning
         </text>
 
         <text
@@ -167,7 +167,7 @@ export default function PresentBiasChart() {
           className="fill-ash-600 font-sans"
           fontSize="11"
         >
-          the same protection,
+          how big the benefit
         </text>
         <text
           x={EVENT_X + 50}
@@ -175,7 +175,7 @@ export default function PresentBiasChart() {
           className="fill-ash-600 font-sans"
           fontSize="11"
         >
-          weighed against today
+          seems today
         </text>
 
         <text
@@ -198,13 +198,11 @@ export default function PresentBiasChart() {
       </motion.svg>
 
       <figcaption className="font-sans text-xs leading-relaxed text-ash-600">
-        Schematic, with no units on either axis. The shape is the claim: a small
-        cost that recurs every morning outweighs a large benefit that arrives
-        once, because the benefit is discounted to almost nothing by the time
-        the wearer is standing at the dresser.
+        This is a sketch, so there are no units on either axis. A small
+        discomfort every day can outweigh a large benefit that comes once.
         <span className="text-ink-600">
           {" "}
-          The wearer is not being irrational. They are being ordinary.
+          People tend to give less weight to a benefit that is far off.
         </span>
       </figcaption>
     </figure>

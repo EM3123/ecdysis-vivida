@@ -63,13 +63,13 @@ const MECHANISMS = [
     label: "It feels wrong",
     icon: Hand,
     finding:
-      "A child with sensory sensitivities takes off anything that bothers their skin. So does a person with dementia.",
+      "Children with sensory sensitivities take off things that bother their skin, and so do people with dementia.",
     mechanism:
-      "A rough texture, a seam, some weight or a hard edge on the wrist can feel unbearable to them, where another child would only find it annoying. An engraved steel plate on a woven strap has all four.",
+      "A rough texture, a seam, some weight or a hard edge on the wrist can feel unbearable to them. An engraved steel plate on a woven strap has all four.",
     consequence:
-      "The band comes off in the first hour and stays off. The family has already paid for it, so nothing in the sales figures shows that the child is unprotected.",
+      "The ID comes off in the first hour and isn't put back on. The family has already paid for it, so sales figures don't show that the child isn't wearing it.",
     implication:
-      "Make it soft: silicone, with no metal, no seam and no hard edge.",
+      "We're making the band from soft silicone, with no metal, seams or hard edges.",
     ref: 8,
   },
   {
@@ -77,27 +77,27 @@ const MECHANISMS = [
     label: "It looks medical",
     icon: EyeOff,
     finding:
-      "A medical device that people can see marks the wearer as different, and many people refuse to wear one for that reason.",
+      "Visible medical devices mark the wearer as different, and some people refuse to wear them for that reason.",
     mechanism:
-      "Shinohara and Wobbrock found that what an assistive device says about its wearer affects whether they use it more than how well it works. Everyone in the room can read a medical ID, and it tells them about a diagnosis before the wearer has spoken.",
+      "Shinohara and Wobbrock found that what an assistive device says about its wearer affects whether they use it more than how well it works. Anyone who sees a medical ID can tell that the wearer has a diagnosis.",
     consequence:
-      "Older kids won't wear something that singles them out at school.",
+      "Older kids may refuse to wear something that singles them out at school.",
     implication:
-      "Let them choose the design, so the band is something they picked and wear like any other bracelet.",
+      "The wearer chooses the design, so they can wear the band like any other bracelet they picked.",
     ref: 6,
   },
   {
     id: "phone",
-    label: "A phone isn't there",
+    label: "They have no phone",
     icon: PhoneOff,
     finding:
-      "A toddler doesn't carry a phone. A person with dementia who has walked out of the house usually doesn't either.",
+      "Toddlers don't carry phones, and a person with dementia who has walked out of the house usually doesn't have one either.",
     mechanism:
-      "Apps and trackers need a charged device on the person who is lost. Small children and people with dementia often don't have one, and a tracker with a dead battery tells a searcher nothing.",
+      "Apps and trackers need a charged device on the person who is lost. Small children and people with dementia often don't have one, and a tracker with a dead battery can't send a location.",
     consequence:
-      "Trackers work best for people who carry and charge them reliably, and the people most likely to wander often don't.",
+      "Trackers work best for people who carry and charge them reliably. The people most likely to wander often don't do that.",
     implication:
-      "Put the information on the body, in something with no battery.",
+      "We put the information on a band that has no battery.",
   },
 ];
 
@@ -110,25 +110,25 @@ const STEPS = [
   {
     n: "2",
     title: "Wear it",
-    body: "The band is soft silicone with no metal, in a design they picked, so they can wear it all day.",
+    body: "The band is soft silicone with no metal, in a design the wearer picked. It's meant to be worn all day.",
   },
   {
     n: "3",
     title: "Tap or scan",
-    body: "Whoever finds them holds a phone near the band, or points a camera at its QR code, and the card opens with no app.",
+    body: "A helper holds a phone near the band or scans its QR code, and the card opens without an app.",
   },
   {
     n: "4",
-    title: "Get alerted",
-    body: "This part is optional and still being tested: a paid alert that tells the caregiver when the band is scanned.",
+    title: "Get an alert (planned)",
+    body: "We're planning an optional paid alert that tells the caregiver when the band is scanned. It still has to be tested.",
   },
 ];
 
 const FALSIFIERS = [
-  "Caregivers say their child goes without an ID because of cost, or because they had never heard of one. Comfort and stigma would then be the wrong explanation, and a cheaper ordinary band would do.",
-  "A wear test over several weeks shows the soft band is worn no more than an engraved one. Comfort would then not be what decides it.",
+  "Caregivers tell us their child goes without an ID because of cost, or because they had never heard of one. That would mean comfort and stigma are the wrong explanation, and a cheaper ordinary band would be enough.",
+  "A wear test over several weeks shows the soft band is worn no more than an engraved one. That would mean comfort isn't what decides whether an ID stays on.",
   "In timed tests, responders don't recognise the band as carrying medical information, or they reach it more slowly than they read an engraving.",
-  "Clinics decline to hand bands to families at diagnosis. Vivida would then be one more band sold online, competing with Road ID on price.",
+  "Clinics decline to hand bands to families at diagnosis. We would then have to sell online and compete with Road ID on price.",
 ];
 
 const TABS = MECHANISMS.map((m) => ({
@@ -191,15 +191,16 @@ export default function VividaEducational() {
               <Badge tone="muted">The evidence</Badge>
             </motion.div>
             <Display as="h1" size="xl">
-              An ID only works
+              Why medical IDs
               <br />
-              <span className="text-muted">if it stays on.</span>
+              <span className="text-muted">come off</span>
             </Display>
             <Lead>
-              The people most likely to wander are often the least able to say
-              who they are, and most of them wear no ID. The research on this
-              page points to three reasons: the ID is uncomfortable, it looks
-              medical, and nobody has a phone on them when it counts.
+              Many people who wander can&rsquo;t say who they are, and most
+              autistic children don&rsquo;t wear an ID. This page covers three
+              reasons we think explain it. Medical IDs can be uncomfortable,
+              they look medical, and apps need a phone that the person often
+              isn&rsquo;t carrying.
             </Lead>
             <motion.div
               variants={draw}
@@ -238,11 +239,11 @@ export default function VividaEducational() {
             <Reveal className="space-y-8">
               <SectionHeader
                 label="I · Wandering"
-                title="About 1 in 2 autistic children try to wander from safety."
+                title="About 1 in 2 autistic children try to wander from safety"
               />
               <div className="grid grid-cols-2 gap-8">
                 <Stat
-                  label="Attempt elopement after age four"
+                  label="Autistic children who tried to wander off after age four"
                   value="49%"
                   note={
                     <>
@@ -252,7 +253,7 @@ export default function VividaEducational() {
                   }
                 />
                 <Stat
-                  label="Of those who went missing, a traffic close call"
+                  label="Children who went missing and had a close call with traffic"
                   value="65%"
                   note={
                     <>
@@ -262,19 +263,19 @@ export default function VividaEducational() {
                   }
                 />
               </div>
-              <Callout tone="alert" title="What the finder has to work with">
-                A child who is found and can&rsquo;t speak gives a stranger no
-                name, no condition and no number to call. The first minutes go
-                to working out who they are.
+              <Callout tone="alert" title="When the child can&rsquo;t speak">
+                A child who can&rsquo;t speak can&rsquo;t tell a helper their
+                name, their condition or who to call. The helper has to work out
+                who they are first.
               </Callout>
             </Reveal>
             <Reveal className="space-y-4">
-              <Label as="p">Every 100 autistic children</Label>
+              <Label as="p">Out of 100 autistic children</Label>
               <DotGrid />
               <Body size="sm" tone="muted" className="max-w-xs">
                 24% of caregivers surveyed use an ID bracelet or shoe tag, 7%
-                MedicAlert, 6% a GPS tracker.
-                <Ref n={3} /> The rest wear nothing.
+                use MedicAlert and 6% use a GPS tracker.
+                <Ref n={3} /> Most of the children don&rsquo;t wear an ID.
               </Body>
             </Reveal>
           </div>
@@ -283,13 +284,13 @@ export default function VividaEducational() {
         {/* II. Dementia. */}
         <Section id="dementia">
           <SectionHeader
-            label="II · It does not stop with kids"
-            title="7.4 million Americans live with Alzheimer's, and many of them wander too."
+            label="II · Dementia"
+            title="7.4 million Americans live with Alzheimer's, and many of them wander too"
             lead={
               <>
                 <Ref n={4} /> Rowe and colleagues studied 325 people with
                 dementia who went missing. About 30% were found dead.
-                <Ref n={5} /> The authors recommended something simple.
+                <Ref n={5} /> The authors suggested an ID bracelet.
               </>
             }
           />
@@ -325,12 +326,12 @@ export default function VividaEducational() {
         >
           <SectionHeader
             label="III · Why IDs come off"
-            title="Three reasons medical IDs come off"
-            lead="In each case the family already owns an ID, and it still isn't on the wrist."
+            title="Three reasons people go without an ID"
+            lead="The first two are about IDs that a family owns but the person won't wear. The third is about apps and trackers."
           />
           <Reveal>
             <Tabs
-              label="Why medical IDs are removed"
+              label="Reasons people go without an ID"
               idPrefix="mech"
               items={TABS}
               value={activeTab}
@@ -367,13 +368,13 @@ export default function VividaEducational() {
                 >
                   <motion.li variants={item}>
                     <Card padding="sm" className="h-full space-y-3">
-                      <Label as="p">Mechanism</Label>
+                      <Label as="p">Why it happens</Label>
                       <Body size="sm">{m.mechanism}</Body>
                     </Card>
                   </motion.li>
                   <motion.li variants={item}>
                     <Card padding="sm" className="h-full space-y-3">
-                      <Label as="p">How it shows up</Label>
+                      <Label as="p">What it leads to</Label>
                       <Body size="sm">{m.consequence}</Body>
                     </Card>
                   </motion.li>
@@ -384,7 +385,7 @@ export default function VividaEducational() {
                       className="h-full space-y-3"
                     >
                       <Label as="p" tone="onNightMuted">
-                        Design implication
+                        What we&rsquo;re doing
                       </Label>
                       <Body size="sm" tone="onNight">
                         {m.implication}
@@ -401,8 +402,8 @@ export default function VividaEducational() {
         {/* IV. The loop it creates. */}
         <Section id="loop">
           <SectionHeader
-            label="IV · The loop it creates"
-            title="The ID gets bought, and then it comes off in the first hour"
+            label="IV · After the purchase"
+            title="What happens after a family buys an ID"
           />
           <Reveal>
             <Card padding="md" className="overflow-x-auto">
@@ -427,7 +428,7 @@ export default function VividaEducational() {
         >
           <SectionHeader
             label="V · The band"
-            title="A band they choose, soft enough to keep on"
+            title="A soft band the wearer chooses"
             lead="There are five designs, and the wearer picks one."
           />
           <div className="grid items-center gap-12 md:grid-cols-[auto_1fr]">
@@ -468,10 +469,11 @@ export default function VividaEducational() {
             </div>
           </div>
           <Reveal>
-            <Callout tone="mark" title="What it deliberately is not">
-              Vivida is not a tracker. It has no GPS and no battery, and it works
-              without a subscription. The one paid extra is an alert to the
-              caregiver when the band is scanned, which is still to be tested.
+            <Callout tone="mark" title="Tracking and subscriptions">
+              Vivida isn&rsquo;t a tracker. It has no GPS and no battery, and it
+              works without a subscription. We plan to offer one paid extra, an
+              alert to the caregiver when the band is scanned. It still has to
+              be tested.
             </Callout>
           </Reveal>
         </Section>
@@ -480,7 +482,7 @@ export default function VividaEducational() {
         <Section id="how" tone="panel">
           <SectionHeader
             label="VI · How it works"
-            title="Four steps, and no app for the person who finds them"
+            title="How a caregiver sets it up and a helper reads it"
           />
           <motion.ol
             variants={stagger(0.08)}
@@ -508,20 +510,20 @@ export default function VividaEducational() {
           <Reveal className="grid gap-5 md:grid-cols-2">
             <Card padding="md" className="space-y-3">
               <Nfc size={22} aria-hidden="true" className="text-accent" />
-              <h3 className="text-xl">NFC tap, primary</h3>
+              <h3 className="text-xl">NFC tag, the main way to read it</h3>
               <Body size="sm" tone="muted">
-                A tag with no battery, read when a phone is held close. The phone
-                powers it, so it works with no signal. Phones differ in how well
-                they read it, so there is a second way.
+                The tag has no battery. A phone held close powers it, and it
+                works with no signal. Phones differ in how well they read NFC,
+                so the band also has a QR code.
                 <Ref n={10} />
               </Body>
             </Card>
             <Card padding="md" className="space-y-3">
               <QrCode size={22} aria-hidden="true" className="text-accent" />
-              <h3 className="text-xl">Interior QR, fallback</h3>
+              <h3 className="text-xl">Interior QR code, the backup</h3>
               <Body size="sm" tone="muted">
-                Printed on the band and kept large. A phone camera reads it,
-                including on phones with NFC switched off.
+                The code is printed on the band and kept large. A phone camera
+                can read it, even if NFC is switched off.
               </Body>
             </Card>
           </Reveal>
@@ -530,9 +532,9 @@ export default function VividaEducational() {
         {/* VII. What would falsify this. */}
         <Section id="falsify">
           <SectionHeader
-            label="VII · What would falsify this"
-            title="What would prove this wrong"
-            lead="The figures above come from published research. The design idea built on them is still a hypothesis, and these results would defeat it."
+            label="VII · What would prove us wrong"
+            title="Results that would count against our idea"
+            lead="The figures above come from published research. Our idea that a softer band the wearer chooses will stay on is still a hypothesis. Any of these results would count against it."
           />
           <motion.ol
             variants={stagger(0.1)}
@@ -550,11 +552,12 @@ export default function VividaEducational() {
               </motion.li>
             ))}
           </motion.ol>
-          <Callout tone="mark" title="Honest about">
-            The wandering and dementia figures are published research. The claim
-            that comfort and stigma drive removal rests on interviews and a
-            caregiver survey that closed on December 18. Its results are in review,
-            and the claim stays marked pending in the notes until they are checked.
+          <Callout tone="mark" title="What we haven&rsquo;t confirmed">
+            The wandering and dementia figures are published research. Our claim
+            that people take IDs off because of comfort and stigma rests on
+            interviews and a caregiver survey that closed on December 18.
+            We&rsquo;re still reviewing the results, so the claim is marked
+            pending in the notes until we&rsquo;ve checked them.
           </Callout>
         </Section>
 
@@ -562,7 +565,7 @@ export default function VividaEducational() {
         <Section id="notes" tone="panel">
           <SectionHeader
             label="Notes and sources"
-            title="Where each claim comes from"
+            title="Sources for each claim"
           />
           <SourceTools />
           <ol className="max-w-reading divide-y divide-rule border-y border-rule">

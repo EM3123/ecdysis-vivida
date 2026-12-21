@@ -57,9 +57,9 @@ export default function Landing() {
               size="xl"
               className="text-[clamp(2.4rem,1.3rem+3.2vw,3.9rem)]! leading-[1.05]! tracking-[-0.03em]"
             >
-              A medical ID that
+              A medical ID band
               <br />
-              <span className="text-accent">speaks for them.</span>
+              <span className="text-accent">a phone can read</span>
             </Display>
 
             <Lead tone="body">
@@ -67,8 +67,9 @@ export default function Landing() {
                 About 1 in 2 autistic kids try to wander from safety.
               </strong>{" "}
               Many of them can&apos;t tell the person who finds them their name
-              or who to call. Vivida is a soft band that does it for them: hold
-              a phone to it and a name and a number come up.
+              or who to call. Vivida is a soft silicone band with that
+              information on it. When someone holds a phone to the band, the
+              phone shows a name and a number to call.
             </Lead>
 
             <dl className="grid max-w-md grid-cols-4 gap-x-4 border-y border-rule py-3">
@@ -121,8 +122,9 @@ export default function Landing() {
             </div>
             <figcaption className="text-center">
               <Body as="span" size="sm" tone="muted">
-                {way.name}. A computer render; the first bands aren&apos;t made
-                yet. Tap the page to feed the snakes.
+                This is a computer render of the band in {way.name}, because the
+                first bands aren&apos;t made yet. You can tap the page to feed
+                the snakes in the background.
               </Body>
             </figcaption>
           </figure>

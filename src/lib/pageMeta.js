@@ -9,15 +9,15 @@
 // all follow from it.
 export const SITE_ORIGIN = "https://ecdysis-vivida.vercel.app";
 
-const TITLE_SUFFIX = " — Vivida";
+const TITLE_SUFFIX = " | Vivida";
 
 export const ROUTES = [
   {
     path: "/",
     name: "Home",
-    title: "Vivida — The medical ID that speaks for them",
+    title: "Vivida: a medical ID band a phone can read",
     description:
-      "A soft, sensory-friendly ID band for kids and adults who cannot say who they are. Tap or scan, no app, no battery.",
+      "A soft, sensory-friendly ID band for kids and adults who can't say who they are. A helper taps or scans it with a phone to see a name and a number to call.",
     indexed: true,
     sitemap: true,
     priority: 1.0,
@@ -27,7 +27,7 @@ export const ROUTES = [
     name: "The band",
     title: "The Vivida medical ID band: designs and how it works",
     description:
-      "A soft silicone medical ID band a phone reads by tap or QR code. Pick a design, see what a stranger sees, and join the list.",
+      "A soft silicone medical ID band that a phone reads by tap or QR code. See the five designs and what a helper would see, or join the list for the first run.",
     indexed: true,
     sitemap: true,
     priority: 0.9,
@@ -35,9 +35,9 @@ export const ROUTES = [
   {
     path: "/research",
     name: "Evidence",
-    title: "Why medical ID bracelets come off: the evidence" + TITLE_SUFFIX,
+    title: "The evidence on why medical ID bracelets come off" + TITLE_SUFFIX,
     description:
-      "Why identification bracelets come off: wandering, dementia, stigma and sensory comfort, with the sources.",
+      "Research on wandering, dementia, stigma and sensory comfort, and on why people take medical ID bracelets off. Sources are listed.",
     indexed: true,
     sitemap: true,
     priority: 0.8,
@@ -47,7 +47,7 @@ export const ROUTES = [
     name: "Card preview",
     title: "Emergency card preview" + TITLE_SUFFIX,
     description:
-      "A local preview of what a finder sees, and whether it fits the tag.",
+      "Preview what a helper would read on the band and check that it fits on the tag.",
     indexed: false,
     sitemap: false,
     priority: 0.3,
@@ -66,7 +66,7 @@ export const ROUTES = [
     path: "/investors",
     name: "Investor brief",
     title: "Investor brief" + TITLE_SUFFIX,
-    description: "Burn, runway, the 24-month plan and the evidence ladder.",
+    description: "Monthly spending, runway, the 24-month plan and the evidence so far.",
     indexed: false,
     sitemap: false,
     priority: 0.1,
@@ -77,7 +77,7 @@ export const NOT_FOUND = {
   path: "/404",
   name: "Not found",
   title: "Page not found" + TITLE_SUFFIX,
-  description: "This page slithered off. Try the home page.",
+  description: "We can't find this page",
   indexed: false,
   sitemap: false,
   priority: 0,
@@ -228,7 +228,7 @@ export function staticFallbackHtml(faq, routes = ROUTES) {
     .map((r) => `        <li><a href="${r.path}">${esc(r.title)}</a></li>`);
   return [
     '<main style="max-width:42rem;margin:0 auto;padding:2rem 1.25rem;font-family:Inter,system-ui,sans-serif;line-height:1.6">',
-    "      <h1>Vivida: the medical ID band that speaks for them</h1>",
+    "      <h1>Vivida: a medical ID band a phone can read</h1>",
     `      <p>${esc(routes[0].description)}</p>`,
     "      <ul>",
     ...links,

@@ -37,7 +37,7 @@ export default function ScaleReveal({ children }) {
       {!open && (
         <div className="absolute inset-x-0 bottom-4 flex justify-center">
           <Button variant="onNight" size="sm" onClick={() => setOpen(true)}>
-            Reveal
+            Show the picture
           </Button>
         </div>
       )}

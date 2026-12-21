@@ -32,11 +32,12 @@ export default function NotFound() {
           {route.description}
         </Display>
         <Body tone="muted" className="mt-5 max-w-prose">
-          The address may be old, or mistyped. The band is still here.
+          The address may be old or mistyped. You can use the button
+          below to go back to the home page.
         </Body>
         <div className="mt-10">
           <Button as={Link} to="/" variant="primary" size="lg" icon={ArrowLeft}>
-            Back to the home page
+            Go to the home page
           </Button>
         </div>
       </main>

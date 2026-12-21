@@ -11,9 +11,9 @@ export const ROADMAP_STATUS = {
 export const ROADMAP = [
   {
     stage: "01",
-    title: "Prove the mold and the read",
+    title: "Test the mold and the NFC read",
     summary:
-      "A stable silicone mold, and an NFC read proven and filmed on current phones.",
+      "We need a stable silicone mold, and film of the NFC tag being read on current phones.",
     items: [
       { label: "Rev A 3D model and two-part mold", status: "done" },
       { label: "NFC read-test rig built", status: "done" },
@@ -26,9 +26,9 @@ export const ROADMAP = [
   },
   {
     stage: "02",
-    title: "Pilot with the people it is for",
+    title: "Pilot with the people who would use it",
     summary:
-      "Discovery interviews, a ten-person wear test, responder input, and refundable deposits from strangers.",
+      "This stage covers interviews, a ten-person wear test, feedback from responders, and refundable deposits from people we don't know.",
     items: [
       { label: "30+ student interviews", status: "done" },
       { label: "175 health and caregiver groups contacted, 29 replied (outreach closed Dec 17)", status: "done" },
@@ -42,7 +42,7 @@ export const ROADMAP = [
     stage: "03",
     title: "Launch the give-one model",
     summary:
-      "Two supplier quotes turned into a real margin range, then the first run through the storefront.",
+      "We use two supplier quotes to work out our margin, then sell the first run through the storefront.",
     items: [
       { label: "Two landed-cost supplier quotes back", status: "next" },
       { label: "First production run", status: "next" },

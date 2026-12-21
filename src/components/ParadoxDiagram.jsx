@@ -23,17 +23,17 @@ const OPEN_PATH = `M ${FIRST} ${MID_Y} L ${LAST} ${MID_Y}`;
 const LOOP_STAGES = [
   { title: "Diagnosis", a: "a child who cannot", b: "say who they are" },
   { title: "ID bought", a: "engraved steel", b: "on a woven strap" },
-  { title: "It irritates", a: "the seam and the edge", b: "are intolerable" },
+  { title: "It irritates", a: "the seam and the edge", b: "bother their skin" },
   { title: "Taken off", a: "within the hour,", b: "and not put back" },
-  { title: "Not there", a: "on the day they", b: "actually wander" },
+  { title: "Not worn", a: "when they wander,", b: "the ID is at home" },
 ];
 
 const OPEN_STAGES = [
   { title: "Diagnosis", a: "a child who cannot", b: "say who they are" },
   { title: "Band chosen", a: "they pick the", b: "design themselves" },
   { title: "Soft on skin", a: "silicone, no metal,", b: "nothing to catch" },
-  { title: "Kept on", a: "all day, because", b: "it is theirs" },
-  { title: "There", a: "on the day they", b: "actually wander" },
+  { title: "Kept on", a: "all day, because", b: "they picked it" },
+  { title: "Worn", a: "if they wander,", b: "a phone can read it" },
 ];
 
 export default function ParadoxDiagram() {
@@ -45,7 +45,7 @@ export default function ParadoxDiagram() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-sans text-xs tracking-widest text-ash-600 uppercase">
-          {open ? "The loop, opened" : "The loop, as it runs today"}
+          {open ? "With a soft band they choose" : "With an engraved steel ID"}
         </p>
         <button
           type="button"
@@ -54,7 +54,7 @@ export default function ParadoxDiagram() {
           className="inline-flex items-center gap-2 border border-gold-600/50 bg-bone-100 px-3 py-1.5 font-sans text-xs tracking-wide text-ink-700 transition-colors hover:bg-bone-200"
         >
           {open ? <RotateCcw size={13} /> : <Zap size={13} />}
-          {open ? "Show the loop again" : "Apply the intervention"}
+          {open ? "Show the steel ID" : "Show the soft band"}
         </button>
       </div>
 
@@ -64,8 +64,8 @@ export default function ParadoxDiagram() {
         role="img"
         aria-label={
           open
-            ? "The same five stages with the intervention applied. The band is chosen rather than issued, so it discloses nothing, no daily cost lands, and the chain ends at worn. The return arrow is gone: the cycle no longer closes."
-            : "A five stage cycle. Diagnosis leads to acquiring a clinical medical ID, which discloses the diagnosis publicly, which imposes a daily social cost, which leads to non-wear. An arrow returns from non-wear to the acquisition stage, closing the loop."
+            ? "Five stages showing what we hope happens with a soft band. After a diagnosis, the child picks the design. The band is soft silicone with no metal, so it is kept on, and a phone can read it if they wander."
+            : "Five stages. After a diagnosis, the family buys an engraved steel ID. It irritates the child's skin, so it is taken off within the hour and is not worn when they wander. An arrow leads from the last stage back to buying an ID."
         }
       >
         <defs>
@@ -108,7 +108,7 @@ export default function ParadoxDiagram() {
           fontSize="11"
           letterSpacing="1.4"
         >
-          DESIGN INTERVENTION
+          WHAT WE CHANGE
         </text>
         <text
           x={cx(2)}
@@ -117,7 +117,7 @@ export default function ParadoxDiagram() {
           className="fill-coral-700/75 font-sans"
           fontSize="10.5"
         >
-          {open ? "nothing to pull off" : "soft, and chosen by the wearer"}
+          {open ? "soft silicone with no metal" : "soft, and chosen by the wearer"}
         </text>
         <line
           x1={cx(2)}
@@ -229,8 +229,8 @@ export default function ParadoxDiagram() {
           fontSize="11"
         >
           {open
-            ? "Nothing here asks a child to tolerate more. One stage changed, and the chain stopped returning."
-            : "The purchase is never the failure point. The loop closes in the first hour, on the wrist."}
+            ? "This is what we hope will happen. We haven't tested the band on a wrist yet."
+            : "The family has paid for an ID, but the child isn't wearing it."}
         </text>
       </svg>
     </div>

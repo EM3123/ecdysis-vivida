@@ -33,11 +33,11 @@ export default function Card({
     <Tag
       {...rest}
       className={cx(
-        "rounded-card transition-[box-shadow,transform,border-color] duration-300 ease-standard",
+        "rounded-card transition-[border-color] duration-150 ease-standard",
         TONES[tone],
         PADDING[padding],
         interactive &&
-          "no-underline hover:-translate-y-0.5 hover:border-rule-strong hover:shadow-lift focus-visible:outline-2 focus-visible:outline-offset-4",
+          "no-underline hover:border-strong focus-visible:outline-2 focus-visible:outline-offset-4",
         className,
       )}
     >

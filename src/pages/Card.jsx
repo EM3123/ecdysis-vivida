@@ -94,11 +94,12 @@ export default function CardPage() {
         <Section tone="canvas" size="sm" className="pt-32" width="reading">
           <Label as="p">Card preview</Label>
           <h1 className="text-4xl md:text-5xl">
-            What a finder reads, and whether it fits on the tag.
+            Preview the emergency card
           </h1>
           <Body tone="muted" className="max-w-prose text-base">
-            Fill in the fields. The meter is the NTAG215 user memory the band
-            has to hold. Nothing you type is stored or sent.
+            Fill in the fields to see what a helper would read. The meter shows
+            how much of the band&rsquo;s tag memory (NTAG215) the text uses.
+            Nothing you type is stored or sent.
           </Body>
         </Section>
 
@@ -106,7 +107,7 @@ export default function CardPage() {
           <div className="grid gap-10 lg:grid-cols-2">
             <div className="space-y-6">
               <Label as="h2" tone="mark">
-                Caregiver entry
+                Caregiver&rsquo;s details
               </Label>
               {CARD_FIELDS.map((f) => {
                 const id = `card-${f.key}`;
@@ -156,8 +157,8 @@ export default function CardPage() {
                 <Meter report={report} />
                 {!report.fits && (
                   <Callout tone="alert" title="Too large for the tag">
-                    Shorten the notes or the medication list. Nothing is written
-                    until it fits.
+                    Shorten the notes or the medication list until the card
+                    fits.
                   </Callout>
                 )}
                 {check.blockers.length > 0 && (
@@ -183,8 +184,8 @@ export default function CardPage() {
                 )}
                 {check.ok && report.fits && (
                   <p className="flex items-center gap-2 text-sm text-ok">
-                    <Check size={16} aria-hidden="true" /> This card can be
-                    written.
+                    <Check size={16} aria-hidden="true" /> This card fits on the
+                    tag.
                   </p>
                 )}
               </Card>
@@ -200,10 +201,10 @@ export default function CardPage() {
               </div>
 
               <div className="space-y-4">
-                <Label as="h3">What a finder sees</Label>
+                <Label as="h3">What a helper sees</Label>
                 {view.length === 0 && (
                   <Body size="sm" tone="muted">
-                    Nothing yet.
+                    The card will appear here once you fill in the fields.
                   </Body>
                 )}
                 {view.map((g) => (
@@ -223,8 +224,8 @@ export default function CardPage() {
             </div>
           </div>
           <Body size="sm" tone="muted">
-            {CARD_FIELDS.length} fields. The limits are drafts for the v1 schema
-            and live in src/lib/card.js.
+            The card has {CARD_FIELDS.length} fields. Their length limits are
+            drafts and may change.
           </Body>
         </Section>
       </main>

@@ -38,18 +38,16 @@
   /* Labels: the small mono caps that name things. */
   --text-label: 0.75rem;
   --text-label--line-height: 1rem;
-  --tracking-label: 0.12em;
+  --tracking-label: 0.01em;
 
   /* ---- 3. Scales: shape, depth, motion, layout -------------------------- */
   --radius-control: 999px;
-  --radius-chip: 0.625rem;
-  --radius-field: 0.75rem;
-  --radius-card: 1.25rem;
+  --radius-chip: 0.1875rem;
+  --radius-field: 0.25rem;
+  --radius-card: 0.375rem;
 
-  --shadow-card:
-    0 1px 2px rgb(20 18 44 / 0.05), 0 12px 32px -18px rgb(20 18 44 / 0.22);
-  --shadow-lift:
-    0 2px 4px rgb(20 18 44 / 0.06), 0 22px 44px -22px rgb(20 18 44 / 0.35);
+  --shadow-card: 0 0 0 0 transparent;
+  --shadow-lift: 0 0 0 1px var(--color-rule-strong);
 
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
@@ -245,5 +243,57 @@
   h2,
   h3 {
     break-after: avoid;
+  }
+}
+
+/*
+  Buttons and chips. One geometry for every pill on the site.
+
+  Padding is in em, so a button scales with its text. A round end eats space
+  beside the label, so each side gets the curve's share added back: for an end
+  of radius r that is r * (1 - pi / 4). An icon or swatch at an end is pulled
+  out by the same amount, which keeps it concentric with the curve.
+  The first padding-inline is the fallback for a browser without lh or pi.
+*/
+@layer components {
+  .btn {
+    --py: 0.7em;
+    --px: 0.95em;
+    --r: calc(0.5lh + var(--py));
+    --corr: calc(var(--r) * (1 - pi / 4));
+    line-height: 1.25;
+    gap: 0.5em;
+    padding-block: var(--py);
+    padding-inline: 1.4em;
+    padding-inline: calc(var(--px) + var(--corr));
+    transition:
+      transform 120ms var(--ease-standard),
+      background-color 150ms var(--ease-standard),
+      border-color 150ms var(--ease-standard),
+      color 150ms var(--ease-standard),
+      filter 150ms var(--ease-standard);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn > :is(svg, .btn-icon) {
+    flex: none;
+    width: 1lh;
+    height: 1lh;
+  }
+  /* Concentric with the round end: the gap to the side equals the gap above. */
+  .btn > :is(svg, .btn-icon):first-child {
+    margin-inline-start: calc(var(--py) - var(--px) - var(--corr));
+  }
+  .btn > :is(svg, .btn-icon):last-child:not(:first-child) {
+    margin-inline-end: calc(var(--py) - var(--px) - var(--corr));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: none;
+    }
+    .btn:active {
+      transform: none;
+    }
   }
 }

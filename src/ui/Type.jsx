@@ -95,7 +95,7 @@ export function Label({
   return (
     <Tag
       className={cx(
-        "font-mono text-label uppercase tracking-label",
+        "font-mono text-label tracking-label",
         TONE[tone],
         className,
       )}

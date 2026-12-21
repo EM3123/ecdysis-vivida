@@ -18,7 +18,7 @@ const READ_DISTANCE = 120; // px between centres that counts as a tap
 
 const EXAMPLE = {
   name: "Sam, age 7",
-  lines: ["Autistic. May not speak to you.", "Stays calm if you keep your voice low."],
+  lines: ["Autistic. May not speak to you.", "Please keep your voice low."],
   contact: "Call Mum",
 };
 
@@ -95,7 +95,7 @@ export default function TapDemo({ species }) {
               </>
             ) : (
               <p className="m-auto text-center text-xs leading-snug text-muted">
-                {dragging ? "Closer…" : "Drag me to the band"}
+                {dragging ? "Closer…" : "Drag this phone to the band"}
               </p>
             )}
           </div>
@@ -107,8 +107,8 @@ export default function TapDemo({ species }) {
           Try it
         </Label>
         <Body tone="body" className="max-w-prose">
-          Drag the phone to the band. That is everything a stranger has to do.
-          No app opens, nothing is installed, and nobody makes an account.
+          Drag the phone to the band to see what a helper would see. They
+          don&rsquo;t need to install an app or make an account.
         </Body>
         <p aria-live="polite" className="min-h-6 text-sm text-strong">
           {read
@@ -131,7 +131,7 @@ export default function TapDemo({ species }) {
             </Button>
           )}
           <Body as="span" size="sm" tone="muted">
-            An example card. The real one says what the caregiver writes.
+            This is an example card. A real one shows what the caregiver writes.
           </Body>
         </div>
       </div>

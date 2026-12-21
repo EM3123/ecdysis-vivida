@@ -17,10 +17,11 @@ const VARIANTS = {
     "bg-mark-on-night text-night-deep hover:brightness-95 focus-visible:outline-mark-on-night",
 };
 
+// Size is the text size. The padding follows from it (see .btn in index.css).
 const SIZES = {
-  sm: "min-h-9 px-3.5 text-sm gap-1.5",
-  md: "min-h-11 px-5 text-sm gap-2",
-  lg: "min-h-12 px-6 text-base gap-2.5",
+  sm: "min-h-9 text-[0.8125rem] [--py:0.5em]",
+  md: "min-h-11 text-sm",
+  lg: "min-h-12 text-base",
 };
 
 export default function Button({
@@ -45,7 +46,7 @@ export default function Button({
       aria-disabled={!isNative && isDisabled ? "true" : undefined}
       aria-busy={loading || undefined}
       className={cx(
-        "inline-flex items-center justify-center rounded-control font-medium no-underline transition-[background-color,filter,opacity] duration-200 ease-standard focus-visible:outline-2 focus-visible:outline-offset-3",
+        "btn inline-flex items-center justify-center rounded-control font-medium no-underline focus-visible:outline-2 focus-visible:outline-offset-3",
         VARIANTS[variant],
         SIZES[size],
         isDisabled && "cursor-not-allowed opacity-45",

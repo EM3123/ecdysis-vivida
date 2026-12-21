@@ -17,7 +17,7 @@ export function Badge({ tone = "muted", className = "", children }) {
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1.5 rounded-chip px-2 py-1 font-mono text-[11px] uppercase tracking-label",
+        "inline-flex items-center gap-1.5 rounded-chip px-1.5 py-0.5 font-mono text-[11px] tracking-label",
         TONES[tone],
         className,
       )}

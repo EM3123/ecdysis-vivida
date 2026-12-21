@@ -33,7 +33,7 @@ export default function DotGrid() {
         viewBox={`0 0 ${w} ${h}`}
         className="w-full max-w-[280px]"
         role="img"
-        aria-label="A grid of one hundred dots representing one hundred autistic children. Seventy-six are filled, representing those who wear no identification at all. Twenty-four are rings, representing those who wear an ID bracelet or shoe tag."
+        aria-label="A grid of one hundred dots representing one hundred autistic children. Seventy-six are filled, representing those who don't wear an ID bracelet or shoe tag. Twenty-four are rings, representing those who wear an ID bracelet or shoe tag."
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-60px" }}
@@ -60,7 +60,7 @@ export default function DotGrid() {
           <svg width="14" height="14" aria-hidden="true">
             <circle cx="7" cy="7" r="6" fill="#1c1a3a" />
           </svg>
-          76 wear nothing at all
+          76 don&rsquo;t wear an ID bracelet or shoe tag
         </span>
         <span className="flex items-center gap-2">
           <svg width="14" height="14" aria-hidden="true">
@@ -73,7 +73,7 @@ export default function DotGrid() {
               strokeWidth="2"
             />
           </svg>
-          24 wear an ID
+          24 wear one
         </span>
       </figcaption>
     </figure>

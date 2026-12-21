@@ -9,35 +9,35 @@ export const FAQ = [
   },
   {
     q: "Who is it for?",
-    a: "It is for anyone who may not be able to explain their condition when it matters: nonverbal autistic children, people with Down syndrome or dementia, and people with type 1 diabetes or severe allergies. The person who usually buys it is a parent or caregiver.",
+    a: "It's for anyone who may not be able to explain their condition in an emergency. That includes nonverbal autistic children, people with Down syndrome or dementia, and people with type 1 diabetes or severe allergies. We expect most buyers to be parents or caregivers.",
   },
   {
     q: "How much does it cost, and can I buy one now?",
-    a: "Not yet. No band is for sale today, and you can join the list for the first run. The planned price is $29 for the kids' band and $39 for the adult band.",
+    a: "You can't buy one yet, but you can join the list for the first run. The planned price is $29 for the kids' band and $39 for the adult band.",
   },
   {
     q: "Can the wearer take it off?",
-    a: "The closure is still being designed. The aim is a band the wearer cannot easily undo and a caregiver opens with a pin, and it has not been tested on a wrist yet.",
+    a: "The closure is still being designed. We want a band that the wearer can't easily undo and that a caregiver can open with a pin. We haven't tested it on a wrist yet.",
   },
   {
     q: "Who makes Vivida?",
     a: "Vivida is being built by a first-year student at Carnegie Mellon University, with support from the university's Swartz Center for Entrepreneurship.",
   },
   {
-    q: "Does a stranger need an app?",
-    a: "No. Hold a phone with NFC near the star and the card opens. If that phone can't read it, point the camera at the code on the band. We're still testing the tap on different phones.",
+    q: "Does a helper need an app?",
+    a: "No. They hold a phone with NFC near the star and the card opens. If the phone can't read the tag, they can scan the QR code on the band with its camera. We're still testing the tap on different phones.",
   },
   {
-    q: "Does it need a battery, a signal or a charge?",
-    a: "No. There's no battery in the band. The phone that reads it powers the tag for that moment, so it works with no signal too.",
+    q: "Does the band need charging or a phone signal?",
+    a: "No. There's no battery in the band, because the phone that reads it powers the tag. It also works with no signal.",
   },
   {
     q: "Where is the information stored?",
-    a: "On the band. You choose what goes on it, and reading it needs no account and no signal. The band has no GPS, so it can't show where someone is.",
+    a: "It's stored on the band. You choose what goes on it, and a helper can read it without an account or a signal. The band has no GPS, so it can't show where someone is.",
   },
   {
     q: "How much can it hold?",
-    a: "A few short lines: a name, what a helper should know, and a number to call. The card preview shows whether your details fit before anything is written.",
+    a: "It holds a few short lines with a name, what a helper should know, and a number to call. The card preview shows whether your details fit before anything is written.",
   },
   {
     q: "What if the information changes?",
@@ -45,11 +45,11 @@ export const FAQ = [
   },
   {
     q: "Is it a medical device?",
-    a: "No. It's an ID. It doesn't diagnose, treat or monitor anything, and it has no FDA clearance. A regulatory review comes before anything is sold.",
+    a: "No, it's an ID. It doesn't diagnose, treat or monitor anything, and it has no FDA clearance. We'll go through a regulatory review before we sell anything.",
   },
   {
     q: "Is it comfortable for sensitive skin?",
-    a: "It's soft silicone with no metal. A wear test with ten people over one to two weeks is planned, and we'll publish what it finds either way.",
+    a: "It's soft silicone with no metal. A wear test with ten people over one to two weeks is planned, and we'll publish the results whether they're good or bad.",
   },
   {
     q: "Is there a subscription?",

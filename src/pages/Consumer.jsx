@@ -32,7 +32,7 @@ const RENDERS = [
     w: 1400,
     h: 332,
     alt: "Five Vivida bands side by side in black, blue, green, cream and coral. Each is a slim closed band covered in fine scales with a line down its spine.",
-    caption: "The five colours, side by side.",
+    caption: "The five colours side by side.",
   },
   {
     src: "/images/band-closure.webp",
@@ -46,31 +46,31 @@ const RENDERS = [
 const FACTS = [
   {
     icon: Zap,
-    title: "No battery",
+    title: "Power and signal",
     body: "There's no battery in the band and no app to install. The phone that reads it powers the tag, so it works where there's no signal.",
   },
   {
     icon: Nfc,
-    title: "A stranger taps it",
-    body: "Whoever finds them holds a phone near the star and the card opens, with a name and a number to call.",
+    title: "Tapping the band",
+    body: "A helper holds a phone near the star and the card opens, with a name and a number to call.",
   },
   {
     icon: QrCode,
-    title: "Or points a camera",
-    body: "There's a QR code on the outside of the band. If the tap doesn't work on their phone, the camera reads the code. We're still testing the tap on different phones.",
+    title: "Scanning the QR code",
+    body: "There's a QR code on the outside of the band. If the tap doesn't work on the helper's phone, they can scan the code with the camera. We're still testing the tap on different phones.",
   },
   {
     icon: ShieldCheck,
-    title: "No GPS in it",
-    body: "The band can't show where someone is. What it carries is what you wrote on it, and you choose how much that is.",
+    title: "Location and privacy",
+    body: "There's no GPS in the band, so it can't show where someone is. You choose what information goes on it.",
   },
 ];
 
 const STATUS = [
-  "Rev A is built: a 3D model, a two-part mold and an NFC read-test rig.",
-  "The production silicone pour is the next step. Until it is done, the band is a prototype.",
-  "The QR code is the dependable read today. The NFC tap is still being validated across phones, and we will say plainly if it does not meet the bar.",
-  "It carries information the caregiver writes. It is not a medical device and it does not monitor anything.",
+  "The Rev A 3D model, two-part mold and NFC read-test rig are built.",
+  "The next step is the production silicone pour. Until that's done, the band is a prototype.",
+  "The QR code is the more dependable way to read the band today. The NFC tap is still being tested on different phones, and we'll say so if it isn't reliable enough.",
+  "The band holds information the caregiver writes. It isn't a medical device and it doesn't monitor anything.",
 ];
 
 export default function Consumer() {
@@ -130,15 +130,15 @@ export default function Consumer() {
           <div className="space-y-7">
             <Label as="p">For caregivers</Label>
             <Display as="h1" size="xl">
-              A band they&rsquo;ll
+              A soft medical ID
               <br />
-              <span className="text-accent">actually keep on.</span>
+              <span className="text-accent">band they choose</span>
             </Display>
             <Lead>
-              It&rsquo;s soft silicone with no metal and no buckle, and they
-              pick the design themselves. If they&rsquo;re ever found without
-              you, a phone held to the band shows their name, what a helper
-              should know, and your number.
+              Vivida is made of soft silicone with no metal and no buckle, and
+              the wearer picks the design. If they&rsquo;re found without you, a
+              helper can hold a phone to the band and see their name, what to
+              know about them, and your number.
             </Lead>
           </div>
           <motion.div
@@ -166,8 +166,8 @@ export default function Consumer() {
         >
           <SectionHeader
             label="Designs"
-            title="They pick the design."
-            lead="A child is more likely to keep on a band they chose, so hand them the five and let them decide."
+            title="Five designs to choose from"
+            lead="We think a child is more likely to keep wearing a band they chose, so show them all five and let them pick."
           />
           <div
             className="flex flex-wrap gap-3"
@@ -211,7 +211,7 @@ export default function Consumer() {
           <SectionHeader
             label="The band"
             title="What it looks like"
-            lead="A slim silicone band with no buckle, in five colours. Rub through the scales to see it. These are computer renders, because the first bands aren't made yet."
+            lead="The band is slim silicone with no buckle and comes in five colours. These are computer renders, because the first bands aren't made yet. Move your pointer over the scales or press the button to see each picture."
           />
           <div className="grid gap-5 md:grid-cols-[1.35fr_1fr]">
             {RENDERS.map((r) => (
@@ -254,8 +254,8 @@ export default function Consumer() {
           }}
         >
           <SectionHeader
-            label="How it is found"
-            title="How a stranger reaches you"
+            label="Reading the band"
+            title="How a helper finds your number"
           />
           <TapDemo species={species} />
           <ul className="grid gap-5 sm:grid-cols-2">
@@ -293,13 +293,14 @@ export default function Consumer() {
           <SectionHeader
             label="Reserve"
             title="Reserve a place in the first run"
-            lead="A refundable deposit holds your place and shows a manufacturer there is real demand before we commit to tooling. It is not a purchase."
+            lead="A refundable deposit holds your place in the first run. We'll use the deposits to show a manufacturer that people want the band before we commit to tooling. A deposit isn't a purchase."
           />
 
           {justReserved && (
             <Callout tone="ok" title="Deposit received">
-              Thank you. A receipt is on its way from Stripe. Refund at any
-              time: {RESERVATION.refundEmail ?? "reply to that receipt"}.
+              Thank you. Stripe will email you a receipt. You can ask for a
+              refund at any time before your band ships. Refund contact:{" "}
+              {RESERVATION.refundEmail ?? "reply to that receipt"}.
             </Callout>
           )}
 
@@ -328,9 +329,9 @@ export default function Consumer() {
                       className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill"
                     />
                     <span>
-                      Planned price ${RESERVATION.unitPriceUsd} per band. The
-                      deposit is separate and refundable, and does not commit
-                      you to buying.
+                      The planned price is ${RESERVATION.unitPriceUsd} per band. The
+                      deposit is separate and refundable, and it doesn&rsquo;t
+                      commit you to buying.
                     </span>
                   </li>
                 )}
@@ -341,8 +342,8 @@ export default function Consumer() {
                       className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill"
                     />
                     <span>
-                      Expected shipping: {RESERVATION.shipWindow}. If that
-                      moves, we email you.
+                      We expect to ship in {RESERVATION.shipWindow}. If that
+                      changes, we&rsquo;ll email you.
                     </span>
                   </li>
                 )}
@@ -378,13 +379,13 @@ export default function Consumer() {
               </Button>
             ) : (
               <Button variant="primary" size="lg" disabled>
-                Reservations open shortly
+                Reservations aren&rsquo;t open yet
               </Button>
             )}
             <Body size="sm" tone="muted" className="max-w-prose">
               {reserveLive
-                ? `You pay on Stripe's secure page; your card details never reach this site. Refunds: ${RESERVATION.refundEmail}.`
-                : "Not open yet, so nothing here can take a payment. Join the list below and you will hear the moment it is."}
+                ? `You pay on Stripe's secure page, and your card details never reach this site. For a refund, email ${RESERVATION.refundEmail}.`
+                : "You can't pay for anything here yet. Join the list below and we'll email you when reservations open."}
             </Body>
           </div>
         </Section>
@@ -392,7 +393,7 @@ export default function Consumer() {
         <Section>
           <SectionHeader
             label="Questions"
-            title="What people ask before they buy"
+            title="Common questions about the band"
           />
           <Faq />
         </Section>
@@ -414,16 +415,18 @@ export default function Consumer() {
         >
           <div className="space-y-6">
             <Display as="h2" size="l" tone="onNight">
-              Tell me when the first run ships.
+              Get an email when the first run ships
             </Display>
             <Lead tone="onNightMuted" className="mx-auto">
-              Not ready to put money down? Join the list instead. The people on
-              it hear first, and tell us which designs to make more of.
+              You can join the list without leaving a deposit. We&rsquo;ll email
+              the list first, and the design you picked above helps us decide
+              which ones to make more of.
             </Lead>
 
             {state === "done" ? (
-              <Callout tone="ok" title="You are on the list">
-                We will write when there is a date. You can leave at any time.
+              <Callout tone="ok" title="You&rsquo;re on the list">
+                We&rsquo;ll email you when there&rsquo;s a date. You can
+                leave the list at any time.
               </Callout>
             ) : (
               <form
@@ -434,7 +437,7 @@ export default function Consumer() {
                   <Field
                     id="waitlist-email"
                     label="Email address"
-                    hint={live ? null : "Signups open shortly."}
+                    hint={live ? null : "Signups aren't open yet."}
                     className="[&_label]:text-on-night [&_p]:text-on-night-muted"
                   >
                     <TextInput
@@ -464,7 +467,7 @@ export default function Consumer() {
 
             {state === "error" && (
               <Body size="sm" tone="onNightMuted" className="text-coral">
-                That did not go through. Try again in a moment.
+                That didn&rsquo;t go through. Please try again in a moment.
               </Body>
             )}
           </div>

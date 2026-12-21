@@ -99,9 +99,9 @@ export function ToggleChip({
       aria-pressed={selected}
       onClick={onSelect}
       className={cx(
-        "inline-flex min-h-11 items-center gap-3 rounded-control border px-4 py-2 text-sm transition-[border-color,background-color,color] duration-200 ease-standard",
+        "btn inline-flex min-h-11 items-center rounded-control border text-sm",
         selected
-          ? "border-strong bg-canvas font-medium text-strong shadow-card"
+          ? "border-strong bg-strong font-medium text-canvas"
           : "border-rule-strong bg-canvas text-muted hover:border-strong hover:text-strong",
         className,
       )}
@@ -109,7 +109,7 @@ export function ToggleChip({
       {swatch && (
         <span
           aria-hidden="true"
-          className="h-5 w-5 rounded-full border border-rule"
+          className="btn-icon rounded-full border border-rule"
           style={{ backgroundColor: swatch }}
         />
       )}
