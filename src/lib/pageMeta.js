@@ -3,7 +3,10 @@
 // document head, robots.txt and sitemap.xml all read from here, so they cannot
 // drift apart. A test in tests/ checks the static files still agree with it.
 
-// The public origin. Change this if the production domain differs.
+// The public origin. PLACEHOLDER: this is the vercel.app address. When the real
+// domain is bought, change this one line and run `node scripts/write-seo.mjs`.
+// The sitemap, robots.txt, llms.txt, canonical links and the static page text
+// all follow from it.
 export const SITE_ORIGIN = "https://ecdysis-vivida.vercel.app";
 
 const TITLE_SUFFIX = " — Vivida";
@@ -22,9 +25,9 @@ export const ROUTES = [
   {
     path: "/consumer",
     name: "The band",
-    title: "The band" + TITLE_SUFFIX,
+    title: "The Vivida medical ID band: designs and how it works",
     description:
-      "Pick the design, see how a stranger reaches the information, and join the list for the first run.",
+      "A soft silicone medical ID band read by any phone. Pick a design, see what a stranger sees, and join the list for the first run.",
     indexed: true,
     sitemap: true,
     priority: 0.9,
@@ -32,7 +35,7 @@ export const ROUTES = [
   {
     path: "/research",
     name: "Evidence",
-    title: "The evidence" + TITLE_SUFFIX,
+    title: "Why medical ID bracelets come off: the evidence" + TITLE_SUFFIX,
     description:
       "Why identification bracelets come off: wandering, dementia, stigma and sensory comfort, with the sources.",
     indexed: true,
@@ -121,15 +124,43 @@ export function headFor(pathname) {
   };
 }
 
-/** Structured data. Only the landing page carries it, and it makes no medical claim. */
+/**
+ * Structured data, for the landing page only. It names the site, who makes it
+ * and what the band is. It carries no price offer, because no band is for sale,
+ * and it makes no medical claim.
+ */
 export function jsonLdFor(pathname) {
   if (normalizePath(pathname) !== "/") return null;
+  const org = { "@id": `${SITE_ORIGIN}/#org` };
   return {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Vivida",
-    url: `${SITE_ORIGIN}/`,
-    description: ROUTES[0].description,
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: "Vivida",
+        alternateName: "Vivida medical ID band",
+        url: `${SITE_ORIGIN}/`,
+        description: ROUTES[0].description,
+        publisher: org,
+      },
+      {
+        "@type": "Organization",
+        ...org,
+        name: "Vivida",
+        url: `${SITE_ORIGIN}/`,
+        description:
+          "Vivida makes a soft silicone medical ID band for people who cannot say who they are in an emergency.",
+      },
+      {
+        "@type": "Product",
+        name: "Vivida medical ID band",
+        category: "Medical identification bracelet",
+        material: "Silicone",
+        brand: org,
+        description:
+          "A soft silicone ID band with an NFC tag and a QR code. Any phone reads a name and a number to call, with no app and no battery.",
+      },
+    ],
   };
 }
 
@@ -152,6 +183,18 @@ export function sitemapXml(routes = ROUTES) {
   );
 }
 
+// Search crawlers that feed AI assistants. They are named so the rules for them
+// are explicit. Each group repeats the same rules as everyone else.
+export const AI_SEARCH_BOTS = [
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "GPTBot",
+  "ClaudeBot",
+];
+
 /** robots.txt, with the sitemap and the unlisted routes disallowed. */
 export function robotsTxt(routes = ROUTES) {
   const disallow = routes
@@ -162,7 +205,57 @@ export function robotsTxt(routes = ROUTES) {
     "Allow: /",
     ...disallow,
     "",
+    ...AI_SEARCH_BOTS.map((b) => `User-agent: ${b}`),
+    "Allow: /",
+    ...disallow,
+    "",
     `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
+    "",
+  ].join("\n");
+}
+
+const esc = (t) =>
+  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/**
+ * The page as plain HTML, placed inside #root in index.html. A crawler that
+ * does not run JavaScript reads this. React replaces it when the app loads, and
+ * every sentence in it also appears on the site.
+ */
+export function staticFallbackHtml(faq, routes = ROUTES) {
+  const links = routes
+    .filter((r) => r.sitemap && r.path !== "/")
+    .map((r) => `        <li><a href="${r.path}">${esc(r.title)}</a></li>`);
+  return [
+    '<main style="max-width:42rem;margin:0 auto;padding:2rem 1.25rem;font-family:Inter,system-ui,sans-serif;line-height:1.6">',
+    "      <h1>Vivida: the medical ID band that speaks for them</h1>",
+    `      <p>${esc(routes[0].description)}</p>`,
+    "      <ul>",
+    ...links,
+    "      </ul>",
+    "      <h2>Questions caregivers ask</h2>",
+    ...faq.flatMap((f) => [
+      `      <h3>${esc(f.q)}</h3>`,
+      `      <p>${esc(f.a)}</p>`,
+    ]),
+    "    </main>",
+  ].join("\n");
+}
+
+/** llms.txt: a short plain-text guide to the site. */
+export function llmsTxt(faq, routes = ROUTES) {
+  return [
+    "# Vivida medical ID band",
+    "",
+    `> ${routes[0].description}`,
+    "",
+    "## Pages",
+    ...routes
+      .filter((r) => r.sitemap)
+      .map((r) => `- [${r.title}](${canonicalUrl(r.path)}): ${r.description}`),
+    "",
+    "## Questions and answers",
+    ...faq.flatMap((f) => ["", `### ${f.q}`, f.a]),
     "",
   ].join("\n");
 }

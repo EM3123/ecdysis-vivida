@@ -14,7 +14,12 @@ import {
   routeFor,
   SITE_ORIGIN,
   sitemapXml,
+  AI_SEARCH_BOTS,
+  llmsTxt,
+  staticFallbackHtml,
 } from "../src/lib/pageMeta.js";
+
+import { FAQ } from "../src/data/faq.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -60,7 +65,7 @@ test("the canonical URL is absolute and has no trailing slash except at the root
 
 test("the head for a page carries its title, description, canonical and robots", () => {
   const h = headFor("/research");
-  assert.match(h.title, /The evidence/);
+  assert.match(h.title, /the evidence/i);
   assert.equal(h.canonical, `${SITE_ORIGIN}/research`);
   assert.equal(h.ogUrl, h.canonical);
   assert.equal(h.robots, "index,follow");
@@ -68,7 +73,9 @@ test("the head for a page carries its title, description, canonical and robots",
 
 test("structured data is for the landing page only, and makes no medical claim", () => {
   const ld = jsonLdFor("/");
-  assert.equal(ld["@type"], "WebSite");
+  const types = ld["@graph"].map((n) => n["@type"]);
+  assert.deepEqual(types, ["WebSite", "Organization", "Product"]);
+  assert.ok(!JSON.stringify(ld).includes("offers"), "nothing is for sale yet");
   assert.equal(jsonLdFor("/consumer"), null);
   const text = JSON.stringify(ld).toLowerCase();
   for (const word of ["diagnos", "treat", "cure", "fda", "hipaa"]) {
@@ -110,4 +117,27 @@ test("the committed sitemap and robots.txt match what the route table generates"
     readFileSync(join(root, "public/robots.txt"), "utf8"),
     robotsTxt(),
   );
+});
+
+test("AI search crawlers are named in robots.txt and get the same rules", () => {
+  const txt = robotsTxt();
+  for (const bot of AI_SEARCH_BOTS)
+    assert.ok(txt.includes(`User-agent: ${bot}`), `${bot} is named`);
+  assert.equal(txt.match(/Disallow: \/investors/g).length, 2);
+});
+
+test("index.html carries the page as plain text, in step with the FAQ", () => {
+  const html = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(html.includes(staticFallbackHtml(FAQ)), "run node scripts/write-seo.mjs");
+  assert.ok(html.includes(`<link rel="canonical" href="${SITE_ORIGIN}/" />`));
+});
+
+test("llms.txt matches the route table and the FAQ", () => {
+  assert.equal(readFileSync(join(root, "public/llms.txt"), "utf8"), llmsTxt(FAQ));
+});
+
+test("the plain text never says calming and never quotes a survey number", () => {
+  const text = (staticFallbackHtml(FAQ) + llmsTxt(FAQ)).toLowerCase();
+  for (const bad of ["calming", "survey", "% of"])
+    assert.ok(!text.includes(bad), `"${bad}" must not appear`);
 });

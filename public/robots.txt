@@ -4,4 +4,16 @@ Disallow: /card
 Disallow: /system
 Disallow: /investors
 
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: GPTBot
+User-agent: ClaudeBot
+Allow: /
+Disallow: /card
+Disallow: /system
+Disallow: /investors
+
 Sitemap: https://ecdysis-vivida.vercel.app/sitemap.xml

@@ -1,0 +1,49 @@
+# Vivida medical ID band
+
+> A soft, sensory-friendly ID band for kids and adults who cannot say who they are. Tap or scan, no app, no battery.
+
+## Pages
+- [Vivida — The medical ID that speaks for them](https://ecdysis-vivida.vercel.app/): A soft, sensory-friendly ID band for kids and adults who cannot say who they are. Tap or scan, no app, no battery.
+- [The Vivida medical ID band: designs and how it works](https://ecdysis-vivida.vercel.app/consumer): A soft silicone medical ID band read by any phone. Pick a design, see what a stranger sees, and join the list for the first run.
+- [Why medical ID bracelets come off: the evidence — Vivida](https://ecdysis-vivida.vercel.app/research): Why identification bracelets come off: wandering, dementia, stigma and sensory comfort, with the sources.
+
+## Questions and answers
+
+### What is the Vivida medical ID band?
+Vivida is a soft silicone medical ID band for people who cannot say who they are in an emergency, such as a nonverbal autistic child or an adult with dementia. A stranger holds a phone to it, or scans its QR code, and sees a name and a number to call.
+
+### Who is it for?
+It is for anyone who may not be able to explain their condition when it matters: nonverbal autistic children, people with Down syndrome or dementia, and people with type 1 diabetes or severe allergies. The person who usually buys it is a parent or caregiver.
+
+### How much does it cost, and can I buy one now?
+Not yet. No band is for sale today, and you can join the list for the first run. The planned price is $29 for the kids' band and $39 for the adult band.
+
+### Can the wearer take it off?
+The closure is still being designed. The aim is a band the wearer cannot easily undo and a caregiver opens with a small key, and it has not been tested on a wrist yet.
+
+### Who makes Vivida?
+Vivida is being built by a first-year student at Carnegie Mellon University, with support from the university's Swartz Center for Entrepreneurship.
+
+### Does a stranger need an app?
+No. A phone reads the band with its built-in NFC reader when you hold it near, or with the camera on the QR code printed on the band. Tapping is still being validated across phones, which is why the QR code is there as the fallback.
+
+### Does it need a battery, a signal or a charge?
+No. The tag draws its power from the phone that reads it. It works in a basement with no signal and after your own phone has died, because the information is on the band.
+
+### Where is the information stored?
+On the band itself. Nothing is sent to a server and there is no account to sign into. We cannot see where the band is, and there is no location to track.
+
+### How much can it hold?
+About 500 bytes, which is a few short paragraphs. The card preview shows exactly how much a set of details uses, and whether it fits, before anything is written.
+
+### What if the information changes?
+The band can be rewritten. The exact flow for a caregiver to update it is still being designed, and we will not describe it as finished until it is.
+
+### Is it a medical device?
+No. It stores what the caregiver writes on it. It does not diagnose, treat, monitor or transmit anything, and it makes no FDA clearance claim. Formal regulatory review comes before any commercial release.
+
+### Is it comfortable for sensitive skin?
+The band is soft silicone with no metal, which is the design answer to the reason people take identification off. A wear test with ten participants over seven to fourteen days is planned, and its results will be published either way.
+
+### Is there a subscription?
+No. The band works without one. An optional alert that tells the caregiver when the band is scanned is planned: free for the first year, then $24 a year or $2.99 a month. It is still to be tested.
