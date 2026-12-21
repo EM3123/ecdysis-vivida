@@ -257,21 +257,36 @@
 */
 @layer components {
   .btn {
-    --py: 0.7em;
+    /* --h is the button's height, set by its size class. The vertical padding
+       follows from it, so the round end's radius is exactly --h / 2. */
+    --h: 2.75rem;
     --px: 0.95em;
-    --r: calc(0.5lh + var(--py));
-    --corr: calc(var(--r) * (1 - pi / 4));
     line-height: 1.25;
     gap: 0.5em;
-    padding-block: var(--py);
+    min-height: var(--h);
+    padding-block: 0.6em;
     padding-inline: 1.4em;
-    padding-inline: calc(var(--px) + var(--corr));
     transition:
       transform 120ms var(--ease-standard),
       background-color 150ms var(--ease-standard),
       border-color 150ms var(--ease-standard),
       color 150ms var(--ease-standard),
       filter 150ms var(--ease-standard);
+  }
+  @supports (width: calc(1lh * pi)) {
+    .btn {
+      --py: calc((var(--h) - 1lh) / 2);
+      --corr: calc(var(--h) / 2 * (1 - pi / 4));
+      padding-block: var(--py);
+      padding-inline: calc(var(--px) + var(--corr));
+    }
+    /* Concentric with the round end: the gap to the side equals the gap above. */
+    .btn > :is(svg, .btn-icon):first-child {
+      margin-inline-start: calc(var(--py) - var(--px) - var(--corr));
+    }
+    .btn > :is(svg, .btn-icon):last-child:not(:first-child) {
+      margin-inline-end: calc(var(--py) - var(--px) - var(--corr));
+    }
   }
   .btn:active {
     transform: scale(0.97);
@@ -281,12 +296,11 @@
     width: 1lh;
     height: 1lh;
   }
-  /* Concentric with the round end: the gap to the side equals the gap above. */
-  .btn > :is(svg, .btn-icon):first-child {
-    margin-inline-start: calc(var(--py) - var(--px) - var(--corr));
+  [data-motion="off"] .btn {
+    transition: none;
   }
-  .btn > :is(svg, .btn-icon):last-child:not(:first-child) {
-    margin-inline-end: calc(var(--py) - var(--px) - var(--corr));
+  [data-motion="off"] .btn:active {
+    transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .btn {

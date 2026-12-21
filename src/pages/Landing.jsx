@@ -72,7 +72,10 @@ export default function Landing() {
               phone shows a name and a number to call.
             </Lead>
 
-            <dl className="grid max-w-md grid-cols-4 gap-x-4 border-y border-rule py-3">
+            <dl
+              aria-label="Design targets"
+              className="grid max-w-md grid-cols-4 gap-x-4 border-y border-rule py-3"
+            >
               {SPECS.map(([k, v]) => (
                 <div key={k}>
                   <dt className="font-mono text-[0.7rem] text-muted">{k}</dt>
@@ -80,6 +83,9 @@ export default function Landing() {
                 </div>
               ))}
             </dl>
+            <p className="font-mono text-[0.7rem] text-muted">
+              Design targets from the CAD model.
+            </p>
 
             <div className="flex flex-wrap items-center gap-5">
               <Button as={Link} to="/consumer" variant="accent" size="lg">
@@ -115,7 +121,7 @@ export default function Landing() {
                   aria-label={w.name}
                   aria-pressed={w.id === way.id}
                   onClick={() => setWay(w)}
-                  className="h-9 w-9 rounded-full border-[6px] transition-transform duration-200 hover:scale-110 aria-pressed:scale-125"
+                  className="h-11 w-11 rounded-full border-[7px] transition-transform duration-150 hover:scale-105 aria-pressed:scale-110"
                   style={{ borderColor: w.ring }}
                 />
               ))}

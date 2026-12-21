@@ -54,6 +54,6 @@ export const draw = {
   show: {
     opacity: 1,
     scaleX: 1,
-    transition: { duration: 0.6, ease: EASE },
+    transition: { duration: 0.3, ease: EASE },
   },
 };

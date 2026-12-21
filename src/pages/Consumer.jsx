@@ -145,7 +145,7 @@ export default function Consumer() {
             key={species.key}
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.2 }}
             className="mx-auto w-52 md:w-72"
           >
               <Band species={species} />
@@ -182,11 +182,6 @@ export default function Consumer() {
                 swatch={s.color}
               >
                 {s.name}
-                {s.accent && (
-                  <span className="font-mono text-[10px] uppercase tracking-label text-mark">
-                    {s.tag}
-                  </span>
-                )}
               </ToggleChip>
             ))}
           </div>
@@ -329,7 +324,7 @@ export default function Consumer() {
                       className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill"
                     />
                     <span>
-                      The planned price is ${RESERVATION.unitPriceUsd} per band. The
+                      The planned prices are $29 for kids and $39 for adults. The
                       deposit is separate and refundable, and it doesn&rsquo;t
                       commit you to buying.
                     </span>
@@ -415,7 +410,7 @@ export default function Consumer() {
         >
           <div className="space-y-6">
             <Display as="h2" size="l" tone="onNight">
-              Get an email when the first run ships
+              Get an email when reservations open
             </Display>
             <Lead tone="onNightMuted" className="mx-auto">
               You can join the list without leaving a deposit. We&rsquo;ll email
@@ -424,7 +419,7 @@ export default function Consumer() {
             </Lead>
 
             {state === "done" ? (
-              <Callout tone="ok" title="You&rsquo;re on the list">
+              <Callout tone="onNight" title="You&rsquo;re on the list">
                 We&rsquo;ll email you when there&rsquo;s a date. You can
                 leave the list at any time.
               </Callout>

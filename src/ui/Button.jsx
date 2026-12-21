@@ -19,9 +19,9 @@ const VARIANTS = {
 
 // Size is the text size. The padding follows from it (see .btn in index.css).
 const SIZES = {
-  sm: "min-h-9 text-[0.8125rem] [--py:0.5em]",
-  md: "min-h-11 text-sm",
-  lg: "min-h-12 text-base",
+  sm: "text-[0.8125rem]",
+  md: "text-sm",
+  lg: "text-base [--h:3rem]",
 };
 
 export default function Button({

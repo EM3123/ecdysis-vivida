@@ -59,7 +59,7 @@ export const NOTES = [
     claim:
       "Children with sensory sensitivities and people with dementia take off things that bother their skin.",
     source:
-      "Vivida caregiver survey, in progress. 30+ interviews completed; the survey through partner groups has not yet run.",
+      "30+ interviews completed. The caregiver survey closed on December 18, 2026, and its results are in review.",
     status: "pending",
   },
   {

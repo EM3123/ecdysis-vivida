@@ -99,7 +99,7 @@ export function ToggleChip({
       aria-pressed={selected}
       onClick={onSelect}
       className={cx(
-        "btn inline-flex min-h-11 items-center rounded-control border text-sm",
+        "btn inline-flex items-center rounded-control border text-sm",
         selected
           ? "border-strong bg-strong font-medium text-canvas"
           : "border-rule-strong bg-canvas text-muted hover:border-strong hover:text-strong",

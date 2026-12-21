@@ -186,7 +186,7 @@ export default function VividaEducational() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.2 }}
             >
               <Badge tone="muted">The evidence</Badge>
             </motion.div>
@@ -206,7 +206,7 @@ export default function VividaEducational() {
               variants={draw}
               initial="hidden"
               animate="show"
-              transition={{ delay: 0.6 }}
+              transition={{ delay: 0.1 }}
               className="origin-left"
             >
               <ScaleRule id="skin-rule-hero" color="#57527a" opacity={0.8} />
@@ -238,7 +238,7 @@ export default function VividaEducational() {
           <div className="grid items-start gap-14 md:grid-cols-2">
             <Reveal className="space-y-8">
               <SectionHeader
-                label="I · Wandering"
+                label="Wandering"
                 title="About 1 in 2 autistic children try to wander from safety"
               />
               <div className="grid grid-cols-2 gap-8">
@@ -284,7 +284,7 @@ export default function VividaEducational() {
         {/* II. Dementia. */}
         <Section id="dementia">
           <SectionHeader
-            label="II · Dementia"
+            label="Dementia"
             title="7.4 million Americans live with Alzheimer's, and many of them wander too"
             lead={
               <>
@@ -325,7 +325,7 @@ export default function VividaEducational() {
           }}
         >
           <SectionHeader
-            label="III · Why IDs come off"
+            label="Why IDs come off"
             title="Three reasons people go without an ID"
             lead="The first two are about IDs that a family owns but the person won't wear. The third is about apps and trackers."
           />
@@ -402,7 +402,7 @@ export default function VividaEducational() {
         {/* IV. The loop it creates. */}
         <Section id="loop">
           <SectionHeader
-            label="IV · After the purchase"
+            label="After the purchase"
             title="What happens after a family buys an ID"
           />
           <Reveal>
@@ -427,7 +427,7 @@ export default function VividaEducational() {
           }}
         >
           <SectionHeader
-            label="V · The band"
+            label="The band"
             title="A soft band the wearer chooses"
             lead="There are five designs, and the wearer picks one."
           />
@@ -436,7 +436,7 @@ export default function VividaEducational() {
               key={species.key}
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45 }}
+              transition={{ duration: 0.2 }}
               className="mx-auto w-52 md:w-64"
             >
               <Band species={species} />
@@ -481,7 +481,7 @@ export default function VividaEducational() {
         {/* VI. How it works. */}
         <Section id="how" tone="panel">
           <SectionHeader
-            label="VI · How it works"
+            label="How it works"
             title="How a caregiver sets it up and a helper reads it"
           />
           <motion.ol
@@ -532,7 +532,7 @@ export default function VividaEducational() {
         {/* VII. What would falsify this. */}
         <Section id="falsify">
           <SectionHeader
-            label="VII · What would prove us wrong"
+            label="What would prove us wrong"
             title="Results that would count against our idea"
             lead="The figures above come from published research. Our idea that a softer band the wearer chooses will stay on is still a hypothesis. Any of these results would count against it."
           />
@@ -545,9 +545,7 @@ export default function VividaEducational() {
           >
             {FALSIFIERS.map((text, i) => (
               <motion.li key={text} variants={item} className="flex gap-5">
-                <span className="shrink-0 pt-1 font-mono text-sm text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-accent" />
                 <Body size="sm">{text}</Body>
               </motion.li>
             ))}

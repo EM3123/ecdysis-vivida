@@ -25,6 +25,13 @@ const TONES = {
     iconClass: "text-ok",
     title: "Good",
   },
+  onNight: {
+    box: "border-mark-on-night",
+    icon: CheckCircle2,
+    iconClass: "text-mark-on-night",
+    title: "Done",
+    text: "text-on-night",
+  },
   mark: {
     box: "border-mark",
     icon: Info,
@@ -53,8 +60,12 @@ export default function Callout({
         className={cx("mt-0.5 shrink-0", t.iconClass)}
       />
       <div className="min-w-0 space-y-2">
-        <p className="text-sm font-medium text-strong">{title ?? t.title}</p>
-        <div className="text-sm leading-relaxed text-body">{children}</div>
+        <p className={cx("text-sm font-medium", t.text ?? "text-strong")}>
+          {title ?? t.title}
+        </p>
+        <div className={cx("text-sm leading-relaxed", t.text ?? "text-body")}>
+          {children}
+        </div>
       </div>
     </aside>
   );
