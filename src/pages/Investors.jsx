@@ -346,7 +346,7 @@ export default function Investors() {
             <Body size="sm" tone="body" className="text-lg leading-relaxed">
               Other companies in this category sell features, and we think none
               of them designs for the wearer who pulls the ID off. We plan to
-              charge thirty dollars a band and to donate one through a clinic
+              charge $29 for the kids' band and $39 for the adult band and to donate one through a clinic
               partner for every band sold. Optional scan alerts would be the
               only ongoing charge. We&rsquo;re still collecting the evidence
               that will show whether this idea holds up.
