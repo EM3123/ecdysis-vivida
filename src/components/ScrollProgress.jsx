@@ -14,7 +14,7 @@ export default function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX: scrollYProgress }}
-      className="fixed top-16 left-0 z-60 h-[2px] w-full origin-left bg-gradient-to-r from-gold-800 via-gold-600 to-gold-600"
+      className="fixed top-16 left-0 z-60 h-[2px] w-full origin-left bg-mark"
     />
   );
 }

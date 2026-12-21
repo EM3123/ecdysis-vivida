@@ -31,23 +31,23 @@ export function BandMark({ size = 28, className = "" }) {
   );
 }
 
-/** The wordmark and mark together, linked to the home page. */
-export default function Logo({ to = "/", sub, className = "" }) {
+/**
+ * The wordmark and mark together, linked to the home page. Every part inherits
+ * the link's colour, so a dark surface passes one light text class.
+ */
+export default function Logo({ to = "/", sub, className = "text-strong" }) {
   return (
     <Link
       to={to}
-      className={`group inline-flex items-center gap-2.5 no-underline ${className}`}
+      className={`inline-flex min-h-11 items-center gap-2.5 no-underline ${className}`}
       aria-label="Vivida, home"
     >
-      <BandMark
-        size={26}
-        className="text-strong transition-transform duration-200 group-hover:-rotate-12"
-      />
-      <span className="font-display text-xl font-medium tracking-tight text-strong">
+      <BandMark size={26} />
+      <span className="font-display text-xl font-medium tracking-tight">
         Vivida
       </span>
       {sub && (
-        <span className="hidden font-mono text-label text-muted sm:inline">
+        <span className="hidden font-mono text-label opacity-80 sm:inline">
           {sub}
         </span>
       )}

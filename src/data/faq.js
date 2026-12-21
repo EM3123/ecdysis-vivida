@@ -2,6 +2,8 @@
 // deck and the v1 spec actually claim. Where a thing is still being tested, the
 // answer says so in the first sentence rather than in a footnote.
 
+import { isWaitlistLive } from "./waitlist.js";
+
 export const FAQ = [
   {
     q: "What is the Vivida medical ID band?",
@@ -13,7 +15,11 @@ export const FAQ = [
   },
   {
     q: "How much does it cost, and can I buy one now?",
-    a: "You can't buy one yet, but you can join the list for the first run. The planned price is $29 for the kids' band and $39 for the adult band.",
+    a: `${
+      isWaitlistLive()
+        ? "You can't buy one yet, but you can join the list for the first run."
+        : "You can't buy one yet, and sign-ups for the first run aren't open yet."
+    } The planned price is $29 for the kids' band and $39 for the adult band.`,
   },
   {
     q: "Can the wearer take it off?",

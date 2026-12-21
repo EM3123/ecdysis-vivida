@@ -57,9 +57,9 @@ export const NOTES = [
   {
     id: 8,
     claim:
-      "Children with sensory sensitivities and people with dementia take off things that bother their skin.",
+      "We think children with sensory sensitivities and people with dementia take off things that bother their skin.",
     source:
-      "30+ interviews completed. The caregiver survey closed on December 18, 2026, and its results are in review.",
+      "30+ student interviews completed. The caregiver survey closed on December 18, 2026, and its results are in review.",
     status: "pending",
   },
   {

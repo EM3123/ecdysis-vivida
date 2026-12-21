@@ -43,10 +43,10 @@ export default function Header({ links = DEFAULT_LINKS, sub, right = null }) {
   }, [open]);
 
   const linkClass = (active) =>
-    `text-sm no-underline transition-colors duration-200 ${active ? "font-medium text-strong" : "text-muted hover:text-strong"}`;
+    `inline-flex min-h-11 min-w-11 items-center justify-center text-sm no-underline transition-colors duration-200 ${active ? "font-medium text-strong" : "text-muted hover:text-strong"}`;
 
   return (
-    <header className="no-print fixed inset-x-0 top-0 z-50 border-b border-rule bg-canvas/85 backdrop-blur-md">
+    <header className="no-print fixed inset-x-0 top-0 z-50 border-b border-rule bg-canvas">
       <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-6">
         <Logo sub={sub} />
 

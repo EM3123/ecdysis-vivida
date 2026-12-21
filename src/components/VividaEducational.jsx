@@ -15,7 +15,7 @@ import { SECTIONS } from "./sections.js";
 import { renderAlt, SPECIES } from "./species.js";
 import { NOTES } from "./notes.js";
 import { useActiveSection } from "./useActiveSection.js";
-import { VIEWPORT, draw, item, reveal, stagger } from "./motion.js";
+import { VIEWPORT, item, reveal, stagger } from "./motion.js";
 import Callout from "../ui/Callout.jsx";
 import Card from "../ui/Card.jsx";
 import { ToggleChip } from "../ui/Form.jsx";
@@ -62,7 +62,7 @@ const MECHANISMS = [
     label: "It feels wrong",
     icon: Hand,
     finding:
-      "Children with sensory sensitivities take off things that bother their skin, and so do people with dementia.",
+      "We think children with sensory sensitivities take off things that bother their skin, and that people with dementia do too.",
     mechanism:
       "A rough texture, a seam, some weight or a hard edge on the wrist can feel unbearable to them. An engraved steel plate on a woven strap has all four.",
     consequence:
@@ -201,15 +201,7 @@ export default function VividaEducational() {
               they look medical, and apps need a phone that the person often
               isn&rsquo;t carrying.
             </Lead>
-            <motion.div
-              variants={draw}
-              initial="hidden"
-              animate="show"
-              transition={{ delay: 0.1 }}
-              className="origin-left"
-            >
-              <ScaleRule id="skin-rule-hero" color="#57527a" opacity={0.8} />
-            </motion.div>
+            <ScaleRule id="skin-rule-hero" color="#57527a" opacity={0.8} />
           </div>
           <motion.figure
             initial={{ opacity: 0 }}
@@ -401,11 +393,7 @@ export default function VividaEducational() {
             title="What happens after a family buys an ID"
           />
           <Reveal>
-            <Card padding="md" className="overflow-x-auto">
-              <div className="min-w-[680px]">
-                <ParadoxDiagram />
-              </div>
-            </Card>
+            <ParadoxDiagram />
           </Reveal>
         </Section>
 
@@ -554,7 +542,7 @@ export default function VividaEducational() {
           <Callout tone="mark" title="What we haven&rsquo;t confirmed">
             The wandering and dementia figures are published research. Our claim
             that people take IDs off because of comfort and stigma rests on
-            interviews and a caregiver survey that closed on December 18.
+            30+ student interviews and a caregiver survey that closed on December 18.
             We&rsquo;re still reviewing the results, so the claim is marked
             pending in the notes until we&rsquo;ve checked them.
           </Callout>
@@ -597,7 +585,7 @@ export default function VividaEducational() {
         </Section>
       </main>
 
-      <Footer note="Vivida stores caregiver-entered information on the band and makes it available through an NFC tag and a QR code. It does not diagnose, treat, monitor or transmit anything, it does not track location, and it makes no FDA clearance claim. Formal regulatory review comes before any commercial release." />
+      <Footer />
     </div>
   );
 }

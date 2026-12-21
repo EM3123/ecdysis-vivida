@@ -59,7 +59,7 @@ export const REFUND_TERMS = [
     ? `Email ${RESERVATION.refundEmail} and we'll issue the refund within one business day, back to the original card.`
     : "Once you ask for a refund, we issue it within one business day, back to the original card.",
   "If the project does not reach production, every deposit is refunded automatically and we say so publicly.",
-  "The deposit reserves a place in the first run. It is not a purchase, and it is not the final price.",
+  "The deposit holds a place in the first run. The band's price is charged separately.",
 ];
 
 export const isReservationLive = () =>

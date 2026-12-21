@@ -88,7 +88,7 @@ export default function Landing() {
               </Button>
               <Link
                 to="/research"
-                className="text-sm font-medium text-strong underline decoration-rule-strong underline-offset-4 hover:text-accent"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-strong underline decoration-rule-strong underline-offset-4 hover:text-accent"
               >
                 Read the evidence
               </Link>
@@ -116,7 +116,7 @@ export default function Landing() {
                   aria-label={w.name}
                   aria-pressed={w.key === way.key}
                   onClick={() => setWay(w)}
-                  className="h-11 w-11 rounded-full border-[7px] transition-transform duration-150 hover:scale-105 aria-pressed:scale-110"
+                  className="h-11 w-11 rounded-full border-[7px] transition-transform duration-150 aria-pressed:scale-110"
                   style={{ borderColor: w.ring }}
                 />
               ))}
@@ -124,8 +124,11 @@ export default function Landing() {
             <figcaption className="text-center">
               <Body as="span" size="sm" tone="muted">
                 This is the {way.name} design. It&apos;s a computer render,
-                because the first bands aren&apos;t made yet. Tap the page to
-                feed the snakes in the background.
+                because the first bands aren&apos;t made yet.
+                <span className="hidden md:inline">
+                  {" "}
+                  Tap the page to feed the snakes in the background.
+                </span>
               </Body>
             </figcaption>
           </figure>

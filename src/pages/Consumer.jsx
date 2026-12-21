@@ -61,7 +61,7 @@ const FACTS = [
 
 const STATUS = [
   "The Rev A 3D model, two-part mold and NFC read-test rig are built.",
-  "The next step is the production silicone pour. Until that's done, the band is a prototype.",
+  "The next step is the production silicone pour. No band has been made yet.",
   "The band has an NFC tag and a QR code. We're still testing how well different phones read the tag, and we'll say so if it isn't reliable enough.",
   "The band holds information the caregiver writes. It isn't a medical device and it doesn't monitor anything.",
 ];
@@ -380,7 +380,9 @@ export default function Consumer() {
             <Body size="sm" tone="muted" className="max-w-prose">
               {reserveLive
                 ? `You pay on Stripe's secure page, and your card details never reach this site. For a refund, email ${RESERVATION.refundEmail}.`
-                : "You can't pay for anything here yet. Join the list below and we'll email you when reservations open."}
+                : live
+                  ? "You can't pay for anything here yet. Join the list below and we'll email you when reservations open."
+                  : "You can't pay for anything here yet, and email sign-ups aren't open yet."}
             </Body>
           </div>
         </Section>
@@ -413,9 +415,9 @@ export default function Consumer() {
               Get an email when reservations open
             </Display>
             <Lead tone="onNightMuted" className="mx-auto">
-              You can join the list without leaving a deposit. We&rsquo;ll email
-              the list first, and the design you picked above helps us decide
-              which ones to make more of.
+              {live
+                ? "You can join the list without leaving a deposit. We'll email the list first, and the design you picked above helps us decide which ones to make more of."
+                : "Sign-ups aren't open yet. When they open, you can join the list without leaving a deposit."}
             </Lead>
 
             {state === "done" ? (
@@ -432,7 +434,7 @@ export default function Consumer() {
                   <Field
                     id="waitlist-email"
                     label="Email address"
-                    hint={live ? null : "Signups aren't open yet."}
+                    hint={live ? null : "Sign-ups aren't open yet."}
                     tone="night"
                   >
                     <TextInput

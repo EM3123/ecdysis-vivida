@@ -10,7 +10,7 @@ import { Label } from "../ui/Type.jsx";
 // device. Tone decides whether it sits on paper or on ink.
 
 export const LEGAL =
-  "Vivida stores caregiver-entered information on the band and makes it available through an NFC tag and a QR code. It does not diagnose, treat, monitor or transmit anything, it does not track location, and it makes no FDA clearance claim. Formal regulatory review comes before any commercial release.";
+  "Vivida stores caregiver-entered information on the band and makes it available through an NFC tag and a QR code. It does not diagnose, treat or monitor anything. The band sends nothing on its own and does not track location. We make no FDA clearance claim. Formal regulatory review comes before any commercial release.";
 
 const LINKS = [
   { to: "/", label: "Home" },
@@ -49,7 +49,7 @@ export default function Footer({
         <div className="space-y-6">
           <Logo
             sub="Carnegie Mellon"
-            className={night ? "text-on-night" : ""}
+            className={night ? "text-on-night" : "text-strong"}
           />
           <p
             className={cx(
@@ -64,13 +64,13 @@ export default function Footer({
           <Label as="p" tone={night ? "onNightMuted" : "muted"}>
             Pages
           </Label>
-          <ul className="space-y-2 text-sm">
+          <ul className="text-sm">
             {LINKS.map((l) => (
               <li key={l.to}>
                 <Link
                   to={l.to}
                   className={cx(
-                    "no-underline hover:underline",
+                    "inline-flex min-h-11 min-w-11 items-center no-underline hover:underline",
                     night ? "text-on-night" : "text-strong",
                   )}
                 >

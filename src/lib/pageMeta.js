@@ -3,6 +3,8 @@
 // document head, robots.txt and sitemap.xml all read from here, so they cannot
 // drift apart. A test in tests/ checks the static files still agree with it.
 
+import { isWaitlistLive } from "../data/waitlist.js";
+
 // The public origin. PLACEHOLDER: this is the vercel.app address. When the real
 // domain is bought, change this one line and run `node scripts/write-seo.mjs`.
 // The sitemap, robots.txt, llms.txt, canonical links and the static page text
@@ -27,7 +29,10 @@ export const ROUTES = [
     name: "The band",
     title: "The Vivida medical ID band: designs and how it works",
     description:
-      "A soft silicone medical ID band that a phone reads by tap or QR code. See the five designs and what a helper would see, or join the list for the first run.",
+      "A soft silicone medical ID band that a phone reads by tap or QR code. " +
+      (isWaitlistLive()
+        ? "See the five designs and what a helper would see, or join the list for the first run."
+        : "See the five designs and what a helper would see."),
     indexed: true,
     sitemap: true,
     priority: 0.9,

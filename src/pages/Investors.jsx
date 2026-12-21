@@ -217,10 +217,9 @@ function RoadmapView() {
         </div>
       </div>
       {ROADMAP.map((stage) => (
-        <Card
+        <div
           key={stage.stage}
-          padding="md"
-          className="grid gap-6 md:grid-cols-[14rem_1fr]"
+          className="grid gap-6 border-t border-rule-strong pt-6 md:grid-cols-[14rem_1fr]"
         >
           <div className="space-y-2">
             <Label as="p" tone="mark">
@@ -244,7 +243,7 @@ function RoadmapView() {
               </li>
             ))}
           </ul>
-        </Card>
+        </div>
       ))}
     </div>
   );

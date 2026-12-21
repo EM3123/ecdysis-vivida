@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Copy, Download, Share2 } from "lucide-react";
+import Button from "../ui/Button.jsx";
 import { NOTES } from "./notes.js";
 import {
   bibliographyText,
@@ -55,20 +56,17 @@ export default function SourceTools({ notes = NOTES }) {
     flash(MESSAGES[outcome] ?? "");
   };
 
-  const button =
-    "inline-flex items-center gap-2 border border-bone-200 bg-bone-50 px-3 py-2 font-sans text-xs text-ink-800 transition-colors hover:bg-bone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-800";
-
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <button type="button" onClick={copy} className={button}>
-        <Copy size={13} /> Copy sources
-      </button>
-      <button type="button" onClick={download} className={button}>
-        <Download size={13} /> Download .txt
-      </button>
-      <button type="button" onClick={share} className={button}>
-        <Share2 size={13} /> Share this page
-      </button>
+      <Button variant="secondary" size="sm" icon={Copy} onClick={copy}>
+        Copy sources
+      </Button>
+      <Button variant="secondary" size="sm" icon={Download} onClick={download}>
+        Download .txt
+      </Button>
+      <Button variant="secondary" size="sm" icon={Share2} onClick={share}>
+        Share this page
+      </Button>
       <p
         role="status"
         aria-live="polite"

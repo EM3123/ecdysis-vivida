@@ -63,6 +63,9 @@ const inside = (w, x, y) =>
 export function setRocks(world, cells) {
   world.rocks = cells && cells.length === world.cols * world.rows ? cells : null;
   if (!world.rocks) return;
+  const clear = (p) => !world.rocks[p.y * world.cols + p.x];
+  world.sparkles = world.sparkles.filter(clear);
+  world.lastDeaths = world.lastDeaths.filter(clear);
   for (const [k, a] of world.apples) {
     if (world.rocks[a.y * world.cols + a.x]) world.apples.delete(k);
   }
@@ -489,9 +492,13 @@ function updateSparkles(world) {
   for (const sp of world.sparkles) sp.life -= 1;
   world.sparkles = world.sparkles.filter((sp) => sp.life > 0);
   const want = Math.round((world.cols * world.rows) / 300);
-  while (world.sparkles.length < want) {
+  // A crowded board may have few open cells, so the search is bounded.
+  let guard = 0;
+  while (world.sparkles.length < want && guard < 400) {
+    guard += 1;
     const x = Math.floor(world.rng() * world.cols);
     const y = Math.floor(world.rng() * world.rows);
+    if (!inside(world, x, y)) continue;
     world.sparkles.push({
       x,
       y,

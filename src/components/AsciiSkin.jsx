@@ -289,8 +289,20 @@ export default function AsciiSkin({
     const ro = new ResizeObserver(() => later(80));
     ro.observe(box);
 
+    // Content can also change with no resize and no tap: a tab picked with the
+    // keyboard, a message that appears. Changes inside the field are its own.
+    const content = new MutationObserver((records) => {
+      if (records.some((m) => !box.contains(m.target))) later(150);
+    });
+    content.observe(page, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+
     // A tap or click on empty page drops an apple in the cell under the
-    // pointer. Taps on links, buttons and fields are left alone, and they may
+    // pointer. It listens for click, because a touch that starts a scroll also
+    // fires pointerdown. Taps on links, buttons and fields are left alone, and they may
     // change the layout, so the content is read again after them.
     const onTap = (e) => {
       if (e.target.closest("a,button,input,label,summary,select,textarea,[role='tab']")) {
@@ -303,7 +315,7 @@ export default function AsciiSkin({
       const y = Math.floor((e.clientY - r.top) / gameCell) - 1;
       if (feed(world, x, y)) drawGame();
     };
-    page.addEventListener("pointerdown", onTap);
+    page.addEventListener("click", onTap);
 
     // Offscreen fields cost nothing.
     const io = new IntersectionObserver(
@@ -339,7 +351,8 @@ export default function AsciiSkin({
       clearTimeout(pending);
       settle.forEach(clearTimeout);
       window.removeEventListener("load", later);
-      page.removeEventListener("pointerdown", onTap);
+      page.removeEventListener("click", onTap);
+      content.disconnect();
       ro.disconnect();
       io.disconnect();
       mo.disconnect();

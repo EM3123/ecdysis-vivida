@@ -12,7 +12,6 @@
 //   DotGrid          dots arrive one at a time because the unit is a person
 //   PresentBiasChart bars grow because the cost accumulates
 //   RunwayChart      the line draws because it is time passing
-//   ParadoxDiagram   the pulse runs the path once, on view and on toggle
 //   AsciiSkin        the field molts because ecdysis is shedding a skin
 //   Band             one focal entrance on the hero
 //   Tab panel        feedback that a selection changed
@@ -21,8 +20,6 @@
 // a future motion decision has one place to live. Nothing below animates.
 
 export const VIEWPORT = { once: true, amount: 0 };
-
-const EASE = [0.22, 1, 0.36, 1];
 
 /** Static. See the note above. */
 export const reveal = {
@@ -44,16 +41,3 @@ export const stagger = () => ({
   hidden: {},
   show: { transition: { staggerChildren: 0, delayChildren: 0 } },
 });
-
-/**
- * A rule drawing itself in, once, on the hero. This one survives: a line being
- * drawn is congruent with a line appearing, and it fires a single time.
- */
-export const draw = {
-  hidden: { opacity: 0, scaleX: 0 },
-  show: {
-    opacity: 1,
-    scaleX: 1,
-    transition: { duration: 0.3, ease: EASE },
-  },
-};
