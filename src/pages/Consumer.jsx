@@ -2,7 +2,6 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Nfc, QrCode, ShieldCheck, Zap } from "lucide-react";
 import Band from "../components/Band.jsx";
-import BandTilt from "../components/BandTilt.jsx";
 import ScaleReveal from "../components/ScaleReveal.jsx";
 import TapDemo from "../components/TapDemo.jsx";
 import Faq from "../components/Faq.jsx";
@@ -149,9 +148,7 @@ export default function Consumer() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto w-52 md:w-72"
           >
-            <BandTilt>
               <Band species={species} />
-            </BandTilt>
           </motion.div>
         </Section>
 

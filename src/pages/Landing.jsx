@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AsciiSkin from "../components/AsciiSkin.jsx";
-import BandTilt from "../components/BandTilt.jsx";
 import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
 import Button from "../ui/Button.jsx";
@@ -96,16 +95,14 @@ export default function Landing() {
           </div>
 
           <figure className="mx-auto w-full max-w-sm space-y-4" data-ascii-avoid>
-            <BandTilt>
               <img
                 key={way.id}
                 src={`/images/band-${way.id}.webp`}
                 width={900}
                 height={900}
                 alt={`The Vivida band in ${way.name}: a slim silicone band covered in fine scales, with a Star of Life on top.`}
-                className="block h-auto w-full mix-blend-multiply"
+                className="block h-auto w-full"
               />
-            </BandTilt>
             <div
               role="group"
               aria-label="Band colour"
