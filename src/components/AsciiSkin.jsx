@@ -7,9 +7,10 @@ import { createWorld, feed, renderLayers, setRocks, tick } from "./snakeGame.js"
 //   1. the skin: a still scale texture (structure-based ASCII, Xu, Zhang & Wong
 //      2010). It is drawn once per layout, with a clear patch behind every word
 //      and picture, so nothing sits under the page's content.
-//   2. the frame: the board's border and score, hidden unless a page asks
-//   3. one layer per snake, each in a design colour from the band range
-//   4. the accent: heads, apples and crashes, in the gold
+//   2. the game: one <canvas> on top. Each step draws only the few dozen
+//      characters that make up the snakes, apples and crashes. (It used to be
+//      six full-size <pre> layers rewritten seven times a second, and laying
+//      that much text out again each time is what made the pages lag.)
 //
 // The snakes treat the page's content as walls and go round it. A tap on empty
 // page drops an apple in the cell under the pointer.
@@ -96,17 +97,21 @@ export default function AsciiSkin({
 
   const host = useRef(null);
   const skinRef = useRef(null);
-  const frameRef = useRef(null);
-  const accentRef = useRef(null);
-  const bodyRefs = useRef([]);
+  const gameRef = useRef(null);
+  // What the game is painted with. Read at draw time, so a page can recolour
+  // the snakes without restarting the game.
+  const look = useRef({});
+  look.current = { colours, accentColour, snakeOpacity, frameOpacity, color };
 
   useEffect(() => {
     const box = host.current;
     const skinEl = skinRef.current;
-    const frameEl = frameRef.current;
-    const accentEl = accentRef.current;
+    const canvas = gameRef.current;
     const page = box?.parentElement;
-    if (!box || !page || !skinEl || !frameEl || !accentEl) return;
+    if (!box || !page || !skinEl || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    const gameFont = `700 ${gameCell}px ${monoFont}`;
+    let dpr = 1;
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -163,19 +168,32 @@ export default function AsciiSkin({
     };
 
     const drawGame = () => {
-      if (!world || crowded) {
-        frameEl.textContent = "";
-        accentEl.textContent = "";
-        bodyRefs.current.forEach((el) => el && (el.textContent = ""));
-        return;
-      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!world || crowded) return;
+      const { colours, accentColour, snakeOpacity, frameOpacity, color } = look.current;
       const layers = renderLayers(world);
-      frameEl.textContent = layers.frame.join("\n");
-      accentEl.textContent = layers.accent.join("\n");
-      layers.bodies.forEach((rows, i) => {
-        const el = bodyRefs.current[i];
-        if (el) el.textContent = rows.join("\n");
-      });
+      const charW = blockW / 2;
+      ctx.font = gameFont;
+      ctx.textBaseline = "top";
+      ctx.globalAlpha = snakeOpacity;
+      const paint = (rows, colour) => {
+        ctx.fillStyle = colour;
+        for (let y = 0; y < rows.length; y += 1) {
+          const line = rows[y];
+          for (let x = 0; x < line.length; x += 1) {
+            const ch = line[x];
+            if (ch !== " ") ctx.fillText(ch, x * charW, y * gameCell);
+          }
+        }
+      };
+      layers.bodies.forEach((rows, i) => paint(rows, colours[i % colours.length]));
+      paint(layers.accent, accentColour);
+      if (frameOpacity) {
+        ctx.globalAlpha = frameOpacity;
+        paint(layers.frame, color);
+      }
+      ctx.globalAlpha = 1;
     };
 
     /** Find the page's content and wall it off from the snakes and the texture. */
@@ -214,7 +232,11 @@ export default function AsciiSkin({
     const measure = () => {
       const r = box.getBoundingClientRect();
       skinW = charWidth(skinEl);
-      blockW = 2 * charWidth(frameEl);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(r.width * dpr);
+      canvas.height = Math.round(r.height * dpr);
+      ctx.font = gameFont;
+      blockW = 2 * ctx.measureText("0").width;
       sCols = Math.max(12, Math.ceil(r.width / skinW));
       sRows = Math.max(8, Math.ceil(r.height / cell));
 
@@ -332,18 +354,6 @@ export default function AsciiSkin({
     whiteSpace: "pre",
     letterSpacing: 0,
   };
-  const gameStyle = {
-    margin: 0,
-    position: "absolute",
-    inset: 0,
-    fontSize: `${gameCell}px`,
-    lineHeight: 1,
-    fontFamily: monoFont,
-    whiteSpace: "pre",
-    letterSpacing: 0,
-    fontWeight: 700,
-  };
-
   return (
     <div
       ref={host}
@@ -352,22 +362,9 @@ export default function AsciiSkin({
       style={{ contain: "strict" }}
     >
       <pre ref={skinRef} style={{ ...skinStyle, color, opacity }} />
-      <pre
-        ref={frameRef}
-        style={{ ...gameStyle, color, opacity: frameOpacity ?? 0 }}
-      />
-      {colours.slice(0, count).map((c, i) => (
-        <pre
-          key={`body-${i}`}
-          ref={(el) => {
-            bodyRefs.current[i] = el;
-          }}
-          style={{ ...gameStyle, color: c, opacity: snakeOpacity }}
-        />
-      ))}
-      <pre
-        ref={accentRef}
-        style={{ ...gameStyle, color: accentColour, opacity: snakeOpacity }}
+      <canvas
+        ref={gameRef}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       />
     </div>
   );
