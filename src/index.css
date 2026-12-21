@@ -26,8 +26,8 @@
     "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Fluid display sizes. Each one grows smoothly between a phone and a laptop. */
-  --text-display-xl: clamp(2.6rem, 1.7rem + 4vw, 4.75rem);
-  --text-display-xl--line-height: 1.02;
+  --text-display-xl: clamp(2.3rem, 1.3rem + 3.2vw, 3.9rem);
+  --text-display-xl--line-height: 1.05;
   --text-display-l: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem);
   --text-display-l--line-height: 1.08;
   --text-display-m: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);

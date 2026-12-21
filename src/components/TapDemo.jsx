@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, RotateCcw } from "lucide-react";
-import Band from "./Band.jsx";
 import Button from "../ui/Button.jsx";
 import { Body, Label } from "../ui/Type.jsx";
 
@@ -44,7 +43,14 @@ export default function TapDemo({ species }) {
     <div className="grid items-center gap-8 md:grid-cols-[1fr_1.1fr]">
       <div className="relative mx-auto flex h-80 w-full max-w-md items-center justify-between gap-4">
         <div ref={bandRef} className="relative w-40 shrink-0 sm:w-48">
-          <Band species={species} />
+          <img
+            src={species.image}
+            alt={`The ${species.name} band.`}
+            width={900}
+            height={900}
+            loading="lazy"
+            className="block h-auto w-full"
+          />
           {/* The read pulse: one ring, once, when the phone arrives. */}
           {read && (
             <motion.span

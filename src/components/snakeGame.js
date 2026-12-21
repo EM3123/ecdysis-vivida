@@ -209,7 +209,8 @@ function spawnSnake(world, s) {
 
 function replenishApples(world) {
   const alive = world.snakes.filter((s) => s.alive).length;
-  const target = Math.max(6, alive * 3);
+  // A few apples at a time. More than that reads as litter on a page of text.
+  const target = Math.max(3, alive + 1);
   if (world.apples.size >= target) return;
   const occ = occupancy(world);
   let guard = 0;
