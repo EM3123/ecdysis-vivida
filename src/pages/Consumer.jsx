@@ -29,41 +29,41 @@ import { Body, Display, Label, Lead } from "../ui/Type.jsx";
 
 const RENDERS = [
   {
-    src: "/images/vivida-band-lineup.webp",
-    w: 532,
-    h: 303,
-    alt: "Five Vivida bands side by side in black, blue, green, cream and red, each an open cuff with no clasp.",
-    caption: "The five designs, side by side.",
+    src: "/images/band-lineup.webp",
+    w: 1400,
+    h: 332,
+    alt: "Five Vivida bands side by side in black, blue, green, cream and coral. Each is a slim closed band covered in fine scales with a line down its spine.",
+    caption: "The five colours, side by side.",
   },
   {
-    src: "/images/vivida-band-single.webp",
-    w: 499,
-    h: 366,
-    alt: "A single black Vivida band with a thin gold line, shown as an open cuff.",
-    caption: "One band, open at the gap where it slides on.",
+    src: "/images/band-closure.webp",
+    w: 900,
+    h: 830,
+    alt: "A black Vivida band seen from the side, showing the Star of Life, the small pin hole beside it and the tail tucked under the head.",
+    caption: "The tail tucks under the head, beside the pin hole.",
   },
 ];
 
 const FACTS = [
   {
     icon: Zap,
-    title: "Nothing to charge",
-    body: "No battery, no app, no account, no signal. The tag takes its power from the phone reading it, so it works in a car park with no bars, and after your own phone has died.",
+    title: "No battery",
+    body: "There's no battery in the band and no app to install. The phone that reads it powers the tag, so it works where there's no signal.",
   },
   {
     icon: Nfc,
     title: "A stranger taps it",
-    body: "Whoever finds them holds a phone near the band and the information opens. Nothing to install, and no account to make, at the one moment nobody has patience for either.",
+    body: "Whoever finds them holds a phone near the star and the card opens, with a name and a number to call.",
   },
   {
     icon: QrCode,
     title: "Or points a camera",
-    body: "There is a QR code on the inside face, large on purpose. If the tap does not work on their phone, any camera resolves it. We are still measuring the tap across phones, which is why the code is there.",
+    body: "There's a QR code on the outside of the band. If the tap doesn't work on their phone, the camera reads the code. We're still testing the tap on different phones.",
   },
   {
     icon: ShieldCheck,
-    title: "No tracker, no live location",
-    body: "The information sits on the band, not on our server. We cannot see where they are, and nobody else can either, because there is nothing to see. Nothing to breach, and nothing of theirs to sell.",
+    title: "No GPS in it",
+    body: "The band can't show where someone is. What it carries is what you wrote on it, and you choose how much that is.",
   },
 ];
 
@@ -136,10 +136,10 @@ export default function Consumer() {
               <span className="text-accent">actually keep on.</span>
             </Display>
             <Lead>
-              Soft silicone, no metal, nothing to irritate skin that is already
-              sensitive to everything. They pick the design themselves, which is
-              most of why it stays on. If they are ever found without you, any
-              phone reads their name, their condition and your number.
+              It&rsquo;s soft silicone with no metal and no buckle, and they
+              pick the design themselves. If they&rsquo;re ever found without
+              you, a phone held to the band shows their name, what a helper
+              should know, and your number.
             </Lead>
           </div>
           <motion.div
@@ -169,8 +169,8 @@ export default function Consumer() {
         >
           <SectionHeader
             label="Designs"
-            title="Five designs. They pick."
-            lead="A band a child chose is a band a child keeps on, and keeping it on is the point. Hand them the five and let them decide."
+            title="They pick the design."
+            lead="A child is more likely to keep on a band they chose, so hand them the five and let them decide."
           />
           <div
             className="flex flex-wrap gap-3"
@@ -213,8 +213,8 @@ export default function Consumer() {
         >
           <SectionHeader
             label="The band"
-            title="What it looks like."
-            lead="An open silicone cuff with no clasp, in the five designs. Rub through the scales to see it. These are concept renders while the first prototype is made with CMU IDeATe."
+            title="What it looks like"
+            lead="A slim silicone band with no buckle, in five colours. Rub through the scales to see it. These are computer renders, because the first bands aren't made yet."
           />
           <div className="grid gap-5 md:grid-cols-[1.35fr_1fr]">
             {RENDERS.map((r) => (
@@ -234,7 +234,7 @@ export default function Consumer() {
                 </Card>
                 <figcaption className="flex flex-wrap items-baseline gap-x-3">
                   <Label as="span" tone="muted">
-                    Concept render
+                    Computer render
                   </Label>
                   <Body as="span" size="sm" tone="muted">
                     {r.caption}
@@ -258,7 +258,7 @@ export default function Consumer() {
         >
           <SectionHeader
             label="How it is found"
-            title="How a stranger reaches you."
+            title="How a stranger reaches you"
           />
           <TapDemo species={species} />
           <ul className="grid gap-5 sm:grid-cols-2">
@@ -295,7 +295,7 @@ export default function Consumer() {
         >
           <SectionHeader
             label="Reserve"
-            title="Reserve a place in the first run."
+            title="Reserve a place in the first run"
             lead="A refundable deposit holds your place and shows a manufacturer there is real demand before we commit to tooling. It is not a purchase."
           />
 
@@ -395,7 +395,7 @@ export default function Consumer() {
         <Section>
           <SectionHeader
             label="Questions"
-            title="What people ask before they buy."
+            title="What people ask before they buy"
           />
           <Faq />
         </Section>

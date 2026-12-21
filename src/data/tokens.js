@@ -173,7 +173,7 @@ export const COLOR_TOKENS = [
 export const TYPE_TOKENS = [
   {
     name: "font-serif",
-    value: "Fredoka",
+    value: "Schibsted Grotesk",
     use: "Headlines, the voice of the page",
   },
   { name: "font-sans", value: "Inter", use: "Body copy, labels, controls" },

@@ -157,12 +157,12 @@ export default function System() {
                 </Label>
                 <p
                   className={
-                    t.value === "Fredoka"
+                    t.value === "Schibsted Grotesk"
                       ? "font-display text-3xl font-medium text-strong"
                       : "font-sans text-lg text-body"
                   }
                 >
-                  {t.value === "Fredoka"
+                  {t.value === "Schibsted Grotesk"
                     ? "The medical ID that speaks for them."
                     : "Soft silicone, no metal, nothing to catch."}
                 </p>

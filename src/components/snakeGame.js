@@ -49,7 +49,31 @@ export function mulberry32(seed) {
   };
 }
 
-const inside = (w, x, y) => x >= 0 && y >= 0 && x < w.cols && y < w.rows;
+// A cell is in play when it is on the board and not under a rock. Rocks are the
+// parts of the board that sit behind words and pictures, so the snakes go round
+// the page's content the way they go round a wall.
+const inside = (w, x, y) =>
+  x >= 0 &&
+  y >= 0 &&
+  x < w.cols &&
+  y < w.rows &&
+  !(w.rocks && w.rocks[y * w.cols + x]);
+
+/** Replace the rocks. `cells` is a Uint8Array of cols * rows, 1 where blocked. */
+export function setRocks(world, cells) {
+  world.rocks = cells && cells.length === world.cols * world.rows ? cells : null;
+  if (!world.rocks) return;
+  for (const [k, a] of world.apples) {
+    if (world.rocks[a.y * world.cols + a.x]) world.apples.delete(k);
+  }
+}
+
+/** Drop an apple where the reader pointed. Returns true if one was placed. */
+export function feed(world, x, y) {
+  if (!inside(world, x, y)) return false;
+  world.apples.set(y * world.cols + x, { x, y });
+  return true;
+}
 
 export function createWorld({
   cols,
@@ -148,6 +172,7 @@ function freeCell(world, occ) {
     const x = Math.floor(world.rng() * world.cols);
     const y = Math.floor(world.rng() * world.rows);
     const k = key(world, x, y);
+    if (!inside(world, x, y)) continue;
     if (!occ.has(k) && !world.apples.has(k)) return { x, y };
   }
   return null;

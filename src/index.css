@@ -20,7 +20,7 @@
 @theme {
   /* ---- 3. Scales: typography ------------------------------------------- */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fredoka", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-serif);
   --font-mono:
     "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;

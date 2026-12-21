@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { createWorld, renderLayers, tick } from "./snakeGame.js";
+import { createWorld, feed, renderLayers, setRocks, tick } from "./snakeGame.js";
 
 // A snakeskin field, drawn in text, with a game of snake played across it.
 //
@@ -22,6 +22,12 @@ const STEP_HZ = 7; // how often the snakes move: a retro game pace
 const SETTLE_STEPS = 30; // run the game a little before the first paint
 const MOLT_SPEED = 0.035; // rows per second the molt wave travels
 const CHAR_W = 0.6; // monospace advance, as a fraction of the font size
+
+// What the snakes keep clear of: anything a person reads or presses.
+const CONTENT =
+  "h1,h2,h3,h4,p,li,dl,a,button,img,svg,figure,form,input,label,summary,[data-ascii-avoid]";
+const ROCK_MARGIN = 10; // px of air around each piece of content
+const MAX_ROCK_SHARE = 0.72; // past this the board is too full to play on
 
 // The five designs, as they read on cream and on ink.
 const LIGHT_PALETTE = ["#1c1a3a", "#2bb5a0", "#4257f5", "#ff6a4d"];
@@ -142,9 +148,49 @@ export default function AsciiSkin({
         seed,
         stepsPerSecond: STEP_HZ,
       });
+      placeRocks();
       for (let i = 0; i < SETTLE_STEPS; i += 1) tick(world);
       return true;
     };
+
+    /** Mark the cells that sit behind the page's words and pictures. */
+    function placeRocks() {
+      if (!world || !box.parentElement) return;
+      const r = box.getBoundingClientRect();
+      const blockW = 2 * gameCell * CHAR_W;
+      const cells = new Uint8Array(gCols * gRows);
+      let filled = 0;
+      for (const el of box.parentElement.querySelectorAll(CONTENT)) {
+        if (box.contains(el) || el.closest("[aria-hidden='true']")) continue;
+        const e = el.getBoundingClientRect();
+        if (e.width < 4 || e.height < 4) continue;
+        const x0 = Math.floor((e.left - r.left - ROCK_MARGIN) / blockW) - 1;
+        const x1 = Math.floor((e.right - r.left + ROCK_MARGIN) / blockW) - 1;
+        const y0 = Math.floor((e.top - r.top - ROCK_MARGIN) / gameCell) - 1;
+        const y1 = Math.floor((e.bottom - r.top + ROCK_MARGIN) / gameCell) - 1;
+        for (let y = Math.max(0, y0); y <= Math.min(gRows - 1, y1); y += 1) {
+          for (let x = Math.max(0, x0); x <= Math.min(gCols - 1, x1); x += 1) {
+            if (!cells[y * gCols + x]) filled += 1;
+            cells[y * gCols + x] = 1;
+          }
+        }
+      }
+      setRocks(world, filled / cells.length > MAX_ROCK_SHARE ? null : cells);
+    }
+
+    // A tap or click on empty page drops an apple there, and the snakes go
+    // for it. Taps on links, buttons and fields are left alone.
+    const onFeed = (e) => {
+      if (!world || e.target.closest("a,button,input,label,summary,select,textarea")) return;
+      const r = box.getBoundingClientRect();
+      const x = Math.floor((e.clientX - r.left) / (2 * gameCell * CHAR_W)) - 1;
+      const y = Math.floor((e.clientY - r.top) / gameCell) - 1;
+      if (feed(world, x, y)) drawGame();
+    };
+    const feedHost = box.parentElement;
+    feedHost?.addEventListener("pointerdown", onFeed);
+    // Fonts and images land after the first paint and move the content.
+    const rockTimer = setInterval(placeRocks, 1500);
 
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
@@ -175,6 +221,7 @@ export default function AsciiSkin({
 
     const ro = new ResizeObserver(() => {
       const changed = measure();
+      if (!changed) placeRocks();
       drawField();
       if (changed) drawGame();
     });
@@ -211,6 +258,8 @@ export default function AsciiSkin({
 
     return () => {
       stop();
+      clearInterval(rockTimer);
+      feedHost?.removeEventListener("pointerdown", onFeed);
       ro.disconnect();
       io.disconnect();
       mo.disconnect();
@@ -251,7 +300,9 @@ export default function AsciiSkin({
         style={{
           ...gameStyle,
           color,
-          opacity: frameOpacity ?? Math.min(0.6, opacity * 3),
+          // The board's border and score are hidden unless a page asks for them:
+          // on a page of text they read as stray lines.
+          opacity: frameOpacity ?? 0,
         }}
       />
       {colours.slice(0, count).map((c, i) => (
