@@ -27,7 +27,7 @@ const SPECS = [
 ];
 
 export default function Landing() {
-  const [way, setWay] = useState(WAYS[0]);
+  const [way, setWay] = useState(WAYS[4]);
 
   return (
     <div
@@ -53,7 +53,12 @@ export default function Landing() {
               Carnegie Mellon
             </Label>
 
-            <Display as="h1" size="xl">
+            <Display
+              as="h1"
+              size="xl"
+              className="tracking-[-0.03em]"
+              style={{ fontSize: "clamp(2.4rem, 1.3rem + 3.3vw, 4rem)" }}
+            >
               A medical ID that
               <br />
               <span className="text-accent">speaks for them.</span>
