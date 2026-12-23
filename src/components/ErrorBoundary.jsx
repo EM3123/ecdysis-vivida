@@ -43,17 +43,17 @@ export default class ErrorBoundary extends Component {
           Nothing you entered has been sent anywhere. Try again, or go back to
           the home page.
         </p>
-        <div className="flex gap-3">
+        <div className="btn-row justify-center">
           <button
             type="button"
             onClick={this.reset}
-            className="border border-ink-800 bg-ink-800 px-4 py-2 text-sm text-bone-50 hover:opacity-90"
+            className="btn bg-night text-on-night hover:bg-ink-600"
           >
             Try again
           </button>
           <a
             href="/"
-            className="border border-bone-200 px-4 py-2 text-sm text-ink-800 hover:bg-bone-50"
+            className="btn border-rule-strong text-strong hover:bg-well"
           >
             Home
           </a>

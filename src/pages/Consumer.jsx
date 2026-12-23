@@ -445,7 +445,7 @@ export default function Consumer() {
                   type="submit"
                   variant="onNight"
                   size="lg"
-                  className="sm:mt-7"
+                  className="sm:mt-7 sm:self-start"
                   disabled={!live}
                   loading={state === "sending"}
                 >
