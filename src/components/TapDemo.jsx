@@ -65,7 +65,7 @@ export default function TapDemo({ species }) {
           {(near || read) && (
             <span
               aria-hidden="true"
-              className="star-pulse pointer-events-none absolute top-[7%] left-[42%] -mt-5 -ml-5 size-10 rounded-full border-2 border-accent"
+              className="star-pulse pointer-events-none absolute top-[7%] left-[42%] -mt-5 -ml-5 size-10 rounded-full border-2 border-accent-fill"
             />
           )}
         </div>
