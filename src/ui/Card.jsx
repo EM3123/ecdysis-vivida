@@ -6,8 +6,8 @@ import { cx } from "./logic.js";
 // so it is reachable by keyboard and announced correctly.
 
 const TONES = {
-  canvas: "bg-canvas border border-rule",
-  panel: "bg-panel border border-rule",
+  canvas: "bg-canvas border border-rule hover:border-rule-strong",
+  panel: "bg-panel border border-rule hover:border-rule-strong",
   night: "bg-night text-on-night border border-night",
   alert: "bg-canvas border border-alert/40",
   ok: "bg-canvas border border-ok/40",

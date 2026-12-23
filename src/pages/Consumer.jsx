@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import BandStack from "../components/BandStack.jsx";
 import TapDemo from "../components/TapDemo.jsx";
 import Faq from "../components/Faq.jsx";
 import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
-import { renderAlt, SPECIES } from "../components/species.js";
+import { SPECIES } from "../components/species.js";
+import { useDesign } from "../components/useDesign.js";
 import {
   REFUND_TERMS,
   RESERVATION,
@@ -67,10 +68,9 @@ const STATUS = [
 ];
 
 export default function Consumer() {
-  const [colorway, setColorway] = useState(SPECIES[0].key);
+  const { picked: species, shown, theme, pick, choice, group } = useDesign();
   const [email, setEmail] = useState("");
   const [state, setState] = useState("idle");
-  const species = SPECIES.find((s) => s.key === colorway) ?? SPECIES[0];
   const live = isWaitlistLive();
   const reserveLive = isReservationLive();
   const reserveHref = checkoutHref(species.key);
@@ -101,13 +101,7 @@ export default function Consumer() {
   };
 
   return (
-    <div
-      className="flex min-h-screen flex-col bg-canvas"
-      style={{
-        "--color-accent": species.accent,
-        "--color-accent-fill": species.fill,
-      }}
-    >
+    <div className="flex min-h-screen flex-col bg-canvas" style={theme}>
       <Header sub="The band" />
 
       <main id="top" className="flex-1">
@@ -140,24 +134,12 @@ export default function Consumer() {
               know about them, and your number.
             </Lead>
           </div>
-          <motion.figure
-            key={species.key}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.2 }}
-            className="mx-auto w-full max-w-sm space-y-3"
-          >
-            <img
-              src={species.image}
-              width={900}
-              height={900}
-              alt={renderAlt(species)}
-              className="block h-auto w-full"
-            />
+          <figure className="mx-auto w-full max-w-sm space-y-3">
+            <BandStack shown={species} />
             <Label as="figcaption" className="text-center">
               Computer render, {species.name}
             </Label>
-          </motion.figure>
+          </figure>
         </Section>
 
         {/* The designs. Choosing one is the first thing a child does with the band. */}
@@ -171,31 +153,42 @@ export default function Consumer() {
             snakes: 3,
             cell: 11,
           }}
+          innerClassName="grid items-center gap-x-14 md:grid-cols-[1.4fr_1fr]"
         >
-          <SectionHeader
-            label="Designs"
-            title="Five designs to choose from"
-            lead="We think a child is more likely to keep wearing a band they chose, so show them all five and let them pick."
-          />
-          <div
-            className="flex flex-wrap gap-3"
-            role="group"
-            aria-label="Choose a design"
-          >
-            {SPECIES.map((s) => (
-              <ToggleChip
-                key={s.key}
-                selected={s.key === colorway}
-                onSelect={() => setColorway(s.key)}
-                swatch={s.ring}
-              >
-                {s.name}
-              </ToggleChip>
-            ))}
+          <div className="space-y-8">
+            <SectionHeader
+              label="Designs"
+              title="Five designs to choose from"
+              lead="We think a child is more likely to keep wearing a band they chose, so show them all five and let them pick."
+            />
+            <div
+              className="btn-row"
+              role="group"
+              aria-label="Choose a design"
+              {...group}
+            >
+              {SPECIES.map((s) => (
+                <ToggleChip
+                  key={s.key}
+                  selected={s.key === species.key}
+                  onSelect={() => pick(s)}
+                  {...choice(s)}
+                  swatch={s.ring}
+                >
+                  {s.name}
+                </ToggleChip>
+              ))}
+            </div>
+            <Body tone="body" className="min-h-[4.9em] max-w-prose">
+              {shown.note}
+            </Body>
           </div>
-          <Body tone="body" className="max-w-prose">
-            {species.note}
-          </Body>
+          {/* The renders have a paper background. Multiply drops it into the panel. */}
+          <BandStack
+            shown={shown}
+            loading="lazy"
+            className="mx-auto w-full max-w-72 mix-blend-multiply"
+          />
         </Section>
 
         {/* Concept renders of the band. They are labelled as renders on the page
@@ -259,10 +252,7 @@ export default function Consumer() {
           <TapDemo species={species} />
           <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {FACTS.map((f) => (
-              <div
-                key={f.term}
-                className="space-y-2 border-t border-rule-strong pt-4"
-              >
+              <div key={f.term} className="spec-row space-y-2">
                 <Label as="dt">{f.term}</Label>
                 <Body as="dd" size="sm">
                   {f.body}
@@ -324,9 +314,9 @@ export default function Consumer() {
                       className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill"
                     />
                     <span>
-                      The planned prices are $29 for kids and $39 for adults. The
-                      deposit is separate and refundable, and it doesn&rsquo;t
-                      commit you to buying.
+                      The planned prices are $29 for kids and $39 for adults.
+                      The deposit is separate and refundable, and it
+                      doesn&rsquo;t commit you to buying.
                     </span>
                   </li>
                 )}
@@ -422,8 +412,8 @@ export default function Consumer() {
 
             {state === "done" ? (
               <Callout tone="onNight" title="You&rsquo;re on the list">
-                We&rsquo;ll email you when there&rsquo;s a date. You can
-                leave the list at any time.
+                We&rsquo;ll email you when there&rsquo;s a date. You can leave
+                the list at any time.
               </Callout>
             ) : (
               <form

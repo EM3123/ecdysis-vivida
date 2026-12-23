@@ -6,24 +6,28 @@ import { cx } from "./logic.js";
 // a section is built to lead to, secondary is an alternative, and ghost is a
 // low-emphasis control. Every variant has a visible focus ring, a 44px minimum
 // target on touch, and a disabled state that is announced, not just greyed out.
+// The size sets the height, and index.css works the rest out from it.
 
 const VARIANTS = {
-  primary:
-    "bg-night text-on-night hover:bg-night-deep focus-visible:outline-focus",
-  accent:
-    "bg-accent-fill text-night-deep hover:brightness-95 focus-visible:outline-focus",
-  secondary: "border border-rule-strong bg-canvas text-strong hover:bg-panel",
-  ghost: "text-strong hover:bg-well",
-  onNight:
-    "bg-mark-on-night text-night-deep hover:brightness-95 focus-visible:outline-mark-on-night",
+  primary: ["bg-night text-on-night", "hover:bg-ink-600"],
+  accent: [
+    "bg-accent-fill text-night-deep",
+    "hover:bg-[color-mix(in_srgb,var(--color-accent-fill)_86%,var(--color-night-deep))]",
+  ],
+  secondary: ["border-rule-strong bg-canvas text-strong", "hover:bg-well"],
+  ghost: ["text-strong", "hover:bg-well"],
+  onNight: [
+    "bg-mark-on-night text-night-deep focus-visible:outline-mark-on-night",
+    "hover:bg-highlight-fill",
+  ],
 };
 
-// Size is the text size. The padding follows from it (see .btn in index.css).
-const SIZES = {
-  sm: "text-[0.8125rem]",
-  md: "text-sm",
-  lg: "text-base [--h:3rem]",
-};
+// A disabled button keeps its outline and its words at full contrast, and loses
+// its fill and its hover.
+const DISABLED = "border-rule-strong text-muted";
+const DISABLED_ON_NIGHT = "border-on-night-muted/60 text-on-night-muted";
+
+const SIZES = { sm: "btn-sm", md: "", lg: "btn-lg" };
 
 // Text goes in a span, because CSS cannot see a bare text node: without it, an
 // icon passed after the text would count as the first child. Neighbouring pieces
@@ -69,14 +73,17 @@ export default function Button({
       aria-disabled={!isNative && isDisabled ? "true" : undefined}
       aria-busy={loading || undefined}
       className={cx(
-        "btn inline-flex items-center justify-center rounded-control font-medium no-underline focus-visible:outline-2 focus-visible:outline-offset-3",
-        VARIANTS[variant],
+        "btn focus-visible:outline-2 focus-visible:outline-offset-3",
         SIZES[size],
-        isDisabled && "cursor-not-allowed opacity-45",
+        isDisabled
+          ? variant === "onNight"
+            ? DISABLED_ON_NIGHT
+            : DISABLED
+          : VARIANTS[variant],
         className,
       )}
     >
-      {Icon && <Icon size={size === "lg" ? 18 : 15} aria-hidden="true" />}
+      {Icon && <Icon aria-hidden="true" />}
       {loading ? <span>Working…</span> : wrapText(children)}
     </Tag>
   );

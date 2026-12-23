@@ -57,7 +57,7 @@ export default function SourceTools({ notes = NOTES }) {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="btn-row items-center">
       <Button variant="secondary" size="sm" icon={Copy} onClick={copy}>
         Copy sources
       </Button>

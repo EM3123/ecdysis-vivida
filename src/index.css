@@ -42,7 +42,7 @@
 
   /* ---- 3. Scales: shape, depth, motion, layout -------------------------- */
   --radius-control: 999px;
-  --radius-chip: 0.1875rem;
+  --radius-chip: calc(var(--radius-card) / 2);
   --radius-field: 0.25rem;
   --radius-card: 0.375rem;
 
@@ -255,67 +255,242 @@
 }
 
 /*
-  Buttons and chips. One geometry for every pill on the site.
+  Pills. Every rounded control on the site is one of three sizes, and every
+  other number comes from the height.
 
-  Padding is in em, so a button scales with its text. A round end eats space
-  beside the label, so each side gets the curve's share added back: for an end
-  of radius r that is r * (1 - pi / 4). An icon or swatch at an end is pulled
-  out by the same amount, which keeps it concentric with the curve.
-  The first padding-inline is the fallback for a browser without lh or pi.
+    height            H = 32, 40 or 48px (steps of the 8px grid)
+    radius            r = H / 2
+    label size        0.35 H, and never under 12px: 12, 14, 16.8px
+    line height       L = 1lh = 1.25 x the label size: 15, 17.5, 21px
+    space above       (H - L) / 2: 8.5, 11.25, 13.5px
+    space beside      px + r (1 - pi / 4)
+                      The round end takes room from the corners of the label.
+                      r (1 - pi / 4) is the average depth the curve cuts in, so
+                      adding it makes the side read as px does on a square end.
+    icon or swatch    L wide, and as far from the end as it is from the top.
+                      Its centre is then the centre of the round end.
+    icon to label     0.5em
+    touch area        at least 44px, from ::after. The pill itself stays small.
+
+  The border is inside H. Every pill has one, clear or not, so an outlined pill
+  and a filled one are the same size. --bw is taken off each padding.
+
+  Nested corners: inner radius = outer radius - border - padding, so the two
+  curves share a centre. Once the padding is over half the outer radius that
+  gives too small a number, so the inner radius stays at half the outer
+  (--radius-chip is half of --radius-card for this reason).
 */
+:root {
+  --pill-sm: 2rem;
+  --pill-md: 2.5rem;
+  --pill-lg: 3rem;
+  --pill-label: 0.35;
+  --touch: 2.75rem;
+}
+
 @layer components {
   .btn {
-    /* --h is the button's height, set by its size class. The vertical padding
-       follows from it, so the round end's radius is exactly --h / 2. */
-    --h: 2.75rem;
+    --h: var(--pill-md);
+    --bw: 1px;
     --px: 0.95em;
-    line-height: 1.25;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     gap: 0.5em;
     min-height: var(--h);
-    padding-block: 0.6em;
-    padding-inline: 1.4em;
+    border: var(--bw) solid transparent;
+    border-radius: calc(var(--h) / 2);
+    font-size: max(0.75rem, calc(var(--h) * var(--pill-label)));
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    /* For a browser without lh or pi: the same sizes, worked out in em. */
+    padding-block: 0;
+    padding-inline: 1.2em;
+    cursor: pointer;
+    /* These are the exit times. A hover comes in slower than it leaves. */
     transition:
-      transform 120ms var(--ease-standard),
+      transform 150ms var(--ease-standard),
       background-color 150ms var(--ease-standard),
       border-color 150ms var(--ease-standard),
-      color 150ms var(--ease-standard),
-      filter 150ms var(--ease-standard);
+      color 150ms var(--ease-standard);
   }
-  @supports (width: calc(1lh * pi)) {
-    .btn {
-      --py: calc((var(--h) - 1lh) / 2);
-      --corr: calc(var(--h) / 2 * (1 - pi / 4));
-      padding-block: var(--py);
-      padding-inline: calc(var(--px) + var(--corr));
-    }
-    /* Concentric with the round end: the gap to the side equals the gap above. */
-    .btn > :is(svg, .btn-icon):first-child {
-      margin-inline-start: calc(var(--py) - var(--px) - var(--corr));
-    }
-    .btn > :is(svg, .btn-icon):last-child:not(:first-child) {
-      margin-inline-end: calc(var(--py) - var(--px) - var(--corr));
-    }
+  .btn-sm {
+    --h: var(--pill-sm);
   }
-  .btn:active {
-    transform: scale(0.97);
+  .btn-lg {
+    --h: var(--pill-lg);
   }
   .btn > :is(svg, .btn-icon) {
     flex: none;
-    width: 1lh;
-    height: 1lh;
+    width: 1.25em;
+    height: 1.25em;
   }
-  [data-motion="off"] .btn {
-    transition: none;
+  .btn > :is(svg, .btn-icon):first-child {
+    margin-inline-start: -0.5em;
   }
-  [data-motion="off"] .btn:active {
+  .btn > :is(svg, .btn-icon):last-child:not(:first-child) {
+    margin-inline-end: -0.5em;
+  }
+  @supports (width: calc(1lh * pi)) {
+    .btn {
+      --above: calc((var(--h) - 1lh) / 2);
+      --beside: calc(var(--px) + var(--h) / 2 * (1 - pi / 4));
+      padding-block: calc(var(--above) - var(--bw));
+      padding-inline: calc(var(--beside) - var(--bw));
+    }
+    .btn > :is(svg, .btn-icon) {
+      width: 1lh;
+      height: 1lh;
+    }
+    .btn > :is(svg, .btn-icon):first-child {
+      margin-inline-start: calc(var(--above) - var(--beside));
+    }
+    .btn > :is(svg, .btn-icon):last-child:not(:first-child) {
+      margin-inline-end: calc(var(--above) - var(--beside));
+    }
+  }
+  /* A pill with nothing but an icon or a swatch is a circle. */
+  .btn-round {
+    width: var(--h);
+    padding: 0;
+  }
+  .btn-round > * {
+    margin: 0 !important;
+  }
+  /* The same, on a phone only: the label goes and the icon stays. */
+  @media (width < 40rem) {
+    .btn-round-phone {
+      width: var(--h);
+      padding: 0;
+    }
+    .btn-round-phone > * {
+      margin: 0 !important;
+    }
+    .btn-round-phone > span {
+      display: none;
+    }
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: calc(min(0px, (var(--h) - var(--touch)) / 2) - var(--bw));
+  }
+  /* A row of small pills needs 12px between them so the touch areas don't meet. */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      transition-duration: 200ms;
+    }
+  }
+  .btn:active:not(:disabled, [aria-disabled="true"]) {
+    transform: scale(0.97);
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /*
+    Links. The underline draws in from the left on hover and goes back faster.
+    Put .link on the words. If the link's box is taller than its words, .link
+    goes on a span inside it. --link-rest is the line before the hover.
+  */
+  .link {
+    --link-rest: var(--color-rule-strong);
+    padding-bottom: 0.15em;
+    text-decoration: none;
+    background:
+      linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat,
+      linear-gradient(var(--link-rest), var(--link-rest)) 0 100% / 100% 1px
+        no-repeat;
+    transition: background-size 150ms var(--ease-exit);
+  }
+  .link-bare {
+    --link-rest: transparent;
+  }
+  a:focus-visible > .link,
+  .link:focus-visible {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+  @media (hover: hover) {
+    a:hover > .link,
+    .link:hover {
+      background-size:
+        100% 1px,
+        100% 1px;
+      transition: background-size 220ms var(--ease-standard);
+    }
+  }
+
+  /* A row of a ruled list. On hover its rule darkens and its label moves 2px. */
+  .spec-row {
+    border-top: 1px solid var(--row-rule, var(--color-rule-strong));
+    padding-top: 1rem;
+    transition: border-color 150ms var(--ease-standard);
+  }
+  .spec-row > .font-mono {
+    transition: transform 150ms var(--ease-standard);
+  }
+  @media (hover: hover) {
+    .spec-row:hover {
+      border-color: var(--color-strong);
+      transition-duration: 200ms;
+    }
+    .spec-row:hover > .font-mono {
+      transform: translateX(2px);
+      transition-duration: 200ms;
+    }
+  }
+
+  /* The five renders in one stack. The one on show fades in over the others. */
+  .band-stack {
+    display: grid;
+  }
+  .band-stack > img {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 150ms var(--ease-exit);
+  }
+  .band-stack > img[data-shown="true"] {
+    opacity: 1;
+    transition: opacity 200ms var(--ease-standard);
+  }
+
+  /* One ring around the Star of Life, once, when a phone comes near. */
+  .star-pulse {
+    opacity: 0;
+    animation: star-pulse 300ms var(--ease-standard) 1;
+  }
+}
+
+@keyframes star-pulse {
+  from {
+    opacity: 1;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled) {
     transform: none;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .btn {
-      transition: none;
-    }
-    .btn:active {
-      transform: none;
-    }
+  .spec-row:hover > .font-mono {
+    transform: none;
   }
+}
+[data-motion="off"] .btn:active:not(:disabled),
+[data-motion="off"] .spec-row:hover > .font-mono {
+  transform: none;
 }

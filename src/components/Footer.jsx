@@ -70,11 +70,11 @@ export default function Footer({
                 <Link
                   to={l.to}
                   className={cx(
-                    "inline-flex min-h-11 min-w-11 items-center no-underline hover:underline",
+                    "inline-flex min-h-11 min-w-11 items-center no-underline",
                     night ? "text-on-night" : "text-strong",
                   )}
                 >
-                  {l.label}
+                  <span className="link link-bare">{l.label}</span>
                 </Link>
               </li>
             ))}

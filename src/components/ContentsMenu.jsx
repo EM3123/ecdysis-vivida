@@ -40,7 +40,7 @@ export default function ContentsMenu({ active, onJump }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="contents-panel"
-        className="min-w-11 max-sm:[--px:0.6em] max-sm:[&>svg]:hidden"
+        className="max-sm:[&>svg]:hidden"
       >
         Contents
       </Button>

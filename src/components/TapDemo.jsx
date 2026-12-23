@@ -14,6 +14,7 @@ import { Body, Label } from "../ui/Type.jsx";
 // here: the card shown is an example, and it says so.
 
 const READ_DISTANCE = 120; // px between centres that counts as a tap
+const NEAR_DISTANCE = 165; // px at which the star answers, before the card opens
 
 const EXAMPLE = {
   name: "Sam, age 7",
@@ -27,21 +28,29 @@ function centre(el) {
 }
 
 export default function TapDemo({ species }) {
+  const stageRef = useRef(null);
   const bandRef = useRef(null);
   const phoneRef = useRef(null);
   const [read, setRead] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [near, setNear] = useState(false);
 
   const check = () => {
     if (!bandRef.current || !phoneRef.current) return;
     const a = centre(bandRef.current);
     const b = centre(phoneRef.current);
-    if (Math.hypot(a.x - b.x, a.y - b.y) < READ_DISTANCE) setRead(true);
+    const gap = Math.hypot(a.x - b.x, a.y - b.y);
+    if (gap < NEAR_DISTANCE) setNear(true);
+    if (gap < READ_DISTANCE) setRead(true);
   };
 
   return (
     <div className="grid items-center gap-8 md:grid-cols-[1fr_1.1fr]">
-      <div className="relative mx-auto flex h-80 w-full max-w-md items-center justify-between gap-4">
+      <div
+        ref={stageRef}
+        data-ascii-avoid
+        className="relative mx-auto flex h-80 w-full max-w-md items-center justify-between gap-4"
+      >
         <div ref={bandRef} className="relative w-40 shrink-0 sm:w-48">
           <img
             src={species.image}
@@ -51,14 +60,12 @@ export default function TapDemo({ species }) {
             loading="lazy"
             className="block h-auto w-full"
           />
-          {/* The read pulse: one ring, once, when the phone arrives. */}
-          {read && (
-            <motion.span
+          {/* One ring round the Star of Life, once, as the phone comes near.
+              The star sits 42% across and 7% down in every render. */}
+          {(near || read) && (
+            <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-full border-2 border-accent"
-              initial={{ opacity: 0.7, scale: 0.6 }}
-              animate={{ opacity: 0, scale: 1.25 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="star-pulse pointer-events-none absolute top-[7%] left-[42%] -mt-5 -ml-5 size-10 rounded-full border-2 border-accent"
             />
           )}
         </div>
@@ -68,13 +75,15 @@ export default function TapDemo({ species }) {
         <motion.div
           ref={phoneRef}
           drag
+          dragConstraints={stageRef}
           dragSnapToOrigin
-          dragElastic={0.2}
+          dragElastic={0.05}
           onDragStart={() => setDragging(true)}
           onDrag={check}
           onDragEnd={() => {
             check();
             setDragging(false);
+            setNear(false);
           }}
           whileDrag={{ scale: 1.04 }}
           className="relative z-10 w-36 shrink-0 cursor-grab touch-none rounded-[1.6rem] border border-night bg-night p-2 active:cursor-grabbing sm:w-40"
@@ -84,9 +93,7 @@ export default function TapDemo({ species }) {
             {read ? (
               <>
                 <div className="space-y-2">
-                  <p className="font-mono text-label text-accent">
-                    Medical ID
-                  </p>
+                  <p className="font-mono text-label text-accent">Medical ID</p>
                   <p className="text-base font-medium leading-tight text-strong">
                     {EXAMPLE.name}
                   </p>
@@ -96,9 +103,9 @@ export default function TapDemo({ species }) {
                     </p>
                   ))}
                 </div>
-                <p className="flex items-center justify-center gap-1.5 rounded-full bg-night px-3 py-2 text-xs font-medium text-on-night">
-                  <Phone size={12} aria-hidden="true" />
-                  {EXAMPLE.contact}
+                <p className="btn btn-sm bg-night text-on-night">
+                  <Phone aria-hidden="true" />
+                  <span>{EXAMPLE.contact}</span>
                 </p>
               </>
             ) : (

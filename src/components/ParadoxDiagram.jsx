@@ -8,8 +8,14 @@ import { Body, Label } from "../ui/Type.jsx";
 
 const STEEL_STAGES = [
   { title: "Diagnosis", body: "The child can't say who they are." },
-  { title: "ID bought", body: "The family buys engraved steel on a woven strap." },
-  { title: "It irritates", body: "The seam and the edge bother the child's skin." },
+  {
+    title: "ID bought",
+    body: "The family buys engraved steel on a woven strap.",
+  },
+  {
+    title: "It irritates",
+    body: "The seam and the edge bother the child's skin.",
+  },
   { title: "Taken off", body: "The ID comes off and isn't put back on." },
   { title: "Not worn", body: "The ID is at home when the child wanders." },
 ];
@@ -19,7 +25,10 @@ const SOFT_STAGES = [
   { title: "Band chosen", body: "The child picks the design." },
   { title: "Soft on skin", body: "The band is silicone with no metal." },
   { title: "Kept on", body: "We hope the child wears it all day." },
-  { title: "Worn", body: "If the child wanders, a helper can read the band with a phone." },
+  {
+    title: "Worn",
+    body: "If the child wanders, a helper can read the band with a phone.",
+  },
 ];
 
 export default function ParadoxDiagram() {
@@ -41,10 +50,13 @@ export default function ParadoxDiagram() {
         </Button>
       </div>
 
-      <ol className="grid gap-y-6 border-t border-rule-strong pt-4 md:grid-cols-5 md:gap-x-6">
+      <ol className="grid gap-y-6 md:grid-cols-5 md:gap-x-6">
         {stages.map((stage, i) => (
-          <li key={stage.title} className="space-y-1">
-            <span aria-hidden="true" className="block font-mono text-label text-muted">
+          <li key={stage.title} className="spec-row space-y-1">
+            <span
+              aria-hidden="true"
+              className="block font-mono text-label text-muted"
+            >
               {i + 1}
             </span>
             <h3 className="text-base font-medium">{stage.title}</h3>

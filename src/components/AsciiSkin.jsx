@@ -1,5 +1,14 @@
 import { useEffect, useRef } from "react";
-import { createWorld, feed, renderLayers, setRocks, tick } from "./snakeGame.js";
+import {
+  createWorld,
+  feed,
+  renderLayers,
+  reverseSnake,
+  setPointer,
+  setRocks,
+  snakeAt,
+  tick,
+} from "./snakeGame.js";
 
 // A snakeskin field, drawn in text, with a game of snake played across it.
 //
@@ -12,8 +21,9 @@ import { createWorld, feed, renderLayers, setRocks, tick } from "./snakeGame.js"
 //      six full-size <pre> layers rewritten seven times a second, and laying
 //      that much text out again each time is what made the pages lag.)
 //
-// The snakes treat the page's content as walls and go round it. A tap on empty
-// page drops an apple in the cell under the pointer.
+// The snakes treat the page's content as walls and go round it, a full cell
+// clear on every side. A tap on a snake turns it round. A tap on empty page
+// drops an apple in the cell under the pointer. A mouse makes them shy away.
 //
 // The game itself lives in snakeGame.js and is tested there. This file only
 // measures, draws and times.
@@ -23,10 +33,14 @@ const SCALE_W = 11;
 const SCALE_H = 4;
 const STEP_HZ = 7; // how often the snakes move: a retro game pace
 const SETTLE_STEPS = 30; // run the game a little before the first paint
-const SNAKE_AIR = 12; // px the snakes keep from content
-const SKIN_AIR = 8; // px the texture keeps from content
-const MAX_ROCK_SHARE = 0.7; // past this there is no room to play, so no game
-const SOLID = "img,svg,button,input,select,textarea,canvas,video,[data-ascii-avoid]";
+const FLASH_MS = 200; // how long a turned snake shows the accent colour
+const MIN_OPEN = 80; // cells the largest gap needs before a game is worth playing
+const MIN_POCKET = 24; // a gap with fewer cells than this is closed off
+const REMEASURE_MS = 120; // at most one re-read of the page's content per this long
+const SOLID =
+  "img,svg,canvas,picture,figure,video,button,input,select,textarea,table,hr,[data-ascii-avoid]";
+const INTERACTIVE =
+  "a,button,input,label,summary,select,textarea,[role='tab'],[role='button']";
 
 // The five designs, as they read on cream and on ink.
 const LIGHT_PALETTE = ["#1c1a3a", "#2bb5a0", "#4257f5", "#ff6a4d"];
@@ -49,11 +63,30 @@ function charWidth(pre) {
   return w || parseFloat(getComputedStyle(pre).fontSize) * 0.6;
 }
 
-/** Every box of text and every picture or control inside `root`, in px from `origin`. */
-function contentRects(root, skip, origin) {
+const CLEAR = /^transparent$|, 0\)$|\/ 0\)$/;
+const SIDES = ["Top", "Right", "Bottom", "Left"];
+
+/** Does this element paint a box of its own, with a fill or a border? */
+function paintsBox(el) {
+  const cs = getComputedStyle(el);
+  if (!CLEAR.test(cs.backgroundColor) || cs.backgroundImage !== "none")
+    return true;
+  return SIDES.some(
+    (side) =>
+      parseFloat(cs[`border${side}Width`]) > 0 &&
+      cs[`border${side}Style`] !== "none" &&
+      !CLEAR.test(cs[`border${side}Color`]),
+  );
+}
+
+/**
+ * Every box the field must keep out from under, in px from `origin`: each line
+ * of text, each picture and control, and each element with a fill or a border.
+ */
+function contentRects(root, field, origin) {
   const rects = [];
   const push = (r) => {
-    if (r.width < 2 || r.height < 2) return;
+    if (r.width < 2 && r.height < 2) return;
     rects.push({
       l: r.left - origin.left,
       t: r.top - origin.top,
@@ -61,20 +94,82 @@ function contentRects(root, skip, origin) {
       b: r.bottom - origin.top,
     });
   };
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (!n.nodeValue.trim()) continue;
-    const el = n.parentElement;
-    if (!el || skip.contains(el) || el.closest("[aria-hidden='true']")) continue;
-    range.selectNodeContents(n);
-    for (const r of range.getClientRects()) push(r);
-  }
-  for (const el of root.querySelectorAll(SOLID)) {
-    if (skip.contains(el) || el.closest("[aria-hidden='true']")) continue;
-    push(el.getBoundingClientRect());
+  const visit = (el) => {
+    // Hidden text for screen readers has a box but nothing to see.
+    if (el === field || el.classList.contains("sr-only")) return;
+    if (el.matches(SOLID) || paintsBox(el)) {
+      const r = el.getBoundingClientRect();
+      push(r);
+      // A drawing is one box. Its shapes do not need a visit each.
+      if (el.tagName === "svg") return;
+    }
+    for (const n of el.childNodes) {
+      if (n.nodeType === Node.ELEMENT_NODE) visit(n);
+      else if (n.nodeType === Node.TEXT_NODE && n.nodeValue.trim()) {
+        range.selectNodeContents(n);
+        for (const r of range.getClientRects()) push(r);
+      }
+    }
+  };
+  for (const el of root.children) visit(el);
+
+  // Two things are pinned to the window and not to the page. The header covers
+  // the top of the page before any scroll. The section rail passes over the
+  // whole height as the page scrolls, so its column stays clear all the way.
+  for (const el of document.querySelectorAll("[data-ascii-pinned]")) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const column = el.dataset.asciiPinned === "column";
+    const l = r.left - origin.left;
+    const top = r.top - origin.top - window.scrollY;
+    if (!column && top + r.height < 0) continue;
+    rects.push({
+      l,
+      r: l + r.width,
+      t: column ? 0 : top,
+      b: column ? origin.height : top + r.height,
+    });
   }
   return rects;
+}
+
+/**
+ * The size of the largest connected run of open cells. Pockets too small to turn
+ * round in are filled, so no snake starts there and no apple is out of reach.
+ */
+function closePockets(cells, cols, rows) {
+  const seen = Uint8Array.from(cells);
+  const queue = new Int32Array(cells.length);
+  let best = 0;
+  for (let k = 0; k < seen.length; k += 1) {
+    if (seen[k]) continue;
+    let head = 0;
+    let tail = 1;
+    queue[0] = k;
+    seen[k] = 1;
+    while (head < tail) {
+      const c = queue[head];
+      head += 1;
+      const x = c % cols;
+      const next = [
+        x > 0 ? c - 1 : -1,
+        x < cols - 1 ? c + 1 : -1,
+        c - cols,
+        c < cols * (rows - 1) ? c + cols : -1,
+      ];
+      for (const n of next) {
+        if (n < 0 || seen[n]) continue;
+        seen[n] = 1;
+        queue[tail] = n;
+        tail += 1;
+      }
+    }
+    if (tail < MIN_POCKET)
+      for (let i = 0; i < tail; i += 1) cells[queue[i]] = 1;
+    best = Math.max(best, tail);
+  }
+  return best;
 }
 
 export default function AsciiSkin({
@@ -85,7 +180,6 @@ export default function AsciiSkin({
   accent,
   snakes = 3,
   snakeOpacity = 0.55,
-  frameOpacity,
   cell = 11,
   gameCell = 21,
   tone = "light",
@@ -101,7 +195,7 @@ export default function AsciiSkin({
   // What the game is painted with. Read at draw time, so a page can recolour
   // the snakes without restarting the game.
   const look = useRef({});
-  look.current = { colours, accentColour, snakeOpacity, frameOpacity, color };
+  look.current = { colours, accentColour, snakeOpacity };
 
   useEffect(() => {
     const box = host.current;
@@ -129,6 +223,9 @@ export default function AsciiSkin({
     let world = null;
     let crowded = false; // too much content to play around
     let rects = [];
+    let signature = ""; // the last layout read, so an unchanged one costs no drawing
+    let flash = null; // the snake that was just turned: { index, colour }
+    let flashTimer = 0;
 
     let visible = true;
     let raf = 0;
@@ -138,11 +235,12 @@ export default function AsciiSkin({
     const drawSkin = () => {
       const clear = new Uint8Array(sCols * sRows);
       for (const q of rects) {
-        const x0 = Math.max(0, Math.floor((q.l - SKIN_AIR) / skinW));
-        const x1 = Math.min(sCols - 1, Math.floor((q.r + SKIN_AIR) / skinW));
-        const y0 = Math.max(0, Math.floor((q.t - SKIN_AIR) / cell));
-        const y1 = Math.min(sRows - 1, Math.floor((q.b + SKIN_AIR) / cell));
-        for (let y = y0; y <= y1; y += 1) clear.fill(1, y * sCols + x0, y * sCols + x1 + 1);
+        const x0 = Math.max(0, Math.floor((q.l - blockW) / skinW));
+        const x1 = Math.min(sCols - 1, Math.floor((q.r + blockW) / skinW));
+        const y0 = Math.max(0, Math.floor((q.t - gameCell) / cell));
+        const y1 = Math.min(sRows - 1, Math.floor((q.b + gameCell) / cell));
+        for (let y = y0; y <= y1; y += 1)
+          clear.fill(1, y * sCols + x0, y * sCols + x1 + 1);
       }
       const out = [];
       const top = RAMP.length - 1;
@@ -171,7 +269,7 @@ export default function AsciiSkin({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (!world || crowded) return;
-      const { colours, accentColour, snakeOpacity, frameOpacity, color } = look.current;
+      const { colours, accentColour, snakeOpacity } = look.current;
       const layers = renderLayers(world);
       const charW = blockW / 2;
       ctx.font = gameFont;
@@ -187,11 +285,30 @@ export default function AsciiSkin({
           }
         }
       };
-      layers.bodies.forEach((rows, i) => paint(rows, colours[i % colours.length]));
+      layers.bodies.forEach((rows, i) =>
+        paint(rows, colours[i % colours.length]),
+      );
       paint(layers.accent, accentColour);
-      if (frameOpacity) {
-        ctx.globalAlpha = frameOpacity;
-        paint(layers.frame, color);
+      // A snake that was just turned shows its colour at full strength.
+      if (flash) {
+        ctx.globalAlpha = 1;
+        const { index, colour } = flash;
+        paint(layers.bodies[index], colour);
+        const head = world.snakes[index].body[0];
+        if (head) {
+          ctx.clearRect(
+            (head.x + 1) * blockW,
+            (head.y + 1) * gameCell,
+            blockW,
+            gameCell,
+          );
+          ctx.fillStyle = colour;
+          ctx.fillText(
+            layers.accent[head.y + 1].slice((head.x + 1) * 2, (head.x + 2) * 2),
+            (head.x + 1) * blockW,
+            (head.y + 1) * gameCell,
+          );
+        }
       }
       ctx.globalAlpha = 1;
     };
@@ -199,23 +316,31 @@ export default function AsciiSkin({
     /** Find the page's content and wall it off from the snakes and the texture. */
     const placeRocks = () => {
       if (!world) return;
-      rects = contentRects(page, box, box.getBoundingClientRect());
+      const origin = box.getBoundingClientRect();
+      rects = contentRects(page, box, origin);
+      const read = [origin.width, origin.height, gCols, gRows]
+        .concat(rects.flatMap((q) => [q.l, q.t, q.r, q.b]))
+        .map(Math.round)
+        .join();
+      if (read === signature) return;
+      signature = read;
       const cells = new Uint8Array(gCols * gRows);
-      let filled = 0;
       for (const q of rects) {
         // Cell (x, y) is drawn one cell in from the board's top-left corner.
-        const x0 = Math.max(0, Math.floor((q.l - SNAKE_AIR) / blockW) - 1);
-        const x1 = Math.min(gCols - 1, Math.floor((q.r + SNAKE_AIR) / blockW) - 1);
-        const y0 = Math.max(0, Math.floor((q.t - SNAKE_AIR) / gameCell) - 1);
-        const y1 = Math.min(gRows - 1, Math.floor((q.b + SNAKE_AIR) / gameCell) - 1);
+        const x0 = Math.max(0, Math.floor((q.l - blockW) / blockW) - 1);
+        const x1 = Math.min(gCols - 1, Math.floor((q.r + blockW) / blockW) - 1);
+        const y0 = Math.max(0, Math.floor((q.t - gameCell) / gameCell) - 1);
+        const y1 = Math.min(
+          gRows - 1,
+          Math.floor((q.b + gameCell) / gameCell) - 1,
+        );
         for (let y = y0; y <= y1; y += 1) {
           for (let x = x0; x <= x1; x += 1) {
-            if (!cells[y * gCols + x]) filled += 1;
             cells[y * gCols + x] = 1;
           }
         }
       }
-      crowded = filled / cells.length > MAX_ROCK_SHARE;
+      crowded = closePockets(cells, gCols, gRows) < MIN_OPEN;
       setRocks(world, cells);
       // A snake caught under content that has just moved starts again elsewhere.
       for (const s of world.snakes) {
@@ -233,8 +358,14 @@ export default function AsciiSkin({
       const r = box.getBoundingClientRect();
       skinW = charWidth(skinEl);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(r.width * dpr);
-      canvas.height = Math.round(r.height * dpr);
+      // Setting a canvas's size wipes it, so only do it when the size is new.
+      const cw = Math.round(r.width * dpr);
+      const ch = Math.round(r.height * dpr);
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+        signature = "";
+      }
       ctx.font = gameFont;
       blockW = 2 * ctx.measureText("0").width;
       sCols = Math.max(12, Math.ceil(r.width / skinW));
@@ -252,6 +383,7 @@ export default function AsciiSkin({
           seed,
           stepsPerSecond: STEP_HZ,
         });
+        signature = "";
         placeRocks();
         for (let i = 0; i < SETTLE_STEPS; i += 1) tick(world);
         drawGame();
@@ -279,20 +411,33 @@ export default function AsciiSkin({
     // Content moves after the first paint (fonts, images) and when the reader
     // opens a tab or picks an option. Re-read it then, not on a timer.
     let pending = 0;
-    const later = (ms = 120) => {
+    let measuredAt = performance.now();
+    const again = () => {
       clearTimeout(pending);
-      pending = setTimeout(measure, ms);
+      pending = 0;
+      measure();
+      measuredAt = performance.now();
     };
-    const settle = [400, 1500, 4000].map((ms) => setTimeout(measure, ms));
-    document.fonts?.ready.then(() => later(50));
+    // The first change is read at once, before the browser paints it, so a
+    // snake never shows under content that has just moved. A run of changes is
+    // read at most once per REMEASURE_MS, and once more when it ends.
+    const changed = () => {
+      if (performance.now() - measuredAt > REMEASURE_MS) again();
+      else if (!pending) pending = setTimeout(again, REMEASURE_MS);
+    };
+    const later = () => {
+      if (!pending) pending = setTimeout(again, REMEASURE_MS);
+    };
+    const settle = [400, 1500, 4000].map((ms) => setTimeout(again, ms));
+    document.fonts?.ready.then(later);
     window.addEventListener("load", later);
-    const ro = new ResizeObserver(() => later(80));
+    const ro = new ResizeObserver(changed);
     ro.observe(box);
 
     // Content can also change with no resize and no tap: a tab picked with the
     // keyboard, a message that appears. Changes inside the field are its own.
     const content = new MutationObserver((records) => {
-      if (records.some((m) => !box.contains(m.target))) later(150);
+      if (records.some((m) => !box.contains(m.target))) changed();
     });
     content.observe(page, {
       childList: true,
@@ -300,22 +445,83 @@ export default function AsciiSkin({
       characterData: true,
     });
 
-    // A tap or click on empty page drops an apple in the cell under the
-    // pointer. It listens for click, because a touch that starts a scroll also
-    // fires pointerdown. Taps on links, buttons and fields are left alone, and they may
-    // change the layout, so the content is read again after them.
+    const root = document.documentElement;
+    const still = () => reduced || root.dataset.motion === "off";
+
+    /** The game cell under a pointer event. */
+    const cellAt = (e) => {
+      const r = box.getBoundingClientRect();
+      return {
+        x: Math.floor((e.clientX - r.left) / blockW) - 1,
+        y: Math.floor((e.clientY - r.top) / gameCell) - 1,
+      };
+    };
+
+    const turn = (index) => {
+      if (!reverseSnake(world, index)) return;
+      clearTimeout(flashTimer);
+      if (!still()) {
+        const { colours } = look.current;
+        flash = { index, colour: colours[index % colours.length] };
+        flashTimer = setTimeout(() => {
+          flash = null;
+          drawGame();
+        }, FLASH_MS);
+      }
+      drawGame();
+    };
+
+    // The field itself takes no pointer events, so it listens on the section it
+    // sits in. It listens for click, because a touch that starts a scroll also
+    // fires pointerdown. Taps on links, buttons and fields are left alone, and
+    // they may change the layout, so the content is read again after them.
     const onTap = (e) => {
-      if (e.target.closest("a,button,input,label,summary,select,textarea,[role='tab']")) {
-        later(300);
+      if (e.target.closest(INTERACTIVE)) {
+        later();
         return;
       }
       if (!world || crowded) return;
-      const r = box.getBoundingClientRect();
-      const x = Math.floor((e.clientX - r.left) / blockW) - 1;
-      const y = Math.floor((e.clientY - r.top) / gameCell) - 1;
-      if (feed(world, x, y)) drawGame();
+      const { x, y } = cellAt(e);
+      const hit = snakeAt(world, x, y);
+      if (hit !== -1) turn(hit);
+      else if (feed(world, x, y)) drawGame();
     };
     page.addEventListener("click", onTap);
+
+    // A mouse near a snake nudges it aside. A finger does not hover.
+    const onMove = (e) => {
+      if (!world || e.pointerType !== "mouse") return;
+      setPointer(world, still() ? null : cellAt(e));
+    };
+    const onLeave = () => world && setPointer(world, null);
+    page.addEventListener("pointermove", onMove, { passive: true });
+    page.addEventListener("pointerleave", onLeave);
+
+    // For tests only: ?debug-snakes lists each field's live state on window.
+    const debug = window.location.search.includes("debug-snakes")
+      ? {
+          box,
+          read: () => ({
+            crowded,
+            blockW,
+            gameCell,
+            skinW,
+            skinCell: cell,
+            skin: skinEl.textContent,
+            cols: gCols,
+            rows: gRows,
+            snakes: world.snakes.map((s) => ({
+              alive: s.alive,
+              dir: s.dir,
+              body: s.alive ? s.body.map((p) => ({ ...p })) : [],
+            })),
+            apples: [...world.apples.values()],
+            sparkles: world.sparkles.map(({ x, y }) => ({ x, y })),
+            crashes: world.lastDeaths.map(({ x, y }) => ({ x, y })),
+          }),
+        }
+      : null;
+    if (debug) (window.__snakeFields ??= new Set()).add(debug);
 
     // Offscreen fields cost nothing.
     const io = new IntersectionObserver(
@@ -327,11 +533,8 @@ export default function AsciiSkin({
     );
     io.observe(box);
 
-    const root = document.documentElement;
-    const motionOff = () => root.dataset.motion === "off";
-
     const start = () => {
-      if (raf || reduced || motionOff()) return;
+      if (raf || still()) return;
       last = 0;
       raf = requestAnimationFrame(loop);
     };
@@ -341,7 +544,7 @@ export default function AsciiSkin({
     };
 
     // The viewer can switch all motion off; honour it live.
-    const mo = new MutationObserver(() => (motionOff() ? stop() : start()));
+    const mo = new MutationObserver(() => (still() ? stop() : start()));
     mo.observe(root, { attributes: true, attributeFilter: ["data-motion"] });
 
     start();
@@ -349,9 +552,13 @@ export default function AsciiSkin({
     return () => {
       stop();
       clearTimeout(pending);
+      clearTimeout(flashTimer);
+      if (debug) window.__snakeFields.delete(debug);
       settle.forEach(clearTimeout);
       window.removeEventListener("load", later);
       page.removeEventListener("click", onTap);
+      page.removeEventListener("pointermove", onMove);
+      page.removeEventListener("pointerleave", onLeave);
       content.disconnect();
       ro.disconnect();
       io.disconnect();
@@ -377,7 +584,12 @@ export default function AsciiSkin({
       <pre ref={skinRef} style={{ ...skinStyle, color, opacity }} />
       <canvas
         ref={gameRef}
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+        }}
       />
     </div>
   );

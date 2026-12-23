@@ -43,14 +43,17 @@ export default function Header({ links = DEFAULT_LINKS, sub, right = null }) {
   }, [open]);
 
   const linkClass = (active) =>
-    `inline-flex min-h-11 min-w-11 items-center justify-center text-sm no-underline transition-colors duration-200 ${active ? "font-medium text-strong" : "text-muted hover:text-strong"}`;
+    `btn hover:bg-well ${active ? "text-strong" : "text-muted hover:text-strong"}`;
 
   return (
-    <header className="no-print fixed inset-x-0 top-0 z-50 border-b border-rule bg-canvas">
+    <header
+      data-ascii-pinned="top"
+      className="no-print fixed inset-x-0 top-0 z-50 border-b border-rule bg-canvas"
+    >
       <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-6">
         <Logo sub={sub} />
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -63,7 +66,7 @@ export default function Header({ links = DEFAULT_LINKS, sub, right = null }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-3">
+        <div className="flex items-center gap-3">
           {right}
           <MotionToggle />
           <button
@@ -72,14 +75,10 @@ export default function Header({ links = DEFAULT_LINKS, sub, right = null }) {
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-control text-strong hover:bg-well md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="btn btn-sm btn-round text-strong hover:bg-well md:hidden"
           >
-            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-            {open ? (
-              <X size={20} aria-hidden="true" />
-            ) : (
-              <Menu size={20} aria-hidden="true" />
-            )}
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
       </div>

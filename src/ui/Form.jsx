@@ -6,7 +6,7 @@ import { cx, describedBy } from "./logic.js";
 // error has words, and a required field says so in text.
 
 const CONTROL =
-  "w-full rounded-field border px-3.5 py-2.5 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:ring-3 disabled:cursor-not-allowed disabled:opacity-50";
+  "w-full rounded-field border min-h-12 px-3.5 py-2.5 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:ring-3 disabled:cursor-not-allowed disabled:opacity-50";
 
 // The surface the control sits on. "night" is the dark section, where the
 // default ink border and focus ring cannot be seen.
@@ -50,10 +50,7 @@ export function Field({
   return (
     <div className={cx("space-y-2", className)}>
       <div className="flex items-baseline justify-between gap-4">
-        <label
-          htmlFor={id}
-          className={cx("text-sm font-medium", t.label)}
-        >
+        <label htmlFor={id} className={cx("text-sm font-medium", t.label)}>
           {label}
           {required && (
             <span className={cx("ml-1", t.required)} aria-hidden="true">
@@ -129,24 +126,26 @@ export function ToggleChip({
   swatch,
   children,
   className = "",
+  ...rest
 }) {
   return (
     <button
       type="button"
+      {...rest}
       aria-pressed={selected}
       onClick={onSelect}
       className={cx(
-        "btn inline-flex items-center rounded-control border text-sm",
+        "btn btn-sm",
         selected
-          ? "border-strong bg-strong font-medium text-canvas"
-          : "border-rule-strong bg-canvas text-muted hover:border-strong hover:text-strong",
+          ? "border-strong bg-strong text-canvas"
+          : "border-rule-strong bg-canvas text-body hover:border-strong hover:bg-well hover:text-strong",
         className,
       )}
     >
       {swatch && (
         <span
           aria-hidden="true"
-          className="btn-icon rounded-full border border-rule"
+          className="btn-icon rounded-full border border-canvas/40"
           style={{ backgroundColor: swatch }}
         />
       )}

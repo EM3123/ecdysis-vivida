@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { EyeOff, Hand, PhoneOff } from "lucide-react";
+import BandStack from "./BandStack.jsx";
 import ContentsMenu from "./ContentsMenu.jsx";
 import DotGrid from "./DotGrid.jsx";
 import Footer from "./Footer.jsx";
@@ -14,6 +15,7 @@ import { ScaleRule } from "./SnakeSkin.jsx";
 import { SECTIONS } from "./sections.js";
 import { renderAlt, SPECIES } from "./species.js";
 import { NOTES } from "./notes.js";
+import { useDesign } from "./useDesign.js";
 import { useActiveSection } from "./useActiveSection.js";
 import { VIEWPORT, item, reveal, stagger } from "./motion.js";
 import Callout from "../ui/Callout.jsx";
@@ -47,10 +49,10 @@ const Reveal = ({ children, variants = reveal, className = "" }) => (
 const Ref = ({ n }) => (
   <a
     href={`#note-${n}`}
-    className="ml-0.5 align-super font-mono text-[0.68em] text-mark no-underline hover:underline"
+    className="ml-0.5 align-super font-mono text-[0.68em] text-mark no-underline"
     aria-label={`Note ${n}`}
   >
-    [{n}]
+    <span className="link link-bare">[{n}]</span>
   </a>
 );
 
@@ -95,8 +97,7 @@ const MECHANISMS = [
       "Apps and trackers need a charged device on the person who is lost. Small children and people with dementia often don't have one, and a tracker with a dead battery can't send a location.",
     consequence:
       "Trackers work best for people who carry and charge them reliably. The people most likely to wander often don't do that.",
-    implication:
-      "We put the information on a band that has no battery.",
+    implication: "We put the information on a band that has no battery.",
   },
 ];
 
@@ -138,11 +139,10 @@ const TABS = MECHANISMS.map((m) => ({
 
 export default function VividaEducational() {
   const [activeTab, setActiveTab] = useState("sensory");
-  const [colorway, setColorway] = useState(SPECIES[0].key);
+  const { picked: species, shown, theme, pick, choice, group } = useDesign();
+  const [chosen, setChosen] = useState(false);
   const heroRef = useRef(null);
   const activeSection = useActiveSection(SECTION_IDS);
-  const species = SPECIES.find((s) => s.key === colorway) ?? SPECIES[0];
-
 
   const jumpTo = (id) => {
     const el = document.getElementById(id);
@@ -156,7 +156,10 @@ export default function VividaEducational() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
+    <div
+      className="flex min-h-screen flex-col bg-canvas"
+      style={chosen ? theme : undefined}
+    >
       <ScrollProgress />
       <SectionRail active={activeSection} onJump={jumpTo} />
       <Header
@@ -361,19 +364,19 @@ export default function VividaEducational() {
                   {m.ref && <Ref n={m.ref} />}
                 </Lead>
                 <dl className="grid gap-x-8 gap-y-6 md:grid-cols-3">
-                  <div className="space-y-2 border-t border-rule-strong pt-4">
+                  <div className="spec-row space-y-2">
                     <Label as="dt">Why it happens</Label>
                     <Body as="dd" size="sm">
                       {m.mechanism}
                     </Body>
                   </div>
-                  <div className="space-y-2 border-t border-rule-strong pt-4">
+                  <div className="spec-row space-y-2">
                     <Label as="dt">What it leads to</Label>
                     <Body as="dd" size="sm">
                       {m.consequence}
                     </Body>
                   </div>
-                  <div className="space-y-2 border-t border-rule-strong pt-4">
+                  <div className="spec-row space-y-2">
                     <Label as="dt">What we&rsquo;re doing</Label>
                     <Body as="dd" size="sm" tone="strong">
                       {m.implication}
@@ -415,36 +418,28 @@ export default function VividaEducational() {
             lead="There are five designs, and the wearer picks one."
           />
           <div className="grid items-center gap-12 md:grid-cols-[auto_1fr]">
-            <motion.figure
-              key={species.key}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.2 }}
-              className="mx-auto w-64 space-y-3 md:w-80"
-            >
-              <img
-                src={species.image}
-                width={900}
-                height={900}
-                loading="lazy"
-                alt={renderAlt(species)}
-                className="block h-auto w-full"
-              />
+            <figure className="mx-auto w-64 space-y-3 md:w-80">
+              <BandStack shown={shown} loading="lazy" />
               <Label as="figcaption" className="text-center">
                 Computer render
               </Label>
-            </motion.figure>
+            </figure>
             <div className="space-y-6">
               <div
                 role="group"
                 aria-label="Choose a design"
-                className="flex flex-wrap gap-3"
+                className="btn-row"
+                {...group}
               >
                 {SPECIES.map((s) => (
                   <ToggleChip
                     key={s.key}
-                    selected={s.key === colorway}
-                    onSelect={() => setColorway(s.key)}
+                    selected={s.key === species.key}
+                    onSelect={() => {
+                      pick(s);
+                      setChosen(true);
+                    }}
+                    {...choice(s)}
                     swatch={s.ring}
                   >
                     {s.name}
@@ -453,10 +448,10 @@ export default function VividaEducational() {
               </div>
               <div className="space-y-2">
                 <Display as="h3" size="s">
-                  {species.name}
+                  {shown.name}
                 </Display>
-                <Body size="sm" tone="muted" className="max-w-sm">
-                  {species.note}
+                <Body size="sm" tone="muted" className="min-h-[6.5em] max-w-sm">
+                  {shown.note}
                 </Body>
               </div>
             </div>
@@ -488,7 +483,7 @@ export default function VividaEducational() {
               <motion.li
                 key={s.n}
                 variants={item}
-                className="space-y-2 border-t border-rule-strong pt-4"
+                className="spec-row space-y-2"
               >
                 <span className="block font-mono text-sm text-accent">
                   {s.n}
@@ -499,7 +494,7 @@ export default function VividaEducational() {
             ))}
           </motion.ol>
           <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
-            <div className="space-y-2 border-t border-rule-strong pt-4">
+            <div className="spec-row space-y-2">
               <Label as="dt">NFC tag</Label>
               <Body as="dd" size="sm">
                 The tag has no battery. A phone held close powers it, and it
@@ -508,7 +503,7 @@ export default function VividaEducational() {
                 <Ref n={10} />
               </Body>
             </div>
-            <div className="space-y-2 border-t border-rule-strong pt-4">
+            <div className="spec-row space-y-2">
               <Label as="dt">QR code</Label>
               <Body as="dd" size="sm">
                 The code is printed on the outside of the band and kept large. A
@@ -534,16 +529,19 @@ export default function VividaEducational() {
           >
             {FALSIFIERS.map((text, i) => (
               <motion.li key={text} variants={item} className="flex gap-5">
-                <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-accent" />
+                <span
+                  aria-hidden="true"
+                  className="mt-2.5 h-px w-4 shrink-0 bg-accent"
+                />
                 <Body size="sm">{text}</Body>
               </motion.li>
             ))}
           </motion.ol>
           <Callout tone="mark" title="What we haven&rsquo;t confirmed">
             The wandering and dementia figures are published research. Our claim
-            that people take IDs off because of comfort and stigma rests on
-            30+ student interviews and a caregiver survey that closed on December 18.
-            We&rsquo;re still reviewing the results, so the claim is marked
+            that people take IDs off because of comfort and stigma rests on 30+
+            student interviews and a caregiver survey that closed on December
+            18. We&rsquo;re still reviewing the results, so the claim is marked
             pending in the notes until we&rsquo;ve checked them.
           </Callout>
         </Section>
@@ -555,12 +553,12 @@ export default function VividaEducational() {
             title="Sources for each claim"
           />
           <SourceTools />
-          <ol className="max-w-reading divide-y divide-rule border-y border-rule">
+          <ol className="max-w-reading border-b border-rule [--row-rule:var(--color-rule)]">
             {NOTES.map((note) => (
               <li
                 key={note.id}
                 id={`note-${note.id}`}
-                className="grid scroll-mt-28 grid-cols-[2.5rem_1fr] gap-3 py-5"
+                className="spec-row grid scroll-mt-28 grid-cols-[2.5rem_1fr] gap-3 pb-5"
               >
                 <span className="pt-0.5 font-mono text-xs text-mark">
                   [{note.id}]

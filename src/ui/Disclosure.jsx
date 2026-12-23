@@ -22,7 +22,7 @@ export default function Disclosure({
         <ChevronDown
           size={18}
           aria-hidden="true"
-          className="mt-1 shrink-0 text-muted transition-transform duration-300 ease-standard group-open:rotate-180"
+          className="mt-1 shrink-0 text-muted transition-transform duration-200 ease-standard group-open:rotate-180"
         />
       </summary>
       <div className="max-w-reading pb-6 text-sm leading-relaxed text-body">

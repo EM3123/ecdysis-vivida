@@ -38,16 +38,12 @@ export default function MotionToggle() {
       type="button"
       onClick={toggle}
       aria-pressed={!on}
-      title={on ? "Pause background motion" : "Resume background motion"}
-      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-control font-mono text-label text-muted transition-colors duration-150 hover:text-strong"
+      aria-label={on ? "Pause background motion" : "Play background motion"}
+      title={on ? "Pause background motion" : "Play background motion"}
+      className="btn btn-sm btn-round-phone text-muted hover:bg-well hover:text-strong"
     >
-      {on ? <Pause size={13} /> : <Play size={13} />}
-      <span className="sr-only">
-        {on ? "Pause background motion" : "Resume background motion"}
-      </span>
-      <span aria-hidden="true" className="hidden sm:inline">
-        {on ? "Pause" : "Play"}
-      </span>
+      {on ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+      <span>{on ? "Pause" : "Play"}</span>
     </button>
   );
 }

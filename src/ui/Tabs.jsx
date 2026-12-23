@@ -33,10 +33,7 @@ export function Tabs({
       role="tablist"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className={cx(
-        "-mx-1 flex flex-wrap gap-1 overflow-x-auto border-b border-rule",
-        className,
-      )}
+      className={cx("btn-row", className)}
     >
       {items.map((item, i) => {
         const selected = i === index;
@@ -56,20 +53,14 @@ export function Tabs({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(item.id)}
             className={cx(
-              "relative -mb-px inline-flex min-h-11 shrink-0 items-center gap-2 px-4 text-sm transition-colors duration-200",
+              "btn",
               selected
-                ? "font-medium text-strong"
-                : "text-muted hover:text-strong",
+                ? "border-strong bg-strong text-canvas"
+                : "border-rule-strong bg-canvas text-body hover:border-strong hover:bg-well hover:text-strong",
             )}
           >
-            {Icon && <Icon size={15} aria-hidden="true" />}
-            {item.label}
-            {selected && (
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent-fill"
-              />
-            )}
+            {Icon && <Icon aria-hidden="true" />}
+            <span>{item.label}</span>
           </button>
         );
       })}

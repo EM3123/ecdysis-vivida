@@ -28,6 +28,10 @@ const DY = [-1, 0, 1, 0];
 const OPPOSITE = [2, 3, 0, 1];
 const APPLE_SEARCH = 80; // give up looking for food beyond this many steps
 const ROOM_CAP = 60; // how much open space is worth counting
+const TURN_HOLD = 5; // steps a snake keeps its new heading after it is turned round
+const TURN_PULL = 60; // how strongly it does, against a nearby apple's pull
+const POINTER_REACH = 4; // cells: nearer than this costs score, so snakes stay about 3 away
+const POINTER_PUSH = 6; // score lost per cell inside that reach
 
 // Head glyph per heading, two characters wide. The eyes face the direction.
 const HEAD = ["^^", "@>", "vv", "<@"];
@@ -61,7 +65,8 @@ const inside = (w, x, y) =>
 
 /** Replace the rocks. `cells` is a Uint8Array of cols * rows, 1 where blocked. */
 export function setRocks(world, cells) {
-  world.rocks = cells && cells.length === world.cols * world.rows ? cells : null;
+  world.rocks =
+    cells && cells.length === world.cols * world.rows ? cells : null;
   if (!world.rocks) return;
   const clear = (p) => !world.rocks[p.y * world.cols + p.x];
   world.sparkles = world.sparkles.filter(clear);
@@ -76,6 +81,51 @@ export function feed(world, x, y) {
   if (!inside(world, x, y)) return false;
   world.apples.set(y * world.cols + x, { x, y });
   return true;
+}
+
+/**
+ * The living snake at or next to a cell, or -1. The cell itself wins over its
+ * neighbours, because a fingertip covers more than one cell.
+ */
+export function snakeAt(world, x, y) {
+  let near = -1;
+  for (let i = 0; i < world.snakes.length; i += 1) {
+    const s = world.snakes[i];
+    if (!s.alive) continue;
+    for (const p of s.body) {
+      const d = Math.max(Math.abs(p.x - x), Math.abs(p.y - y));
+      if (d === 0) return i;
+      if (d === 1 && near === -1) near = i;
+    }
+  }
+  return near;
+}
+
+/**
+ * Turn a snake round: its tail becomes its head, and it leaves the way it came.
+ * No cell changes hands, so a turn can never cause a crash by itself. Returns
+ * true if the snake turned.
+ */
+export function reverseSnake(world, index) {
+  const s = world.snakes[index];
+  if (!s || !s.alive || s.body.length === 0) return false;
+  s.body = s.body.slice().reverse();
+  if (s.body.length === 1) {
+    s.dir = OPPOSITE[s.dir];
+  } else {
+    // The new heading points from the second segment to the new head.
+    const [head, neck] = s.body;
+    s.dir = DX.findIndex(
+      (dx, d) => dx === head.x - neck.x && DY[d] === head.y - neck.y,
+    );
+  }
+  s.hold = TURN_HOLD;
+  return true;
+}
+
+/** Where the reader's pointer is, in cells, or null when it is away. */
+export function setPointer(world, point) {
+  world.pointer = point;
 }
 
 export function createWorld({
@@ -117,6 +167,7 @@ export function createWorld({
       wall: 0,
     },
     lastDeaths: [],
+    pointer: null,
     // Reused across every search. `stamp` marks visited cells with the current
     // generation, so nothing needs clearing between searches.
     scratch: {
@@ -135,6 +186,7 @@ export function createWorld({
       alive: false,
       respawnIn: 0,
       eatenBy: 0,
+      hold: 0,
     });
     spawnSnake(world, world.snakes[i]);
   }
@@ -204,6 +256,7 @@ function spawnSnake(world, s) {
       s.dir = dir;
       s.body = body;
       s.alive = true;
+      s.hold = 0;
       return true;
     }
   }
@@ -343,12 +396,26 @@ function decide(world, s, owner, appleMask, reckless) {
       }
     }
 
+    // Shy of the pointer: the closer a step lands to it, the worse it scores.
+    // It only tips the choice, so a snake with one way out still takes it.
+    let shy = 0;
+    if (world.pointer) {
+      const away = Math.hypot(nx - world.pointer.x, ny - world.pointer.y);
+      shy = Math.max(0, POINTER_REACH - away) * POINTER_PUSH;
+    }
+
+    // A snake that was just turned round keeps going that way for a few steps,
+    // unless it leads somewhere too small to fit in.
+    const held = s.hold > 0 && d === s.dir && room > s.body.length;
+
     // Close to food, lots of room, clear of rival heads, plus a little noise so
     // the field never looks like a sorting algorithm.
     const score =
       -toApple +
       Math.min(room, ROOM_CAP) * 0.25 -
-      headNear +
+      headNear -
+      shy +
+      (held ? TURN_PULL : 0) +
       world.rng() * 0.8 +
       (d === s.dir ? 0.3 : 0);
 
@@ -383,6 +450,7 @@ export function tick(world) {
     const reckless = world.rng() < recklessP;
     const d = decide(world, s, owner, appleMask, reckless);
     s.dir = d;
+    if (s.hold > 0) s.hold -= 1;
     const head = s.body[0];
     const nh = { x: head.x + DX[d], y: head.y + DY[d] };
     const wall = !inside(world, nh.x, nh.y);
@@ -459,7 +527,7 @@ export function tick(world) {
       y: at.y,
     });
     p.s.body.forEach((c, i) => {
-      if (i % 2 === 0)
+      if (i % 2 === 0 && inside(world, c.x, c.y))
         world.apples.set(key(world, c.x, c.y), { x: c.x, y: c.y });
     });
     p.s.alive = false;
