@@ -605,7 +605,6 @@ function gridsFor(world) {
   }
 
   for (const a of world.apples.values()) accent[a.y + 1][a.x + 1] = APPLE;
-  for (const sp of world.sparkles) accent[sp.y + 1][sp.x + 1] = ` ${sp.ch}`;
 
   for (const s of world.snakes) {
     if (!s.alive) continue;
@@ -617,6 +616,14 @@ function gridsFor(world) {
       else if (i === s.body.length - 1) g[y][x] = TAIL;
       else g[y][x] = i % 2 === 1 ? SCALE_A : SCALE_B;
     });
+  }
+
+  // A sparkle gives way to anything else in its cell, so none sits on a snake.
+  for (const sp of world.sparkles) {
+    const x = sp.x + 1;
+    const y = sp.y + 1;
+    if (accent[y][x] || bodies.some((g) => g[y][x])) continue;
+    accent[y][x] = ` ${sp.ch}`;
   }
 
   for (const d of world.lastDeaths) accent[d.y + 1][d.x + 1] = CRASH;

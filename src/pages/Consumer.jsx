@@ -183,11 +183,12 @@ export default function Consumer() {
               {shown.note}
             </Body>
           </div>
-          {/* The renders have a paper background. Multiply drops it into the panel. */}
+          {/* The renders have a paper background. Brightened to white and
+              multiplied, it drops into the panel. */}
           <BandStack
             shown={shown}
             loading="lazy"
-            className="mx-auto w-full max-w-72 mix-blend-multiply"
+            className="mx-auto w-full max-w-72 mix-blend-multiply brightness-[1.03]"
           />
         </Section>
 
@@ -359,11 +360,11 @@ export default function Consumer() {
 
           <div className="space-y-3">
             {reserveLive ? (
-              <Button as="a" href={reserveHref} variant="accent" size="lg">
+              <Button as="a" href={reserveHref} variant="accent">
                 Reserve {species.name} for ${RESERVATION.depositUsd}
               </Button>
             ) : (
-              <Button variant="primary" size="lg" disabled>
+              <Button variant="primary" disabled>
                 Reservations aren&rsquo;t open yet
               </Button>
             )}
@@ -418,7 +419,7 @@ export default function Consumer() {
             ) : (
               <form
                 onSubmit={submit}
-                className="mx-auto flex max-w-md flex-col gap-3 text-left sm:flex-row sm:items-end"
+                className="mx-auto flex max-w-md flex-col gap-3 text-left sm:flex-row"
               >
                 <div className="flex-1">
                   <Field
@@ -444,6 +445,7 @@ export default function Consumer() {
                   type="submit"
                   variant="onNight"
                   size="lg"
+                  className="sm:mt-7"
                   disabled={!live}
                   loading={state === "sending"}
                 >

@@ -62,7 +62,7 @@ export default function Landing() {
 
             <dl
               aria-label="Design targets"
-              className="grid max-w-md grid-cols-4 gap-x-4 border-b border-rule pb-3 [--row-rule:var(--color-rule)]"
+              className="grid max-w-md grid-cols-4 gap-x-4 [--row-rule:var(--color-rule)]"
             >
               {SPECS.map(([k, v]) => (
                 <div key={k} className="spec-row [padding-top:0.75rem]">
@@ -76,7 +76,7 @@ export default function Landing() {
             </p>
 
             <div className="flex flex-wrap items-center gap-5">
-              <Button as={Link} to="/consumer" variant="accent" size="lg">
+              <Button as={Link} to="/consumer" variant="accent">
                 See the band
               </Button>
               <Link

@@ -79,7 +79,7 @@ export default function Button({
           ? variant === "onNight"
             ? DISABLED_ON_NIGHT
             : DISABLED
-          : VARIANTS[variant],
+          : VARIANTS[variant].join(" "),
         className,
       )}
     >

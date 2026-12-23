@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   createWorld,
+  renderLayers,
   reverseSnake,
   setPointer,
   setRocks,
@@ -117,4 +118,13 @@ test("snakes keep further from the pointer than they would without it", () => {
   const without = close(null);
   const withIt = close({ x: 12, y: 8 });
   assert.ok(withIt < without / 2, `${withIt} close steps against ${without}`);
+});
+
+test("a sparkle in a snake's cell isn't drawn over it", () => {
+  const { world } = oneSnake();
+  const at = (rows, x, y) => rows[y + 1].slice((x + 1) * 2, (x + 2) * 2);
+  world.sparkles = [11, 20].map((x) => ({ x, y: 10, life: 9, ch: "+" }));
+  const { accent } = renderLayers(world);
+  assert.equal(at(accent, 11, 10), "  ");
+  assert.equal(at(accent, 20, 10), " +");
 });
