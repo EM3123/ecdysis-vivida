@@ -46,6 +46,23 @@ const INTERACTIVE =
 const LIGHT_PALETTE = ["#1c1a3a", "#2bb5a0", "#4257f5", "#ff6a4d"];
 const DARK_PALETTE = ["#ffc940", "#2bb5a0", "#ff6a4d", "#fed468"];
 
+// A page can hold eight fields. Setting them all up in one go would block the
+// main thread as the page opens, so they take turns, one per task.
+const waiting = [];
+function takeTurn(fn) {
+  waiting.push(fn);
+  if (waiting.length > 1) return;
+  const next = () => {
+    try {
+      waiting[0]();
+    } finally {
+      waiting.shift();
+      if (waiting.length) setTimeout(next, 0);
+    }
+  };
+  setTimeout(next, 0);
+}
+
 // Each mounted field gets its own seed, so no two play the same game.
 let instances = 0;
 
@@ -394,7 +411,7 @@ export default function AsciiSkin({
 
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
-      if (!visible || crowded) return;
+      if (!world || !visible || crowded) return;
       if (!last) last = now;
       stepAcc += Math.min((now - last) / 1000, 0.1);
       last = now;
@@ -406,7 +423,10 @@ export default function AsciiSkin({
       }
     };
 
-    measure();
+    let gone = false;
+    takeTurn(() => {
+      if (!gone) measure();
+    });
 
     // Content moves after the first paint (fonts, images) and when the reader
     // opens a tab or picks an option. Re-read it then, not on a timer.
@@ -501,6 +521,7 @@ export default function AsciiSkin({
     const debug = window.location.search.includes("debug-snakes")
       ? {
           box,
+          ready: () => world !== null,
           read: () => ({
             crowded,
             blockW,
@@ -550,6 +571,7 @@ export default function AsciiSkin({
     start();
 
     return () => {
+      gone = true;
       stop();
       clearTimeout(pending);
       clearTimeout(flashTimer);
