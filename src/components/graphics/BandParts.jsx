@@ -45,10 +45,51 @@ export default function BandParts({ species }) {
       viewBox="0 0 960 820"
       role="img"
       aria-label={`${renderAlt(species)} Four parts are named: the soft silicone strap, the row of size holes on the tail, the circle where a helper holds a phone, and the small hole where a caregiver's pin opens the band.`}
-      className="band-parts block h-auto w-full font-sans"
+      className="band-parts block h-auto w-full font-print"
       data-ascii-avoid
     >
-      <image href={species.image} x={0} y={140} width={960} height={600} />
+      <defs>
+        {/* The white edge that scissors leave, then the shadow under it. */}
+        <filter id="snipped" x="-5%" y="-5%" width="110%" height="115%">
+          <feMorphology
+            in="SourceAlpha"
+            operator="dilate"
+            radius="9"
+            result="edge"
+          />
+          <feFlood floodColor="#fcf9f1" />
+          <feComposite in2="edge" operator="in" result="paper" />
+          <feDropShadow
+            in="paper"
+            dx="4"
+            dy="8"
+            stdDeviation="6"
+            floodColor="#000"
+            floodOpacity="0.3"
+            result="lifted"
+          />
+          <feMerge>
+            <feMergeNode in="lifted" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <image
+        href="/images/cutouts/newsprint-back.webp"
+        x={0}
+        y={20}
+        width={960}
+        height={760}
+        preserveAspectRatio="none"
+      />
+      <image
+        href={species.image}
+        x={0}
+        y={140}
+        width={960}
+        height={600}
+        filter="url(#snipped)"
+      />
       {PARTS.map((p) => (
         <g key={p.text}>
           <path d={p.line} stroke="#fffdf8" strokeWidth={9} fill="none" />
@@ -65,7 +106,7 @@ export default function BandParts({ species }) {
             x={p.x}
             y={p.y}
             textAnchor={p.anchor ?? "start"}
-            fontWeight={500}
+            fontWeight={700}
             fill="#14122c"
           >
             {p.text}

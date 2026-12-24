@@ -21,6 +21,8 @@
   /* ---- 3. Scales: typography ------------------------------------------- */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  /* Only inside the paper cutouts, where the words look like old newsprint. */
+  --font-print: "Old Standard TT", Georgia, serif;
   --font-display: var(--font-serif);
   --font-mono:
     "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;

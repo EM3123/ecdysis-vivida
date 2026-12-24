@@ -26,8 +26,8 @@ export default function ClosureSteps() {
           <img
             src={s.src}
             alt={s.alt}
-            width={800}
-            height={528}
+            width={900}
+            height={640}
             loading="lazy"
             decoding="async"
             className="block h-auto w-full"

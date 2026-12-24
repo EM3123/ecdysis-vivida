@@ -263,7 +263,7 @@ test("every picture in a sequence says in words what it shows", async () => {
   );
   for (const steps of [FOUND_STEPS, CAREGIVER_STEPS, READ_WAYS]) {
     const out = html(createElement(PictureSteps, { steps }));
-    const labels = out.match(/<svg[^>]*role="img"[^>]*aria-label="[^"]{20,}"/g);
+    const labels = out.match(/<img[^>]*alt="[^"]{20,}"/g);
     assert.equal(labels?.length, steps.length);
   }
 });

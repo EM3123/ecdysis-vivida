@@ -1,7 +1,7 @@
 import { cx } from "../../ui/logic.js";
 import { Body } from "../../ui/Type.jsx";
 
-// A row of scenes, each with one sentence under it. Four fit across a laptop
+// A row of cutouts, each with one sentence under it. Four fit across a laptop
 // and two across a phone, so the order still reads left to right.
 
 const COLS = { 2: "", 4: "lg:grid-cols-4" };
@@ -17,9 +17,17 @@ export default function PictureSteps({ steps, ordered = true, className }) {
       )}
       data-ascii-avoid
     >
-      {steps.map(({ scene: SceneOf, text, detail }) => (
+      {steps.map(({ picture, text, detail }) => (
         <li key={text} className="space-y-3">
-          <SceneOf />
+          <img
+            src={picture.src}
+            alt={picture.alt}
+            width={900}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full"
+          />
           <p className="leading-snug font-medium text-strong">{text}</p>
           {detail && (
             <Body size="sm" tone="muted">
