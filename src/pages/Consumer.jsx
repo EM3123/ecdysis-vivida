@@ -414,7 +414,11 @@ export default function Consumer() {
             </Lead>
 
             {state === "done" ? (
-              <Callout tone="onNight" title="You&rsquo;re on the list">
+              <Callout
+                tone="onNight"
+                title="You&rsquo;re on the list"
+                className="mx-auto max-w-md text-left"
+              >
                 We&rsquo;ll email you when there&rsquo;s a date. You can leave
                 the list by replying to any email we send.
               </Callout>
