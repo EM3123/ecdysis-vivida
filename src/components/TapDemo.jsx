@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, RotateCcw } from "lucide-react";
 import Button from "../ui/Button.jsx";
-import { Body, Label } from "../ui/Type.jsx";
+import { Body } from "../ui/Type.jsx";
 
 // The one thing the band does, as something the visitor does themselves: bring
 // a phone to it and the card opens. The motion is the concept. A phone moving
@@ -14,12 +14,12 @@ import { Body, Label } from "../ui/Type.jsx";
 // here: the card shown is an example, and it says so.
 
 const READ_DISTANCE = 120; // px between centres that counts as a tap
-const NEAR_DISTANCE = 165; // px at which the star answers, before the card opens
+const NEAR_DISTANCE = 165; // px at which the circle answers, before the card opens
 
 const EXAMPLE = {
   name: "Sam, age 7",
   lines: ["Autistic. May not speak to you.", "Please keep your voice low."],
-  contact: "Call Mum",
+  contact: "Call Mom",
 };
 
 function centre(el) {
@@ -55,17 +55,17 @@ export default function TapDemo({ species }) {
           <img
             src={species.image}
             alt={`The ${species.name} band.`}
-            width={900}
-            height={900}
+            width={960}
+            height={600}
             loading="lazy"
             className="block h-auto w-full"
           />
-          {/* One ring round the Star of Life, once, as the phone comes near.
-              The star sits 42% across and 7% down in every render. */}
+          {/* One ring round the circle on the band, once, as the phone comes
+              near. It sits 53% across and 81% down in every render. */}
           {(near || read) && (
             <span
               aria-hidden="true"
-              className="star-pulse pointer-events-none absolute top-[7%] left-[42%] -mt-5 -ml-5 size-10 rounded-full border-2 border-accent-fill"
+              className="tap-pulse pointer-events-none absolute top-[81%] left-[53%] -mt-5 -ml-5 size-10 rounded-full border-2 border-accent-fill"
             />
           )}
         </div>
@@ -93,7 +93,7 @@ export default function TapDemo({ species }) {
             {read ? (
               <>
                 <div className="space-y-2">
-                  <p className="font-mono text-label text-accent">Medical ID</p>
+                  <p className="text-xs text-muted">Medical ID</p>
                   <p className="text-base font-medium leading-tight text-strong">
                     {EXAMPLE.name}
                   </p>
@@ -118,9 +118,6 @@ export default function TapDemo({ species }) {
       </div>
 
       <div className="space-y-5">
-        <Label as="p" tone="muted">
-          Try it
-        </Label>
         <Body tone="body" className="max-w-prose">
           Drag the phone to the band to see what a helper would see. They
           don&rsquo;t need to install an app or make an account.

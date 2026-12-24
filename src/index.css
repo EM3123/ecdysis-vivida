@@ -35,7 +35,7 @@
   --text-display-s: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   --text-display-s--line-height: 1.25;
 
-  /* Labels: the small mono caps that name things. */
+  /* Labels: the small print that names things. */
   --text-label: 0.75rem;
   --text-label--line-height: 1rem;
   --tracking-label: 0.01em;
@@ -438,16 +438,9 @@
     padding-top: 1rem;
     transition: border-color 150ms var(--ease-standard);
   }
-  .spec-row > .font-mono {
-    transition: transform 150ms var(--ease-standard);
-  }
   @media (hover: hover) {
     .spec-row:hover {
       border-color: var(--color-strong);
-      transition-duration: 200ms;
-    }
-    .spec-row:hover > .font-mono {
-      transform: translateX(2px);
       transition-duration: 200ms;
     }
   }
@@ -466,14 +459,14 @@
     transition: opacity 200ms var(--ease-standard);
   }
 
-  /* One ring around the Star of Life, once, when a phone comes near. */
-  .star-pulse {
+  /* One ring around the circle on the band, once, when a phone comes near. */
+  .tap-pulse {
     opacity: 0;
-    animation: star-pulse 300ms var(--ease-standard) 1;
+    animation: tap-pulse 300ms var(--ease-standard) 1;
   }
 }
 
-@keyframes star-pulse {
+@keyframes tap-pulse {
   from {
     opacity: 1;
     transform: scale(0.7);
@@ -488,11 +481,7 @@
   .btn:active:not(:disabled) {
     transform: none;
   }
-  .spec-row:hover > .font-mono {
-    transform: none;
-  }
 }
-[data-motion="off"] .btn:active:not(:disabled),
-[data-motion="off"] .spec-row:hover > .font-mono {
+[data-motion="off"] .btn:active:not(:disabled) {
   transform: none;
 }

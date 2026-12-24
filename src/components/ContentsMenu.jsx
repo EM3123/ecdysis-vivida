@@ -68,13 +68,6 @@ export default function ContentsMenu({ active, onJump }) {
                         : "text-ash-600 hover:bg-bone-100 hover:text-ink-800"
                     }`}
                   >
-                    <span
-                      className={`w-6 shrink-0 font-mono text-label ${
-                        on ? "text-gold-800" : "text-ash-600"
-                      }`}
-                    >
-                      {s.numeral}
-                    </span>
                     {s.label}
                   </button>
                 </li>

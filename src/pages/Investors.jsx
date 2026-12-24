@@ -30,9 +30,16 @@ const LADDER = [
   { label: "Rev A 3D model and two-part mold", have: true },
   { label: "NFC read-test rig built", have: true },
   { label: "30+ student interviews, consensus “vital”", have: true },
-  { label: "175 health and caregiver groups contacted, 29 replied", have: true },
+  {
+    label: "175 health and caregiver groups contacted, 29 replied",
+    have: true,
+  },
   { label: "Advisors at UPMC Children’s, Mount Sinai, CMU IDeATe", have: true },
-  { label: "Caregiver survey through partner groups, closed Dec 18, results in review", have: true },
+  {
+    label:
+      "Caregiver survey through partner groups, closed Dec 18, results in review",
+    have: true,
+  },
   { label: "First silicone pour", have: false },
   { label: "$10 refundable pre-orders", have: false },
   { label: "One clinic give-one pilot", have: false },
@@ -177,8 +184,8 @@ function Economics({ landedCogs, burn }) {
         </Label>
         <Body size="sm" tone="muted" className="max-w-prose">
           Each row assumes a landed cost, and none of them is a quoted cost.
-          When the supplier quotes arrive, you can compare them with these
-          rows. This table isn&rsquo;t a forecast.
+          When the supplier quotes arrive, you can compare them with these rows.
+          This table isn&rsquo;t a forecast.
         </Body>
         <DataTable
           caption="Margin at four landed costs"
@@ -345,10 +352,10 @@ export default function Investors() {
             <Body size="sm" tone="body" className="text-lg leading-relaxed">
               Other companies in this category sell features, and we think none
               of them designs for the wearer who pulls the ID off. We plan to
-              charge $29 for the kids' band and $39 for the adult band and to donate one through a clinic
-              partner for every band sold. Optional scan alerts would be the
-              only ongoing charge. We&rsquo;re still collecting the evidence
-              that will show whether this idea holds up.
+              charge $29 for the kids' band and $39 for the adult band and to
+              donate one through a clinic partner for every band sold. Optional
+              scan alerts would be the only ongoing charge. We&rsquo;re still
+              collecting the evidence that will show whether this idea holds up.
             </Body>
           </div>
         </Section>
@@ -360,8 +367,8 @@ export default function Investors() {
           >
             The financial model works, but its inputs stay blank until we have
             the numbers. We haven&rsquo;t estimated anything from a comparable
-            company or inferred it from the deck. Where a figure is missing,
-            the page shows a marker in its place.
+            company or inferred it from the deck. Where a figure is missing, the
+            page shows a marker in its place.
           </Callout>
         </Section>
 
@@ -377,10 +384,7 @@ export default function Investors() {
             snakeOpacity: 0.4,
           }}
         >
-          <SectionHeader
-            label="Position"
-            title="Where the company stands today"
-          />
+          <SectionHeader title="Where the company stands today" />
           <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             <Stat
               label="Cash on hand"
@@ -417,7 +421,6 @@ export default function Investors() {
           }}
         >
           <SectionHeader
-            label="Scenarios"
             title="The plan under three scenarios"
             lead="The base case is the plan as written. The other two raise the monthly costs and cut the money coming in. We suggest reading the downside first."
           />
@@ -426,7 +429,6 @@ export default function Investors() {
 
         <Section id="plan" tone="panel">
           <SectionHeader
-            label="24-month rolling plan"
             title="Cash by month"
             lead="The plan follows the roadmap. We test the mold and the NFC read first, then run the pilot, and launch after that."
           />
@@ -447,7 +449,6 @@ export default function Investors() {
           }}
         >
           <SectionHeader
-            label="Unit economics"
             title="Margin at each price and the monthly sales that cover burn"
             lead="We won't know the landed cost until the supplier quotes come back."
           />
@@ -458,18 +459,12 @@ export default function Investors() {
         </Section>
 
         <Section id="roadmap" tone="panel">
-          <SectionHeader
-            label="Roadmap"
-            title="The three stages in the deck"
-          />
+          <SectionHeader title="The three stages in the deck" />
           <RoadmapView />
         </Section>
 
         <Section id="bills">
-          <SectionHeader
-            label="Monthly bills"
-            title="Recurring costs each month"
-          />
+          <SectionHeader title="Recurring costs each month" />
           <DataTable
             caption="Recurring monthly costs"
             columns={billColumns}
@@ -498,7 +493,6 @@ export default function Investors() {
 
         <Section id="evidence" tone="panel">
           <SectionHeader
-            label="Evidence ladder"
             title={`${ladderDone} of ${LADDER.length} steps are done`}
             lead="The list shows what is done and what Round 1 still has to show. The main thing missing is evidence of demand."
           />

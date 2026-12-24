@@ -5,7 +5,7 @@ import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 import { routeFor } from "../lib/pageMeta.js";
 import Button from "../ui/Button.jsx";
-import { Body, Display, Label } from "../ui/Type.jsx";
+import { Body, Display } from "../ui/Type.jsx";
 
 // A real 404. The old catch-all sent every unknown path to the home page, which
 // hides broken links and tells search engines the page exists. This one says so
@@ -27,13 +27,12 @@ export default function NotFound() {
           snakes={3}
           cell={11}
         />
-        <Label as="p">404 · Not found</Label>
         <Display as="h1" size="xl" className="mt-4 max-w-2xl">
           {route.description}
         </Display>
         <Body tone="muted" className="mt-5 max-w-prose">
-          The address may be old or mistyped. You can use the button
-          below to go back to the home page.
+          The address may be old or mistyped. You can use the button below to go
+          back to the home page.
         </Body>
         <div className="mt-10">
           <Button as={Link} to="/" variant="primary" size="lg" icon={ArrowLeft}>

@@ -1,43 +1,20 @@
-import { AlertTriangle, CheckCircle2, Info } from "lucide-react";
 import { cx } from "./logic.js";
 
 // A notice that must not be missed: a limit, a warning, a caveat, a confirmation.
-// The icon and the title carry the meaning in words, so a reader who cannot see
-// the colour still knows whether this is good news or a problem. Callouts are
-// for information that changes what the reader does. Decoration is not a callout.
+// It is a bold line and a paragraph, with no box and no icon, so the title has to
+// say in words whether this is good news or a problem. Only an alert changes the
+// title's colour.
 
 const TONES = {
-  info: {
-    box: "border-rule-strong",
-    icon: Info,
-    iconClass: "text-body",
-    title: "Note",
-  },
-  alert: {
-    box: "border-alert",
-    icon: AlertTriangle,
-    iconClass: "text-alert",
-    title: "Check this",
-  },
-  ok: {
-    box: "border-ok",
-    icon: CheckCircle2,
-    iconClass: "text-ok",
-    title: "Good",
-  },
+  info: { title: "Note", titleClass: "text-strong" },
+  alert: { title: "Check this", titleClass: "text-alert" },
+  ok: { title: "Good", titleClass: "text-strong" },
   onNight: {
-    box: "border-mark-on-night",
-    icon: CheckCircle2,
-    iconClass: "text-mark-on-night",
     title: "Done",
+    titleClass: "text-on-night",
     text: "text-on-night",
   },
-  mark: {
-    box: "border-mark",
-    icon: Info,
-    iconClass: "text-mark",
-    title: "Not confirmed yet",
-  },
+  mark: { title: "Not confirmed yet", titleClass: "text-strong" },
 };
 
 export default function Callout({
@@ -47,25 +24,15 @@ export default function Callout({
   className = "",
 }) {
   const t = TONES[tone] ?? TONES.info;
-  const Icon = t.icon;
   return (
     <aside
       role={tone === "alert" ? "note" : undefined}
       aria-label={title ?? t.title}
-      className={cx("flex gap-3 border-l-2 py-1 pl-4", t.box, className)}
+      className={cx("max-w-prose space-y-1", className)}
     >
-      <Icon
-        size={16}
-        aria-hidden="true"
-        className={cx("mt-0.5 shrink-0", t.iconClass)}
-      />
-      <div className="min-w-0 space-y-2">
-        <p className={cx("text-sm font-medium", t.text ?? "text-strong")}>
-          {title ?? t.title}
-        </p>
-        <div className={cx("text-sm leading-relaxed", t.text ?? "text-body")}>
-          {children}
-        </div>
+      <p className={cx("font-medium", t.titleClass)}>{title ?? t.title}</p>
+      <div className={cx("leading-relaxed", t.text ?? "text-body")}>
+        {children}
       </div>
     </aside>
   );

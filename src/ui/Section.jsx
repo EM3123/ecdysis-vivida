@@ -1,6 +1,6 @@
 import AsciiSkin from "../components/AsciiSkin.jsx";
 import { cx } from "./logic.js";
-import { Display, Label, Lead } from "./Type.jsx";
+import { Display, Lead } from "./Type.jsx";
 
 // A band of the page. Every section has the same rhythm (the same vertical
 // padding at the same breakpoints), the same container, and the same way of
@@ -72,12 +72,10 @@ export default function Section({
 }
 
 /**
- * The heading block at the top of a section: a label that names it, a headline,
- * and an optional lead. Left-aligned by default, because centred body copy is
+ * The heading block at the top of a section: a headline and an optional lead. Left-aligned by default, because centred body copy is
  * hard to read and the page is mostly reading.
  */
 export function SectionHeader({
-  label,
   title,
   lead,
   tone = "strong",
@@ -94,11 +92,6 @@ export function SectionHeader({
         className,
       )}
     >
-      {label && (
-        <Label tone={onNight ? "onNightMuted" : "muted"} as="p">
-          {label}
-        </Label>
-      )}
       <Display as="h2" size="l" tone={onNight ? "onNight" : tone} className="">
         <span id={id}>{title}</span>
       </Display>

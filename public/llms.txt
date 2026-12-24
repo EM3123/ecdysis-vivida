@@ -25,7 +25,7 @@ The closure is still being designed. We want a band that the wearer can't easily
 Vivida is being built by a first-year student at Carnegie Mellon University, with support from the university's Swartz Center for Entrepreneurship.
 
 ### Does a helper need an app?
-No. They hold a phone with NFC near the star and the card opens. If the phone can't read the tag, they can scan the QR code on the band with its camera. We're still testing the tap on different phones.
+No. They hold a phone with NFC near the circle on the band and the card opens. If the phone can't read the tag, they can scan the QR code on the band with its camera. We're still testing the tap on different phones.
 
 ### Does the band need charging or a phone signal?
 No. There's no battery in the band, because the phone that reads it powers the tag. It also works with no signal.

@@ -20,7 +20,7 @@ export const SPECIES = [
     accent: "#1c1a3a",
     fill: "#ffc940",
     ring: "#2b2b2e",
-    note: "Black, the darkest of the five. It goes with a school uniform.",
+    note: "Black with a gold line. It goes with a school uniform.",
   },
   {
     key: "komodo",
@@ -33,8 +33,8 @@ export const SPECIES = [
     shade: "green",
     accent: "#1a7d6e",
     fill: "#2bb5a0",
-    ring: "#12855f",
-    note: "Bright green, so it's easier to spot if a child has wandered into a crowd. It doesn't look like a medical band.",
+    ring: "#0f7a5c",
+    note: "Green with a yellow line.",
   },
   {
     key: "boa",
@@ -44,11 +44,11 @@ export const SPECIES = [
     texture: "#fffdf8",
     textureOpacity: 0.42,
     image: "/images/band-cobalt.webp",
-    shade: "cobalt blue",
+    shade: "deep blue",
     accent: "#2a3fd0",
     fill: "#9aa8ff",
-    ring: "#2742c9",
-    note: "Cobalt blue, for kids who want a bright band.",
+    ring: "#21338c",
+    note: "Deep blue with a red line.",
   },
   {
     key: "leucistic",
@@ -61,8 +61,8 @@ export const SPECIES = [
     shade: "cream",
     accent: "#8a5f00",
     fill: "#fed468",
-    ring: "#d9d2bd",
-    note: "Cream, the lightest colour of the five.",
+    ring: "#e6dbc2",
+    note: "Cream with a gold line, the lightest of the five.",
   },
   {
     key: "coral",
@@ -75,11 +75,11 @@ export const SPECIES = [
     shade: "coral",
     accent: "#c23a22",
     fill: "#ff6a4d",
-    ring: "#f0654a",
-    note: "Bright coral, named after the real snake whose banding is a warning.",
+    ring: "#ed6b57",
+    note: "Coral with a gold line. The real coral snake wears bright bands as a warning.",
   },
 ];
 
 /** Alt text for a design's render, the same wherever the picture appears. */
 export const renderAlt = (s) =>
-  `Computer render of the Vivida band in ${s.name}: a slim ${s.shade} silicone band covered in fine scales, with a Star of Life on top.`;
+  `Computer render of the Vivida band in ${s.name}: a slim ${s.shade} silicone band with fine scales, a line along it and a plain circle on top.`;

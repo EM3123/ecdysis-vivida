@@ -1,75 +1,34 @@
-import { useState } from "react";
-import Button from "../ui/Button.jsx";
-import { Body, Label } from "../ui/Type.jsx";
+import { Body, Display } from "../ui/Type.jsx";
 
-// What happens after a family gets an ID, as one ruled row of five stages. The
-// button swaps the steel ID for the soft band, so the two can be compared stage
-// by stage. The stages are numbered because they happen in this order.
-
-const STEEL_STAGES = [
-  { title: "Diagnosis", body: "The child can't say who they are." },
-  {
-    title: "ID bought",
-    body: "The family buys engraved steel on a woven strap.",
-  },
-  {
-    title: "It irritates",
-    body: "The seam and the edge bother the child's skin.",
-  },
-  { title: "Taken off", body: "The ID comes off and isn't put back on." },
-  { title: "Not worn", body: "The ID is at home when the child wanders." },
-];
-
-const SOFT_STAGES = [
-  { title: "Diagnosis", body: "The child can't say who they are." },
-  { title: "Band chosen", body: "The child picks the design." },
-  { title: "Soft on skin", body: "The band is silicone with no metal." },
-  { title: "Kept on", body: "We hope the child wears it all day." },
-  {
-    title: "Worn",
-    body: "If the child wanders, a helper can read the band with a phone.",
-  },
-];
+// What happens after a family gets an ID, told twice: once with the engraved
+// steel one, and once with the soft band we hope does better. They sit side by
+// side so the two can be compared.
 
 export default function ParadoxDiagram() {
-  const [soft, setSoft] = useState(false);
-  const stages = soft ? SOFT_STAGES : STEEL_STAGES;
-
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Label>
-          {soft ? "With a soft band they choose" : "With an engraved steel ID"}
-        </Label>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => setSoft((v) => !v)}
-        >
-          {soft ? "Show the steel ID" : "Show the soft band"}
-        </Button>
+    <div className="grid gap-x-14 gap-y-10 md:grid-cols-2">
+      <div className="space-y-3">
+        <Display as="h3" size="m">
+          With an engraved steel ID
+        </Display>
+        <Body>
+          We think it often goes like this. A child who can&rsquo;t say who they
+          are gets a diagnosis, and the family buys an engraved steel plate on a
+          woven strap. The seam and the edge bother the child&rsquo;s skin, so
+          the ID comes off and isn&rsquo;t put back on. When the child wanders,
+          it&rsquo;s at home.
+        </Body>
       </div>
-
-      <ol className="grid gap-y-6 md:grid-cols-5 md:gap-x-6">
-        {stages.map((stage, i) => (
-          <li key={stage.title} className="spec-row space-y-1">
-            <span
-              aria-hidden="true"
-              className="block font-mono text-label text-muted"
-            >
-              {i + 1}
-            </span>
-            <h3 className="text-base font-medium">{stage.title}</h3>
-            <Body size="sm">{stage.body}</Body>
-          </li>
-        ))}
-      </ol>
-
-      <Body size="sm" tone="muted" className="max-w-prose">
-        {soft
-          ? "This is what we hope will happen. We haven't tested the band on a wrist yet."
-          : "The family has paid for an ID, but the child isn't wearing it."}
-      </Body>
+      <div className="space-y-3">
+        <Display as="h3" size="m">
+          With a soft band they choose
+        </Display>
+        <Body>
+          The child picks the design, and the band is silicone with no metal. We
+          hope that means they wear it all day, so a helper can read it with a
+          phone if they wander. We haven&rsquo;t tested the band on a wrist yet.
+        </Body>
+      </div>
     </div>
   );
 }

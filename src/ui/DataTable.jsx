@@ -39,7 +39,7 @@ export default function DataTable({
                 key={c.key}
                 scope="col"
                 className={cx(
-                  "py-3 pr-4 font-mono text-label font-normal text-muted last:pr-0",
+                  "py-3 pr-4 text-sm font-medium text-muted last:pr-0",
                   ALIGN[c.align ?? "left"],
                 )}
               >
@@ -67,7 +67,7 @@ export default function DataTable({
                   className={cx(
                     "py-3.5 pr-4 text-body last:pr-0",
                     ALIGN[c.align ?? "left"],
-                    c.numeric && "font-mono tabular-nums",
+                    c.numeric && "tabular-nums",
                   )}
                 >
                   {c.render ? c.render(row) : row[c.key]}

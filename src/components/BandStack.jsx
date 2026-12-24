@@ -23,8 +23,8 @@ export default function BandStack({ shown, loading, className = "" }) {
           <img
             key={s.key}
             src={s.image}
-            width={900}
-            height={900}
+            width={960}
+            height={600}
             loading={loading}
             alt={on ? renderAlt(s) : ""}
             aria-hidden={on ? undefined : "true"}

@@ -537,7 +537,6 @@ export default function AsciiSkin({
               body: s.alive ? s.body.map((p) => ({ ...p })) : [],
             })),
             apples: [...world.apples.values()],
-            sparkles: world.sparkles.map(({ x, y }) => ({ x, y })),
             crashes: world.lastDeaths.map(({ x, y }) => ({ x, y })),
           }),
         }

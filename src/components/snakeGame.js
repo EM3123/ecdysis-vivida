@@ -69,7 +69,6 @@ export function setRocks(world, cells) {
     cells && cells.length === world.cols * world.rows ? cells : null;
   if (!world.rocks) return;
   const clear = (p) => !world.rocks[p.y * world.cols + p.x];
-  world.sparkles = world.sparkles.filter(clear);
   world.lastDeaths = world.lastDeaths.filter(clear);
   for (const [k, a] of world.apples) {
     if (world.rocks[a.y * world.cols + a.x]) world.apples.delete(k);
@@ -157,7 +156,6 @@ export function createWorld({
     step: 0,
     snakes: [],
     apples: new Map(), // key -> {x, y}
-    sparkles: [],
     stats: {
       eaten: 0,
       deaths: 0,
@@ -550,30 +548,7 @@ export function tick(world) {
   }
   replenishApples(world);
 
-  // 8. Sparkles: the playful layer. They twinkle in and out, never move.
-  updateSparkles(world);
-
   return world;
-}
-
-function updateSparkles(world) {
-  for (const sp of world.sparkles) sp.life -= 1;
-  world.sparkles = world.sparkles.filter((sp) => sp.life > 0);
-  const want = Math.round((world.cols * world.rows) / 300);
-  // A crowded board may have few open cells, so the search is bounded.
-  let guard = 0;
-  while (world.sparkles.length < want && guard < 400) {
-    guard += 1;
-    const x = Math.floor(world.rng() * world.cols);
-    const y = Math.floor(world.rng() * world.rows);
-    if (!inside(world, x, y)) continue;
-    world.sparkles.push({
-      x,
-      y,
-      life: 6 + Math.floor(world.rng() * 18),
-      ch: world.rng() < 0.6 ? "+" : world.rng() < 0.5 ? "*" : ".",
-    });
-  }
 }
 
 // ---- drawing ---------------------------------------------------------------
@@ -616,14 +591,6 @@ function gridsFor(world) {
       else if (i === s.body.length - 1) g[y][x] = TAIL;
       else g[y][x] = i % 2 === 1 ? SCALE_A : SCALE_B;
     });
-  }
-
-  // A sparkle gives way to anything else in its cell, so none sits on a snake.
-  for (const sp of world.sparkles) {
-    const x = sp.x + 1;
-    const y = sp.y + 1;
-    if (accent[y][x] || bodies.some((g) => g[y][x])) continue;
-    accent[y][x] = ` ${sp.ch}`;
   }
 
   for (const d of world.lastDeaths) accent[d.y + 1][d.x + 1] = CRASH;

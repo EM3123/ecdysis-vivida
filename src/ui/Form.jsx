@@ -60,9 +60,7 @@ export function Field({
           {required && <span className="sr-only"> (required)</span>}
         </label>
         {counter && (
-          <span className={cx("font-mono text-xs tabular-nums", t.hint)}>
-            {counter}
-          </span>
+          <span className={cx("text-xs tabular-nums", t.hint)}>{counter}</span>
         )}
       </div>
       {children}

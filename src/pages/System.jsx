@@ -109,7 +109,7 @@ export default function System() {
         </Section>
 
         <Section tone="panel" size="sm">
-          <SectionHeader label="Roles" title="What each colour is for." />
+          <SectionHeader title="What each colour is for." />
           <ul className="divide-y divide-rule border-y border-rule">
             {SEMANTIC_TOKENS.map((t) => (
               <RoleCard key={t.name} role={t} />
@@ -118,7 +118,7 @@ export default function System() {
         </Section>
 
         <Section tone="canvas" size="sm">
-          <SectionHeader label="Palette" title="The deck's colours, by name." />
+          <SectionHeader title="The deck's colours, by name." />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {COLOR_TOKENS.map((t) => (
               <Card
@@ -145,10 +145,7 @@ export default function System() {
         </Section>
 
         <Section tone="panel" size="sm">
-          <SectionHeader
-            label="Type"
-            title="Three faces, and one scale that grows smoothly."
-          />
+          <SectionHeader title="Three faces, and one scale that grows smoothly." />
           <div className="grid gap-8 md:grid-cols-2">
             {TYPE_TOKENS.map((t) => (
               <Card key={t.name} padding="md" className="space-y-4">
@@ -187,10 +184,7 @@ export default function System() {
         </Section>
 
         <Section tone="canvas" size="sm">
-          <SectionHeader
-            label="Scales"
-            title="Radius, depth, motion, and the names they go by."
-          />
+          <SectionHeader title="Radius, depth, motion, and the names they go by." />
           <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {Object.entries(SCALE_TOKENS).map(([group, names]) => (
               <div key={group} className="space-y-2 border-t border-rule pt-4">
@@ -215,7 +209,7 @@ export default function System() {
         </Section>
 
         <Section tone="panel" size="sm">
-          <SectionHeader label="Motion" title="What moves, and how fast." />
+          <SectionHeader title="What moves, and how fast." />
           <ul className="divide-y divide-rule border-y border-rule font-sans text-sm">
             {MOTION_TOKENS.map((m) => (
               <li key={m.name} className="flex flex-wrap gap-x-6 gap-y-1 py-3">

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Check } from "lucide-react";
 import BandStack from "../components/BandStack.jsx";
 import TapDemo from "../components/TapDemo.jsx";
 import Faq from "../components/Faq.jsx";
@@ -18,28 +17,11 @@ import Button from "../ui/Button.jsx";
 import Callout from "../ui/Callout.jsx";
 import { Field, TextInput, ToggleChip } from "../ui/Form.jsx";
 import Section, { SectionHeader } from "../ui/Section.jsx";
-import { Body, Display, Label, Lead } from "../ui/Type.jsx";
+import { Body, Display, Lead } from "../ui/Type.jsx";
 
 // The band, for the person who buys it. The copy speaks to the caregiver, who is
 // the buyer, and the page keeps three promises: nothing to install, nothing to
 // charge, and nothing that is not built yet is described as built.
-
-const RENDERS = [
-  {
-    src: "/images/band-lineup.webp",
-    w: 1400,
-    h: 332,
-    alt: "Five Vivida bands side by side in black, blue, green, cream and coral. Each is a slim closed band covered in fine scales with a line down its spine.",
-    caption: "The five colours side by side.",
-  },
-  {
-    src: "/images/band-closure.webp",
-    w: 900,
-    h: 830,
-    alt: "A black Vivida band seen from the side, showing the Star of Life, the small pin hole beside it and the tail tucked under the head.",
-    caption: "The tail tucks under the head, beside the pin hole.",
-  },
-];
 
 const FACTS = [
   {
@@ -48,7 +30,7 @@ const FACTS = [
   },
   {
     term: "NFC tag",
-    body: "A helper holds a phone near the star and the card opens, with a name and a number to call. We're still testing the tap on different phones.",
+    body: "A helper holds a phone near the circle on the band and the card opens, with a name and a number to call. We're still testing the tap on different phones.",
   },
   {
     term: "QR code",
@@ -61,7 +43,7 @@ const FACTS = [
 ];
 
 const STATUS = [
-  "The Rev A 3D model, two-part mold and NFC read-test rig are built.",
+  "The 3D model, the mold and the rig for testing phone taps are built.",
   "The next step is the production silicone pour. No band has been made yet.",
   "The band has an NFC tag and a QR code. We're still testing how well different phones read the tag, and we'll say so if it isn't reliable enough.",
   "The band holds information the caregiver writes. It isn't a medical device and it doesn't monitor anything.",
@@ -104,7 +86,7 @@ export default function Consumer() {
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas" style={theme}>
-      <Header sub="The band" />
+      <Header />
 
       <main id="top" className="flex-1">
         {/* Hero: the claim, the object, and the first choice. */}
@@ -123,11 +105,10 @@ export default function Consumer() {
           innerClassName="grid items-center gap-14 md:grid-cols-[1.1fr_1fr]"
         >
           <div className="space-y-7">
-            <Label as="p">For caregivers</Label>
             <Display as="h1" size="xl">
               A soft medical ID
               <br />
-              <span className="text-accent">band they choose</span>
+              band they choose
             </Display>
             <Lead>
               Vivida is made of soft silicone with no metal and no buckle, and
@@ -137,10 +118,21 @@ export default function Consumer() {
             </Lead>
           </div>
           <figure className="mx-auto w-full max-w-sm space-y-3">
-            <BandStack shown={species} />
-            <Label as="figcaption" className="text-center">
-              Computer render, {species.name}
-            </Label>
+            <img
+              src="/images/band-stack.webp"
+              width={1000}
+              height={1100}
+              alt="Computer render of five Vivida bands stacked on top of each other, in black, blue, coral, green and cream. Each has fine scales, a coloured line and a plain circle."
+              className="block h-auto w-full"
+            />
+            <Body
+              as="figcaption"
+              size="sm"
+              tone="muted"
+              className="text-center"
+            >
+              Computer render. The first bands aren&rsquo;t made yet.
+            </Body>
           </figure>
         </Section>
 
@@ -159,7 +151,6 @@ export default function Consumer() {
         >
           <div className="space-y-8">
             <SectionHeader
-              label="Designs"
               title="Five designs to choose from"
               lead="We think a child is more likely to keep wearing a band they chose, so show them all five and let them pick."
             />
@@ -185,56 +176,36 @@ export default function Consumer() {
               {shown.note}
             </Body>
           </div>
-          {/* The renders have a paper background. Brightened to white and
-              multiplied, it drops into the panel. */}
           <BandStack
             shown={shown}
             loading="lazy"
-            className="mx-auto w-full max-w-72 mix-blend-multiply brightness-[1.03]"
+            className="mx-auto w-full max-w-sm"
           />
         </Section>
 
-        {/* Concept renders of the band. They are labelled as renders on the page
-            because the first silicone pour has not happened yet, and this page
-            never describes as built what is not built. */}
-        <Section
-          ascii
-          asciiProps={{
-            color: "#57527a",
-            opacity: 0.06,
-            snakeOpacity: 0.4,
-            snakes: 3,
-            cell: 11,
-          }}
-        >
+        {/* How it closes. The picture is labelled as a render because the first
+            silicone pour has not happened yet, and this page never describes as
+            built what is not built. */}
+        <Section innerClassName="grid items-center gap-x-14 md:grid-cols-[1fr_1.2fr]">
           <SectionHeader
-            label="The band"
-            title="What it looks like"
-            lead="The band is slim silicone with no buckle and comes in five colours. These are computer renders, because the first bands aren't made yet."
+            title="There's no buckle"
+            lead="The tail tucks under the head. We're still designing how it locks. We want a band that the wearer can't easily undo and that a caregiver can open with a pin."
           />
-          <div className="grid gap-5 md:grid-cols-[1.35fr_1fr]">
-            {RENDERS.map((r) => (
-              <figure key={r.src} className="space-y-3">
-                <img
-                  src={r.src}
-                  alt={r.alt}
-                  width={r.w}
-                  height={r.h}
-                  loading="lazy"
-                  decoding="async"
-                  className="block h-auto w-full rounded-card"
-                />
-                <figcaption className="flex flex-wrap items-baseline gap-x-3">
-                  <Label as="span" tone="muted">
-                    Computer render
-                  </Label>
-                  <Body as="span" size="sm" tone="muted">
-                    {r.caption}
-                  </Body>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <figure className="space-y-3">
+            <img
+              src="/images/band-closure.webp"
+              width={1080}
+              height={720}
+              alt="Computer render of a black Vivida band from the head end, showing the plain circle, the small pin hole beside it and the row of holes on the tail tucked underneath."
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+            <Body as="figcaption" size="sm" tone="muted">
+              Computer render of the closure. We haven&rsquo;t tested it on a
+              wrist yet.
+            </Body>
+          </figure>
         </Section>
 
         {/* What a stranger does with it. */}
@@ -248,18 +219,16 @@ export default function Consumer() {
             cell: 11,
           }}
         >
-          <SectionHeader
-            label="Reading the band"
-            title="How a helper finds your number"
-          />
+          <SectionHeader title="How a helper finds your number" />
           <TapDemo species={species} />
-          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          <dl className="max-w-3xl space-y-6">
             {FACTS.map((f) => (
-              <div key={f.term} className="spec-row space-y-2">
-                <Label as="dt">{f.term}</Label>
-                <Body as="dd" size="sm">
-                  {f.body}
-                </Body>
+              <div
+                key={f.term}
+                className="gap-x-10 sm:grid sm:grid-cols-[11rem_1fr]"
+              >
+                <dt className="font-medium text-strong">{f.term}</dt>
+                <Body as="dd">{f.body}</Body>
               </div>
             ))}
           </dl>
@@ -279,7 +248,6 @@ export default function Consumer() {
           }}
         >
           <SectionHeader
-            label="Reserve"
             title="Reserve a place in the first run"
             lead="A refundable deposit holds your place in the first run. We'll use the deposits to show a manufacturer that people want the band before we commit to tooling. A deposit isn't a purchase."
           />
@@ -294,67 +262,36 @@ export default function Consumer() {
 
           <div className="grid gap-10 md:grid-cols-2">
             <div className="space-y-4">
-              <Label as="h3" tone="mark">
+              <Display as="h3" size="s">
                 Where it stands today
-              </Label>
-              <ul className="space-y-3">
+              </Display>
+              <ul className="list-disc space-y-2 pl-5 leading-relaxed text-body marker:text-muted">
                 {STATUS.map((s) => (
-                  <li
-                    key={s}
-                    className="flex gap-3 text-sm leading-relaxed text-body"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill"
-                    />
-                    <span>{s}</span>
-                  </li>
+                  <li key={s}>{s}</li>
                 ))}
                 {RESERVATION.unitPriceUsd && (
-                  <li className="flex gap-3 text-sm leading-relaxed text-body">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill"
-                    />
-                    <span>
-                      The planned prices are $29 for kids and $39 for adults.
-                      The deposit is separate and refundable, and it
-                      doesn&rsquo;t commit you to buying.
-                    </span>
+                  <li>
+                    The planned prices are $29 for kids and $39 for adults. The
+                    deposit is separate and refundable, and it doesn&rsquo;t
+                    commit you to buying.
                   </li>
                 )}
                 {RESERVATION.shipWindow && (
-                  <li className="flex gap-3 text-sm leading-relaxed text-body">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill"
-                    />
-                    <span>
-                      We expect to ship in {RESERVATION.shipWindow}. If that
-                      changes, we&rsquo;ll email you.
-                    </span>
+                  <li>
+                    We expect to ship in {RESERVATION.shipWindow}. If that
+                    changes, we&rsquo;ll email you.
                   </li>
                 )}
               </ul>
             </div>
 
             <div className="space-y-4">
-              <Label as="h3" tone="mark">
+              <Display as="h3" size="s">
                 Refund terms
-              </Label>
-              <ul className="space-y-3">
+              </Display>
+              <ul className="list-disc space-y-2 pl-5 leading-relaxed text-body marker:text-muted">
                 {REFUND_TERMS.map((t) => (
-                  <li
-                    key={t}
-                    className="flex gap-3 text-sm leading-relaxed text-body"
-                  >
-                    <Check
-                      size={16}
-                      aria-hidden="true"
-                      className="mt-0.5 shrink-0 text-ok"
-                    />
-                    <span>{t}</span>
-                  </li>
+                  <li key={t}>{t}</li>
                 ))}
               </ul>
             </div>
@@ -381,10 +318,7 @@ export default function Consumer() {
         </Section>
 
         <Section>
-          <SectionHeader
-            label="Questions"
-            title="Common questions about the band"
-          />
+          <SectionHeader title="Common questions about the band" />
           <Faq />
         </Section>
 

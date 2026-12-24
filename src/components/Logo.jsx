@@ -35,7 +35,7 @@ export function BandMark({ size = 28, className = "" }) {
  * The wordmark and mark together, linked to the home page. Every part inherits
  * the link's colour, so a dark surface passes one light text class.
  */
-export default function Logo({ to = "/", sub, className = "text-strong" }) {
+export default function Logo({ to = "/", className = "text-strong" }) {
   return (
     <Link
       to={to}
@@ -46,11 +46,6 @@ export default function Logo({ to = "/", sub, className = "text-strong" }) {
       <span className="font-display text-xl font-medium tracking-tight">
         Vivida
       </span>
-      {sub && (
-        <span className="hidden font-mono text-label opacity-80 sm:inline">
-          {sub}
-        </span>
-      )}
     </Link>
   );
 }

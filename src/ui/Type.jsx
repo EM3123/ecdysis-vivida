@@ -6,8 +6,8 @@ import { cx } from "./logic.js";
 //   Display   Schibsted Grotesk. Headlines and the one big number on a page.
 //   Lead      Inter at reading size. The sentence under a headline.
 //   Body      Inter. Everything else you read.
-//   Label     JetBrains Mono, small caps. Names a section, a field or a unit.
-//   Figure    JetBrains Mono. Numbers, codes and anything a reader compares.
+//   Label     Inter, medium weight. Names a field, a caption or a short list.
+//   Figure    Inter with tabular numbers, for anything a reader compares.
 
 const DISPLAY = {
   xl: "text-display-xl",
@@ -85,7 +85,7 @@ export function Body({
   );
 }
 
-/** The small mono caps that name things. Use it above a heading, never as a sentence. */
+/** Names a field, a caption or a short list. Never goes above a heading. */
 export function Label({
   as: Tag = "p",
   tone = "muted",
@@ -93,13 +93,7 @@ export function Label({
   children,
 }) {
   return (
-    <Tag
-      className={cx(
-        "font-mono text-label tracking-label",
-        TONE[tone],
-        className,
-      )}
-    >
+    <Tag className={cx("text-sm font-medium", TONE[tone], className)}>
       {children}
     </Tag>
   );
@@ -113,8 +107,6 @@ export function Figure({
   children,
 }) {
   return (
-    <Tag className={cx("font-mono tabular-nums", TONE[tone], className)}>
-      {children}
-    </Tag>
+    <Tag className={cx("tabular-nums", TONE[tone], className)}>{children}</Tag>
   );
 }

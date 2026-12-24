@@ -31,7 +31,7 @@ export const FAQ = [
   },
   {
     q: "Does a helper need an app?",
-    a: "No. They hold a phone with NFC near the star and the card opens. If the phone can't read the tag, they can scan the QR code on the band with its camera. We're still testing the tap on different phones.",
+    a: "No. They hold a phone with NFC near the circle on the band and the card opens. If the phone can't read the tag, they can scan the QR code on the band with its camera. We're still testing the tap on different phones.",
   },
   {
     q: "Does the band need charging or a phone signal?",

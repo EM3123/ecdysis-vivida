@@ -16,7 +16,7 @@ const DEFAULT_LINKS = [
   { to: "/research", label: "Evidence" },
 ];
 
-export default function Header({ links = DEFAULT_LINKS, sub, right = null }) {
+export default function Header({ links = DEFAULT_LINKS, right = null }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [seenPath, setSeenPath] = useState(pathname);
@@ -51,7 +51,7 @@ export default function Header({ links = DEFAULT_LINKS, sub, right = null }) {
       className="no-print fixed inset-x-0 top-0 z-50 border-b border-rule bg-canvas"
     >
       <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-6">
-        <Logo sub={sub} />
+        <Logo />
 
         <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
           {links.map((l) => (

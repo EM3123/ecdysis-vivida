@@ -6,19 +6,12 @@ import Header from "../components/Header.jsx";
 import { SPECIES } from "../components/species.js";
 import { useDesign } from "../components/useDesign.js";
 import Button from "../ui/Button.jsx";
-import { Body, Display, Label, Lead } from "../ui/Type.jsx";
+import { Body, Display, Lead } from "../ui/Type.jsx";
 
 // The 10-second page: one claim, one number, the object, and one way on. The
 // page takes its colour from the band the reader picks, and the snakes in the
 // background keep off the words, turn round when tapped, and come to wherever the reader
 // taps.
-
-const SPECS = [
-  ["Width", "10 mm"],
-  ["Thickness", "2.8 mm"],
-  ["Weight", "about 5 g"],
-  ["Battery", "none"],
-];
 
 export default function Landing() {
   const { picked, shown, theme, pick, choice, group } = useDesign("coral");
@@ -40,14 +33,9 @@ export default function Landing() {
 
         <div className="relative mx-auto grid w-full max-w-page flex-1 items-center gap-12 px-6 py-10 md:grid-cols-[1.15fr_1fr] md:py-16">
           <div className="space-y-7">
-            <Label as="p" tone="muted">
-              Carnegie Mellon
-            </Label>
-
             <Display as="h1" size="xl" className="tracking-[-0.03em]">
               A medical ID band
-              <br />
-              <span className="text-accent">a phone can read</span>
+              <br />a phone can read
             </Display>
 
             <Lead tone="body">
@@ -60,20 +48,10 @@ export default function Landing() {
               phone shows a name and a number to call.
             </Lead>
 
-            <dl
-              aria-label="Design targets"
-              className="grid max-w-md grid-cols-4 gap-x-4 [--row-rule:var(--color-rule)]"
-            >
-              {SPECS.map(([k, v]) => (
-                <div key={k} className="spec-row [padding-top:0.75rem]">
-                  <dt className="font-mono text-[0.7rem] text-muted">{k}</dt>
-                  <dd className="text-sm font-medium text-strong">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="font-mono text-[0.7rem] text-muted">
-              Design targets from the CAD model.
-            </p>
+            <Body size="sm" tone="muted" className="max-w-prose">
+              The CAD model is 10 mm wide and 2.8 mm thick, and the finished
+              band should weigh about 5 g. It has no battery.
+            </Body>
 
             <div className="flex flex-wrap items-center gap-5">
               <Button as={Link} to="/consumer" variant="accent">

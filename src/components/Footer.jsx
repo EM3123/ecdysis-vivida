@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import AsciiSkin from "./AsciiSkin.jsx";
 import Logo from "./Logo.jsx";
 import { cx } from "../ui/logic.js";
-import { Label } from "../ui/Type.jsx";
 
 // The footer every page shares. It carries the navigation a reader needs to
 // leave a page, the regulatory sentence that has to appear on every page that
@@ -47,10 +46,7 @@ export default function Footer({
       )}
       <div className="relative mx-auto grid max-w-page gap-10 md:grid-cols-[1fr_auto]">
         <div className="space-y-6">
-          <Logo
-            sub="Carnegie Mellon"
-            className={night ? "text-on-night" : "text-strong"}
-          />
+          <Logo className={night ? "text-on-night" : "text-strong"} />
           <p
             className={cx(
               "max-w-prose text-xs leading-relaxed",
@@ -60,10 +56,7 @@ export default function Footer({
             {note}
           </p>
         </div>
-        <nav aria-label="Footer" className="space-y-3">
-          <Label as="p" tone={night ? "onNightMuted" : "muted"}>
-            Pages
-          </Label>
+        <nav aria-label="Footer">
           <ul className="text-sm">
             {LINKS.map((l) => (
               <li key={l.to}>
