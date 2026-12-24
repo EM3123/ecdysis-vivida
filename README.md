@@ -87,10 +87,8 @@ npm run lint
 | Path | What it holds |
 | --- | --- |
 | `src/components/VividaEducational.jsx` | The page. All copy lives here. |
-| `src/components/ParadoxDiagram.jsx` | The five stages as a ruled row, with a toggle between the steel ID and the soft band. |
+| `src/components/graphics/` | The explaining pictures: drawn scenes, the labelled band, the closure steps, the two worn months and the counts of 100. |
 | `src/components/Band.jsx` | The object itself: open armature form, scale relief, gold line, medical cue. |
-| `src/components/DotGrid.jsx` | 100 dots, 58 filled — the BETTER registry non-wear rate. |
-| `src/components/PresentBiasChart.jsx` | The discounting schematic. No units; the shape is the claim. |
 | `src/components/motion.js` | The motion vocabulary: reveal, stagger, draw. |
 | `src/components/sections.js` | The jump-target registry, in document order. |
 | `src/components/SectionRail.jsx` | The right-margin jump rail (lg and up). |

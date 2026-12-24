@@ -459,6 +459,17 @@
     transition: opacity 200ms var(--ease-standard);
   }
 
+  /* The names on the labelled band, in the drawing's own units. The drawing is
+     a third of the size on a phone, so the type is set larger there. */
+  .band-parts text {
+    font-size: 36px;
+  }
+  @media (width < 40rem) {
+    .band-parts text {
+      font-size: 44px;
+    }
+  }
+
   /* One ring around the circle on the band, once, when a phone comes near. */
   .tap-pulse {
     opacity: 0;

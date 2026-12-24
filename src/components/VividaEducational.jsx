@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import ContentsMenu from "./ContentsMenu.jsx";
-import DotGrid from "./DotGrid.jsx";
 import Footer from "./Footer.jsx";
 import Header from "./Header.jsx";
-import ParadoxDiagram from "./ParadoxDiagram.jsx";
-import PresentBiasChart from "./PresentBiasChart.jsx";
+import PeopleCount from "./graphics/PeopleCount.jsx";
+import PictureSteps from "./graphics/PictureSteps.jsx";
+import { CAREGIVER_STEPS } from "./graphics/steps.js";
+import SteelId from "./graphics/SteelId.jsx";
+import WornMonth from "./graphics/WornMonth.jsx";
 import ScrollProgress from "./ScrollProgress.jsx";
 import SectionRail from "./SectionRail.jsx";
 import SourceTools from "./SourceTools.jsx";
@@ -74,25 +76,6 @@ const MECHANISMS = [
     consequence:
       "Trackers work best for people who carry and charge them reliably. The people most likely to wander often don't do that.",
     implication: "We put the information on a band that has no battery.",
-  },
-];
-
-const STEPS = [
-  {
-    title: "Set it up",
-    body: "A caregiver writes the name, what a helper should know, and who to call. It is saved on the band.",
-  },
-  {
-    title: "Wear it",
-    body: "The band is soft silicone with no metal, in a design the wearer picked. It's meant to be worn all day.",
-  },
-  {
-    title: "Tap or scan",
-    body: "A helper holds a phone near the band or scans its QR code, and the card opens without an app.",
-  },
-  {
-    title: "Get an alert, later on",
-    body: "We're planning an optional paid alert that tells the caregiver when the band is scanned. It still has to be tested.",
   },
 ];
 
@@ -166,35 +149,40 @@ export default function VividaEducational() {
             cell: 11,
           }}
         >
-          <div className="grid items-start gap-14 md:grid-cols-2">
-            <div className="space-y-8">
-              <SectionHeader title="About 1 in 2 autistic children try to wander from safety" />
-              <div className="max-w-prose space-y-4">
-                <Body>
-                  Anderson and colleagues found that 49% of autistic children
-                  had tried to wander off after age four.
-                  <Ref n={1} /> Of those who went missing, 65% had a close call
-                  with traffic.
-                  <Ref n={2} />
-                </Body>
-                <Body>
-                  A child who can&rsquo;t speak can&rsquo;t tell a helper their
-                  name, their condition or who to call. The helper has to work
-                  out who they are first.
-                </Body>
-              </div>
-            </div>
-            <div className="space-y-4">
-              <p className="font-medium text-strong">
-                Out of 100 autistic children
-              </p>
-              <DotGrid />
-              <Body size="sm" tone="muted" className="max-w-xs">
-                24% of caregivers surveyed use an ID bracelet or shoe tag, 7%
-                use MedicAlert and 6% use a GPS tracker.
-                <Ref n={3} /> Most of the children don&rsquo;t wear an ID.
-              </Body>
-            </div>
+          <SectionHeader title="About 1 in 2 autistic children try to wander from safety" />
+          <div className="max-w-prose space-y-4">
+            <Body>
+              Anderson and colleagues found that 49% of autistic children had
+              tried to wander off after age four.
+              <Ref n={1} /> Of those who went missing, 65% had a close call with
+              traffic.
+              <Ref n={2} />
+            </Body>
+            <Body>
+              A child who can&rsquo;t speak can&rsquo;t tell a helper their
+              name, their condition or who to call. The helper has to work out
+              who they are first.
+            </Body>
+          </div>
+          <div
+            className="grid max-w-3xl gap-x-14 gap-y-12 sm:grid-cols-2"
+            data-ascii-avoid
+          >
+            <PeopleCount
+              count={49}
+              title="49 of 100 autistic children have tried to wander off"
+            >
+              After age four, in a survey published in 2012.
+              <Ref n={1} />
+            </PeopleCount>
+            <PeopleCount
+              count={24}
+              title="24 of 100 use an ID bracelet or shoe tag"
+            >
+              From a different survey of caregivers, in 2020. In the same survey
+              7% used MedicAlert and 6% used a GPS tracker.
+              <Ref n={3} />
+            </PeopleCount>
           </div>
         </Section>
 
@@ -260,7 +248,7 @@ export default function VividaEducational() {
                   <Body className="max-w-prose">{m.implication}</Body>
                   {m.id === "sensory" && (
                     <div className="pt-6">
-                      <PresentBiasChart />
+                      <SteelId />
                     </div>
                   )}
                 </div>
@@ -272,9 +260,7 @@ export default function VividaEducational() {
         {/* IV. The loop it creates. */}
         <Section id="loop">
           <SectionHeader title="What happens after a family buys an ID" />
-          <div>
-            <ParadoxDiagram />
-          </div>
+          <WornMonth />
         </Section>
 
         {/* V. The band. */}
@@ -328,14 +314,7 @@ export default function VividaEducational() {
         {/* VI. How it works. */}
         <Section id="how" tone="panel">
           <SectionHeader title="How a caregiver sets it up and a helper reads it" />
-          <ol className="max-w-prose list-decimal space-y-4 pl-5 marker:text-muted">
-            {STEPS.map((s) => (
-              <Body as="li" key={s.title}>
-                <strong className="font-medium text-strong">{s.title}.</strong>{" "}
-                {s.body}
-              </Body>
-            ))}
-          </ol>
+          <PictureSteps steps={CAREGIVER_STEPS} />
           <div className="max-w-prose space-y-4">
             <Body>
               The NFC tag has no battery. A phone held close powers it, and it

@@ -1,0 +1,33 @@
+import { cx } from "../../ui/logic.js";
+import { Body } from "../../ui/Type.jsx";
+
+// A row of scenes, each with one sentence under it. Four fit across a laptop
+// and two across a phone, so the order still reads left to right.
+
+const COLS = { 2: "", 4: "lg:grid-cols-4" };
+
+export default function PictureSteps({ steps, ordered = true, className }) {
+  const Tag = ordered ? "ol" : "ul";
+  return (
+    <Tag
+      className={cx(
+        "grid list-none grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8",
+        COLS[steps.length],
+        className,
+      )}
+      data-ascii-avoid
+    >
+      {steps.map(({ scene: SceneOf, text, detail }) => (
+        <li key={text} className="space-y-3">
+          <SceneOf />
+          <p className="leading-snug font-medium text-strong">{text}</p>
+          {detail && (
+            <Body size="sm" tone="muted">
+              {detail}
+            </Body>
+          )}
+        </li>
+      ))}
+    </Tag>
+  );
+}

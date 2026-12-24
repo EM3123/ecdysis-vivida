@@ -2,6 +2,10 @@ import { useState } from "react";
 import BandStack from "../components/BandStack.jsx";
 import TapDemo from "../components/TapDemo.jsx";
 import Faq from "../components/Faq.jsx";
+import BandParts from "../components/graphics/BandParts.jsx";
+import ClosureSteps from "../components/graphics/ClosureSteps.jsx";
+import PictureSteps from "../components/graphics/PictureSteps.jsx";
+import { READ_WAYS } from "../components/graphics/steps.js";
 import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
 import { SPECIES } from "../components/species.js";
@@ -26,15 +30,7 @@ import { Body, Display, Lead } from "../ui/Type.jsx";
 const FACTS = [
   {
     term: "Power and signal",
-    body: "There's no battery in the band and no app to install. The phone that reads it powers the NFC tag, so it works where there's no signal.",
-  },
-  {
-    term: "NFC tag",
-    body: "A helper holds a phone near the circle on the band and the card opens, with a name and a number to call. We're still testing the tap on different phones.",
-  },
-  {
-    term: "QR code",
-    body: "The QR code is on the outside of the band. If the tap doesn't work on the helper's phone, they can scan the code with the camera.",
+    body: "There's no battery in the band and no app to install. The phone that reads it powers the NFC tag, so the card opens where there's no signal. Calling the number still needs one.",
   },
   {
     term: "Location and privacy",
@@ -183,29 +179,33 @@ export default function Consumer() {
           />
         </Section>
 
-        {/* How it closes. The picture is labelled as a render because the first
-            silicone pour has not happened yet, and this page never describes as
-            built what is not built. */}
-        <Section innerClassName="grid items-center gap-x-14 md:grid-cols-[1fr_1.2fr]">
+        {/* The parts, named on the render of the picked design. */}
+        <Section innerClassName="grid items-center gap-x-14 md:grid-cols-[1fr_1.4fr]">
           <SectionHeader
-            title="There's no buckle"
-            lead="The tail tucks under the head. We're still designing how it locks. We want a band that the wearer can't easily undo and that a caregiver can open with a pin."
+            title="The parts of the band"
+            lead="A helper only needs to find the circle. A QR code will go on the outside of the band too, but it isn't in this picture yet."
           />
           <figure className="space-y-3">
-            <img
-              src="/images/band-closure.webp"
-              width={1080}
-              height={720}
-              alt="Computer render of a black Vivida band from the head end, showing the plain circle, the small pin hole beside it and the row of holes on the tail tucked underneath."
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full"
-            />
+            <BandParts species={shown} />
             <Body as="figcaption" size="sm" tone="muted">
-              Computer render of the closure. We haven&rsquo;t tested it on a
-              wrist yet.
+              Computer render. The first bands aren&rsquo;t made yet.
             </Body>
           </figure>
+        </Section>
+
+        {/* How it closes. The pictures are labelled as renders because the first
+            silicone pour has not happened yet, and this page never describes as
+            built what is not built. */}
+        <Section tone="panel">
+          <SectionHeader
+            title="There's no buckle"
+            lead="We want a band that the wearer can't easily undo and that a caregiver can open with a pin. We're still designing how it locks."
+          />
+          <ClosureSteps />
+          <Body size="sm" tone="muted">
+            Computer renders of the closure. We haven&rsquo;t tested it on a
+            wrist yet.
+          </Body>
         </Section>
 
         {/* What a stranger does with it. */}
@@ -221,6 +221,12 @@ export default function Consumer() {
         >
           <SectionHeader title="How a helper finds your number" />
           <TapDemo species={species} />
+          <div className="max-w-3xl space-y-8">
+            <Display as="h3" size="m">
+              There are two ways to read it
+            </Display>
+            <PictureSteps steps={READ_WAYS} ordered={false} />
+          </div>
           <dl className="max-w-3xl space-y-6">
             {FACTS.map((f) => (
               <div

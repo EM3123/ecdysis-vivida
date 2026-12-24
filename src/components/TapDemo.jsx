@@ -51,7 +51,7 @@ export default function TapDemo({ species }) {
         data-ascii-avoid
         className="relative mx-auto flex h-80 w-full max-w-md items-center justify-between gap-4"
       >
-        <div ref={bandRef} className="relative w-40 shrink-0 sm:w-48">
+        <div ref={bandRef} className="relative w-40 shrink-0 sm:w-56">
           <img
             src={species.image}
             alt={`The ${species.name} band.`}
@@ -60,6 +60,13 @@ export default function TapDemo({ species }) {
             loading="lazy"
             className="block h-auto w-full"
           />
+          {/* Where to aim. It goes once the card is open. */}
+          {!read && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[81%] left-[53%] size-9 -translate-1/2 rounded-full border-3 border-accent-fill sm:size-11"
+            />
+          )}
           {/* One ring round the circle on the band, once, as the phone comes
               near. It sits 53% across and 81% down in every render. */}
           {(near || read) && (
@@ -109,8 +116,10 @@ export default function TapDemo({ species }) {
                 </p>
               </>
             ) : (
-              <p className="m-auto text-center text-xs leading-snug text-muted">
-                {dragging ? "Closer…" : "Drag this phone to the band"}
+              <p className="m-auto text-center text-sm leading-snug text-body">
+                {dragging
+                  ? "Closer…"
+                  : "Drag this phone to the ring on the band"}
               </p>
             )}
           </div>
