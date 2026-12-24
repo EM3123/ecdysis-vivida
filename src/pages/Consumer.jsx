@@ -70,6 +70,7 @@ const STATUS = [
 export default function Consumer() {
   const { picked: species, shown, theme, pick, choice, group } = useDesign();
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState(""); // hidden from people; bots fill it
   const [state, setState] = useState("idle");
   const live = isWaitlistLive();
   const reserveLive = isReservationLive();
@@ -90,6 +91,7 @@ export default function Consumer() {
         },
         body: JSON.stringify({
           email,
+          website,
           species: species.name,
           source: "consumer-page",
         }),
@@ -414,18 +416,32 @@ export default function Consumer() {
             {state === "done" ? (
               <Callout tone="onNight" title="You&rsquo;re on the list">
                 We&rsquo;ll email you when there&rsquo;s a date. You can leave
-                the list at any time.
+                the list by replying to any email we send.
               </Callout>
             ) : (
               <form
                 onSubmit={submit}
                 className="mx-auto flex max-w-md flex-col gap-3 text-left sm:flex-row"
               >
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
                 <div className="flex-1">
                   <Field
                     id="waitlist-email"
                     label="Email address"
-                    hint={live ? null : "Sign-ups aren't open yet."}
+                    hint={
+                      live
+                        ? "We'll only use it to email you about Vivida."
+                        : "Sign-ups aren't open yet."
+                    }
                     tone="night"
                   >
                     <TextInput
