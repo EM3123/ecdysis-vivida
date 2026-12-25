@@ -48,8 +48,8 @@ export default function DotGrid() {
             cy={c.y}
             r={RADIUS}
             variants={dot}
-            fill={c.wears ? "none" : "#1c1a3a"}
-            stroke={c.wears ? "#c23a22" : "none"}
+            fill={c.wears ? "none" : "#4a0716"}
+            stroke={c.wears ? "#4a0716" : "none"}
             strokeWidth={c.wears ? 2 : 0}
           />
         ))}
@@ -58,7 +58,7 @@ export default function DotGrid() {
       <figcaption className="flex flex-wrap gap-x-6 gap-y-2 font-sans text-xs text-ash-600">
         <span className="flex items-center gap-2">
           <svg width="14" height="14" aria-hidden="true">
-            <circle cx="7" cy="7" r="6" fill="#1c1a3a" />
+            <circle cx="7" cy="7" r="6" fill="#4a0716" />
           </svg>
           76 don&rsquo;t wear an ID bracelet or shoe tag
         </span>
@@ -69,7 +69,7 @@ export default function DotGrid() {
               cy="7"
               r="5"
               fill="none"
-              stroke="#c23a22"
+              stroke="#4a0716"
               strokeWidth="2"
             />
           </svg>

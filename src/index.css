@@ -19,20 +19,20 @@
 
 @theme {
   /* ---- 3. Scales: typography ------------------------------------------- */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Familjen Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Dela Gothic One", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-serif);
   --font-mono:
-    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Fluid display sizes. Each one grows smoothly between a phone and a laptop. */
-  --text-display-xl: clamp(2.3rem, 1.3rem + 3.2vw, 3.9rem);
-  --text-display-xl--line-height: 1.05;
-  --text-display-l: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem);
+  --text-display-xl: clamp(2.9rem, 1rem + 8vw, 8.5rem);
+  --text-display-xl--line-height: 0.98;
+  --text-display-l: clamp(1.9rem, 1.2rem + 3.2vw, 4rem);
   --text-display-l--line-height: 1.08;
-  --text-display-m: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --text-display-m: clamp(1.5rem, 1.2rem + 1.4vw, 2.4rem);
   --text-display-m--line-height: 1.16;
-  --text-display-s: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-display-s: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
   --text-display-s--line-height: 1.25;
 
   /* Labels: the small print that names things. */
@@ -56,33 +56,33 @@
   --container-reading: 42rem;
 
   /* ---- 1. Palette: the deck's colours, by hue and step ------------------ */
-  --color-bone-50: #fffdf8;
-  --color-bone-100: #fef7ee;
-  --color-bone-200: #f2e7d8;
+  --color-bone-50: #ffe9ee;
+  --color-bone-100: #f9b4c6;
+  --color-bone-200: #f29fb5;
 
-  --color-ink-900: #14122c;
-  --color-ink-800: #1c1a3a;
-  --color-ink-700: #2a2652;
-  --color-ink-600: #3a3566;
+  --color-ink-900: #4a0716;
+  --color-ink-800: #4a0716;
+  --color-ink-700: #560a1c;
+  --color-ink-600: #7a0d27;
 
-  --color-ash-600: #57527a;
-  --color-ash-500: #6f6a93;
-  --color-ash-400: #c9c4e6;
+  --color-ash-600: #641228;
+  --color-ash-500: #7d2a40;
+  --color-ash-400: #f6c3d0;
 
-  --color-gold-600: #ffc940;
-  --color-gold-800: #8a5f00;
+  --color-gold-600: #ffcb2e;
+  --color-gold-800: #8c2400;
 
-  --color-coral: #ff6a4d;
-  --color-coral-700: #c23a22;
-  --color-teal: #2bb5a0;
-  --color-teal-700: #1a7d6e;
-  --color-amber-soft: #fed468;
+  --color-coral: #f0452f;
+  --color-coral-700: #9a1b14;
+  --color-teal: #0b7a59;
+  --color-teal-700: #07503a;
+  --color-amber-soft: #ffdf7a;
 
-  --color-mamba: #1c1a3a;
-  --color-komodo: #2bb5a0;
-  --color-boa: #4257f5;
-  --color-leucistic: #fed468;
-  --color-coralsnake: #ff6a4d;
+  --color-mamba: #4a0716;
+  --color-komodo: #0b7a59;
+  --color-boa: #2238b8;
+  --color-leucistic: #ffdf7a;
+  --color-coralsnake: #f0452f;
 
   /* ---- 2. Semantic roles: what a colour is for -------------------------- */
   --color-canvas: var(--color-bone-50);
@@ -121,8 +121,9 @@
     background: var(--color-canvas);
     color: var(--color-body);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -133,8 +134,8 @@
   h4 {
     font-family: var(--font-display);
     color: var(--color-strong);
-    font-weight: 500;
-    letter-spacing: -0.012em;
+    font-weight: 400;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -168,7 +169,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-focus);
+    outline: 3px solid currentColor;
     outline-offset: 3px;
     border-radius: 4px;
   }

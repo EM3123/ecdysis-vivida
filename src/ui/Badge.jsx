@@ -58,7 +58,7 @@ export function Stat({
       <div
         className={cx(
           size === "lg" ? "text-4xl md:text-5xl" : "text-2xl",
-          "font-display font-medium leading-none",
+          "font-display font-normal leading-none",
         )}
       >
         {hasValue ? (

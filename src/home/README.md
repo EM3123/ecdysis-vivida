@@ -7,3 +7,10 @@
 
 `public/models/phone.glb` is from github.com/heygen-com/hyperframes (Apache 2.0). The maker's logo is hidden in `scene.js`.
 In dev, `window.vividaScene.step(1 / 60)` moves the scene by hand for screenshots.
+
+Used on every page:
+
+- `designs.js`: the five bands, with their colours, page colours and what each one says.
+- `BandStage.jsx`: one band on its own, without the phone. It loads when it comes near the screen.
+- `SignUp.jsx`: the email signup. What you type is written into the scales. It posts to `/api/waitlist`.
+- `SnakePit.jsx`: the strip in the footer where the text snakes crawl. They need empty space, and on a phone the sections above have none.

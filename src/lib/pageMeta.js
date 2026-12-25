@@ -82,7 +82,7 @@ export const NOT_FOUND = {
   path: "/404",
   name: "Not found",
   title: "Page not found" + TITLE_SUFFIX,
-  description: "We can't find this page",
+  description: "We can’t find this page",
   indexed: false,
   sitemap: false,
   priority: 0,
@@ -232,7 +232,7 @@ export function staticFallbackHtml(faq, routes = ROUTES) {
     .filter((r) => r.sitemap && r.path !== "/")
     .map((r) => `        <li><a href="${r.path}">${esc(r.title)}</a></li>`);
   return [
-    '<main style="max-width:42rem;margin:0 auto;padding:2rem 1.25rem;font-family:Inter,system-ui,sans-serif;line-height:1.6">',
+    '<main style="max-width:42rem;margin:0 auto;padding:2rem 1.25rem;font-family:system-ui,sans-serif;line-height:1.6">',
     "      <h1>Vivida: a medical ID band a phone can read</h1>",
     `      <p>${esc(routes[0].description)}</p>`,
     "      <ul>",

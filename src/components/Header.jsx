@@ -1,107 +1,38 @@
-import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import Logo from "./Logo.jsx";
-import MotionToggle from "./MotionToggle.jsx";
+import { useStill } from "../home/useStill.js";
+import "../home/home.css";
 
-// The one header for every page. On a wide screen the links sit inline. Below
-// the medium breakpoint they move into a menu button, which the v1 site did not
-// have: the links were simply squeezed, and a thumb could not reliably hit them.
-// The menu closes on Escape, on a choice, and when the route changes, and it
-// hands focus back to its button, so keyboard and screen-reader users are never
-// left stranded inside a closed menu.
+// The one header for every page: the name, two links and the pause button. It
+// sits on the page's own colour and scrolls away with it. There are few enough
+// links to show them all on a phone, so there is no menu button.
 
-const DEFAULT_LINKS = [
+const LINKS = [
   { to: "/consumer", label: "The band" },
   { to: "/research", label: "Evidence" },
 ];
 
-export default function Header({ links = DEFAULT_LINKS, right = null }) {
+export default function Header({ links = LINKS, right = null }) {
   const { pathname } = useLocation();
-  const [open, setOpen] = useState(false);
-  const [seenPath, setSeenPath] = useState(pathname);
-  const menuId = useId();
-  const buttonRef = useRef(null);
-
-  // Close the menu when the page changes. Done during render, not in an effect,
-  // so the closed state is what the first paint after navigation shows.
-  if (pathname !== seenPath) {
-    setSeenPath(pathname);
-    setOpen(false);
-  }
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (e) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        buttonRef.current?.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  const linkClass = (active) =>
-    `btn hover:bg-well ${active ? "text-strong" : "text-muted hover:text-strong"}`;
-
+  const { paused, reduced, toggle } = useStill();
   return (
-    <header
-      data-ascii-pinned="top"
-      className="no-print fixed inset-x-0 top-0 z-50 border-b border-rule bg-canvas"
-    >
-      <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-6">
-        <Logo />
-
-        <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              aria-current={pathname === l.to ? "page" : undefined}
-              className={linkClass(pathname === l.to)}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          {right}
-          <MotionToggle />
+    <header className="vh-nav no-print">
+      <Link to="/" className="vh-name">Vivida</Link>
+      <nav className="vh-links" aria-label="Main">
+        {links.map((l) => (
+          <Link key={l.to} to={l.to} aria-current={pathname === l.to ? "page" : undefined}>
+            {l.label}
+          </Link>
+        ))}
+        {right}
+        {!reduced && (
           <button
-            ref={buttonRef}
             type="button"
-            aria-expanded={open}
-            aria-controls={menuId}
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="btn btn-sm btn-round text-strong hover:bg-well md:hidden"
+            onClick={toggle}
+            aria-label={paused ? "Play motion" : "Pause motion"}
           >
-            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            {paused ? "Play" : "Pause"}
           </button>
-        </div>
-      </div>
-
-      <nav
-        id={menuId}
-        aria-label="Primary mobile"
-        hidden={!open}
-        className="border-t border-rule bg-canvas px-6 py-4 md:hidden"
-      >
-        <ul className="space-y-1">
-          {links.map((l) => (
-            <li key={l.to}>
-              <Link
-                to={l.to}
-                aria-current={pathname === l.to ? "page" : undefined}
-                className="flex min-h-12 items-center rounded-chip px-3 text-base text-strong no-underline hover:bg-well"
-              >
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        )}
       </nav>
     </header>
   );

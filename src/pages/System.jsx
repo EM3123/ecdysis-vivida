@@ -40,7 +40,7 @@ function RoleCard({ role }) {
       <div
         aria-hidden="true"
         className="flex h-13 w-13 items-center justify-center rounded-chip border border-rule font-display text-sm font-medium"
-        style={{ background: value, color: bg ?? "#14122c" }}
+        style={{ background: value, color: bg ?? "#4a0716" }}
       >
         Aa
       </div>
@@ -94,7 +94,7 @@ export default function System() {
         <Section tone="canvas" size="sm" className="pt-32" width="reading">
           <Label as="p">Design system</Label>
           <h1 className="text-4xl md:text-5xl">
-            Warm paper, indigo ink, and five designs.
+            Pink paper, cherry ink and five designs
           </h1>
           <Body tone="muted" className="max-w-prose text-base">
             Three layers. The palette is the deck&rsquo;s colours by name.
@@ -154,12 +154,12 @@ export default function System() {
                 </Label>
                 <p
                   className={
-                    t.value === "Schibsted Grotesk"
-                      ? "font-display text-3xl font-medium text-strong"
+                    t.value === "Dela Gothic One"
+                      ? "font-display text-3xl font-normal text-strong"
                       : "font-sans text-lg text-body"
                   }
                 >
-                  {t.value === "Schibsted Grotesk"
+                  {t.value === "Dela Gothic One"
                     ? "The medical ID that speaks for them."
                     : "Soft silicone, no metal, nothing to catch."}
                 </p>
@@ -176,7 +176,7 @@ export default function System() {
                 FIG 0042 · 76 of 100 · 504 bytes
               </p>
               <Body size="sm" tone="muted">
-                JetBrains Mono. Used for labels, the byte meter, the note
+                Martian Mono. Used for labels, the byte meter, the note
                 numbers and anything a reader compares.
               </Body>
             </Card>

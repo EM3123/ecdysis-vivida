@@ -35,6 +35,7 @@ import {
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { createPhoneScreen } from "./phoneScreen.js";
+import { DESIGNS } from "./designs.js";
 import { createSkin, GLYPHS } from "./skin.js";
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -162,7 +163,8 @@ varying vec2 vBand;
 uniform sampler2D uRelief, uOwner, uSkin, uAtlas;
 uniform vec2 uGrid;
 uniform float uTurn, uCircle;
-uniform vec3 uInk, uLit, uLine;
+uniform vec3 uInk, uLit, uLine, uMark;
+uniform float uDarkLit, uTwoTone;
 float discRelief(vec2 p){
   float d = length(p - vec2(${CIRCLE_AT.toFixed(1)}, 0.));
   float h = -.62 * (1. - smoothstep(4.5, 4.95, d)) + .34 * exp(-pow((d - 5.3) / .32, 2.));
@@ -211,8 +213,9 @@ function patch(material, uniforms) {
         /* glsl */ `${SURFACE}
         diffuseColor.rgb *= 1. + scaly * (cell.b - .5) * .16;
         diffuseColor.rgb = mix(diffuseColor.rgb, uInk, gap * .62);
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * .5, wake * .6);
-        diffuseColor.rgb = mix(diffuseColor.rgb, uInk, inkOn * (1. - wake) * .92);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * .5, wake * .6 * (1. - uDarkLit));
+        diffuseColor.rgb = mix(diffuseColor.rgb, uMark, inkOn * (1. - wake) * .92);
+        diffuseColor.rgb = mix(diffuseColor.rgb, uInk, inkOn * wake * uDarkLit);
         diffuseColor.rgb = mix(diffuseColor.rgb, uLine, lineOn);
         diffuseColor.rgb = mix(diffuseColor.rgb, uInk, 1. - smoothstep(.8, 1., length(bp - vec2(${HOLE_AT.toFixed(1)}, 0.))));
         float ringLight = uCircle * exp(-pow((dCircle - 5.) / .34, 2.));`,
@@ -237,8 +240,8 @@ function patch(material, uniforms) {
         "#include <emissivemap_fragment>",
         /* glsl */ `#include <emissivemap_fragment>
         float side = step(.5, fract(centre.y));
-        vec3 lit = mix(uLit, uLit * vec3(1., .5, .4), side);
-        totalEmissiveRadiance += lit * inkOn * wake + uLit * ringLight;`,
+        vec3 lit = mix(uLit, uLit * vec3(1., .5, .4), side * uTwoTone);
+        totalEmissiveRadiance += lit * inkOn * wake * (1. - uDarkLit) + uLit * ringLight;`,
       );
   };
 }
@@ -277,9 +280,36 @@ function layoutFor(w, h, tall, wordsEnd = 0) {
   };
 }
 
+// A band on its own, in a box w by h, with its head toward the right.
+function strapLayoutFor(w, h) {
+  if (w < 760) {
+    const band = Math.min(w * 0.215, h * 0.3);
+    const top = h * 0.3;
+    const low = h * 0.74;
+    return {
+      band,
+      path: [
+        [w * 3, low - 30], [w * 1.5, low - 14], [w * 0.98, low], [w * 0.62, low + 8],
+        [w * 0.3, low + 2], [w * 0.13, (top + low) / 2], [w * 0.3, top + 4],
+        [w * 0.6, top + 8], [w * 0.86, top - 4],
+      ],
+    };
+  }
+  return {
+    band: Math.min(h * 0.44, w * 0.12, 190),
+    path: [
+      [-w * 0.9, h * 0.6], [-w * 0.2, h * 0.66], [w * 0.12, h * 0.42], [w * 0.38, h * 0.52],
+      [w * 0.64, h * 0.56], [w * 0.92, h * 0.44],
+    ],
+  };
+}
+
 /* ---------- scene -------------------------------------------------------- */
 
-export function createScene({ canvas, section, handle, onState }) {
+// Without a handle there is no phone: just the band, which can be given words
+// and a colour.
+export function createScene({ canvas, section, handle = null, onState, design = "coral" }) {
+  const alone = !handle;
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
@@ -323,6 +353,9 @@ export function createScene({ canvas, section, handle, onState }) {
     uAtlas: { value: bakeLetters() },
     uGrid: { value: new Vector2(skin.cols, skin.rows) },
     uTurn: { value: 1000 },
+    uMark: { value: rgb("#6a0f1c") },
+    uDarkLit: { value: 0 },
+    uTwoTone: { value: alone ? 0 : 1 },
     uCircle: { value: 0 },
     uInk: { value: rgb("#6a0f1c") },
     uLit: { value: rgb("#fff1d8") },
@@ -335,6 +368,16 @@ export function createScene({ canvas, section, handle, onState }) {
     clearcoatRoughness: 0.5,
   });
   patch(rubber, uniforms);
+  const setDesign = (key) => {
+    const d = DESIGNS[key];
+    rubber.color.set(d.body);
+    uniforms.uInk.value = rgb(d.ink);
+    uniforms.uMark.value = rgb(d.mark ?? d.ink);
+    uniforms.uLine.value = rgb(d.line);
+    uniforms.uDarkLit.value = d.darkLetters ? 1 : 0;
+    ground.material.color.set(d.shadow);
+  };
+  setDesign(design);
 
   const N = STATIONS + 1;
   const positions = new Float32Array(N * RING * 3);
@@ -371,7 +414,8 @@ export function createScene({ canvas, section, handle, onState }) {
   );
   glass.position.z = 0.0072;
   let phoneReady = false;
-  new GLTFLoader().load("/models/phone.glb", ({ scene: model }) => {
+  phone.visible = !alone;
+  if (!alone) new GLTFLoader().load("/models/phone.glb", ({ scene: model }) => {
     if (dead) return;
     model.traverse((o) => {
       if (!o.isMesh) return;
@@ -407,6 +451,7 @@ export function createScene({ canvas, section, handle, onState }) {
   const look = { a: 0, v: 0, lift: 1 };
   const ph = { x: 0, y: 0, z: 0, r: 0, vx: 0, vy: 0, placed: false, drag: false, dx: 0, dy: 0 };
   const read = { mode: "wait", t: 0, front: -1, held: false, auto: 0, demoed: false };
+  const speech = { on: false, front: 0 };
   const circle = new Vector3();
   let circleAngle = 0;
   const spine = new Float32Array(N * 3);
@@ -414,12 +459,14 @@ export function createScene({ canvas, section, handle, onState }) {
   const toWorld = (x, y) => [x - W / 2, H / 2 - y];
 
   const title = section.querySelector("h1");
-  const titleEnd = () => title.offsetTop + title.offsetHeight;
+  const titleEnd = () => (title ? title.offsetTop + title.offsetHeight : 0);
   const resize = () => {
     const box = section.getBoundingClientRect();
     W = box.width;
     H = box.height;
-    L = layoutFor(W, H, window.matchMedia(TALL).matches, titleEnd());
+    L = alone
+      ? strapLayoutFor(W, H)
+      : layoutFor(W, H, window.matchMedia(TALL).matches, titleEnd());
     q = L.band / STRAP;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, W < 760 ? 2.5 : 2));
     renderer.setSize(W, H, false);
@@ -458,7 +505,7 @@ export function createScene({ canvas, section, handle, onState }) {
       if (Math.cos(a) < 0) turnAt = i;
       last = a;
     }
-    const turnCol = Math.floor(((1 - turnAt / 500) * curveLength) / q / SCALE_LONG);
+    const turnCol = turnAt === 0 ? skin.cols : Math.floor(((1 - turnAt / 500) * curveLength) / q / SCALE_LONG);
     uniforms.uTurn.value = turnCol;
     skin.setTurn(turnCol);
     ph.placed = false;
@@ -588,10 +635,20 @@ export function createScene({ canvas, section, handle, onState }) {
     onState?.(mode);
   };
 
+  const wakeAll = (seconds) => {
+    for (let r = -skin.half; r <= skin.half; r += 1)
+      for (let c = 0; c < skin.cols; c += 1) skin.excite(c, r, seconds);
+  };
+
   const settle = () => {
     entered = 1;
     look.a = 0;
     buildBand();
+    if (alone) {
+      wakeAll(1e9);
+      skin.step(5, 0);
+      return;
+    }
     read.held = true;
     read.auto = 1e9;
     ph.placed = false;
@@ -599,8 +656,7 @@ export function createScene({ canvas, section, handle, onState }) {
     setMode("card");
     read.t = 1.2;
     read.front = 1e4;
-    for (let r = -skin.half; r <= skin.half; r += 1)
-      for (let c = 0; c < skin.cols; c += 1) skin.excite(c, r, 1e9);
+    wakeAll(1e9);
     skin.step(5, 0);
     uniforms.uCircle.value = 1;
   };
@@ -691,6 +747,20 @@ export function createScene({ canvas, section, handle, onState }) {
     buildBand();
     entered = raw;
 
+    if (alone) {
+      // Words run back from the head and stay up as long as they are wanted.
+      if (speech.on) {
+        speech.front += dt * 90;
+        for (let c = 0; c < skin.cols; c += 1)
+          if (c * SCALE_LONG < speech.front)
+            for (let r = -skin.half; r <= skin.half; r += 1) skin.excite(c, r, 0.5);
+      }
+      if (pointer.on && time - pointer.moved < 0.25) exciteNear(pointer.x, pointer.y, 5.4, 0.9);
+      skin.step(dt, time);
+      skinTex.needsUpdate = true;
+      return;
+    }
+
     if (read.auto > 0) read.auto -= dt;
     movePhone(dt);
 
@@ -735,7 +805,7 @@ export function createScene({ canvas, section, handle, onState }) {
     if (still) buildBand();
     const animated = read.mode === "read" || (read.mode === "card" && read.t < 60);
     const k = `${read.mode}|${name}|${animated ? Math.floor(read.t * 30) : 0}`;
-    if (k !== lastKey) {
+    if (!alone && k !== lastKey) {
       screen.draw({ mode: read.mode, t: read.t, name });
       screenTex.needsUpdate = true;
       lastKey = k;
@@ -808,9 +878,9 @@ export function createScene({ canvas, section, handle, onState }) {
   };
   section.addEventListener("pointermove", onMove);
   section.addEventListener("pointerleave", onLeave);
-  handle.addEventListener("pointerdown", onGrab);
-  handle.addEventListener("pointerup", onDrop);
-  handle.addEventListener("pointercancel", onCancel);
+  handle?.addEventListener("pointerdown", onGrab);
+  handle?.addEventListener("pointerup", onDrop);
+  handle?.addEventListener("pointercancel", onCancel);
   document.addEventListener("visibilitychange", run);
   const eye = new IntersectionObserver(([en]) => {
     visible = en.isIntersecting;
@@ -821,6 +891,22 @@ export function createScene({ canvas, section, handle, onState }) {
   size.observe(section);
 
   return {
+    setDesign(key) {
+      setDesign(key);
+      paint();
+    },
+    // Write words in the scales. With `restart` they run back from the head.
+    say(words, { on = true, restart = true } = {}) {
+      skin.setMessage(words, true);
+      if (restart) {
+        speech.front = 0;
+        for (let r = -skin.half; r <= skin.half; r += 1)
+          for (let c = 0; c < skin.cols; c += 1) skin.release(c, r);
+      }
+      speech.on = on;
+      skin.step(0, time);
+      paint();
+    },
     hold() {
       read.demoed = true;
       if (still) return;
@@ -840,7 +926,7 @@ export function createScene({ canvas, section, handle, onState }) {
       if (still) {
         if (curve) settle();
       } else {
-        read.auto = 2;
+        read.auto = alone ? 0 : 2;
         read.demoed = true;
         for (let r = -skin.half; r <= skin.half; r += 1)
           for (let c = 0; c < skin.cols; c += 1) skin.release(c, r);
@@ -863,9 +949,9 @@ export function createScene({ canvas, section, handle, onState }) {
       document.removeEventListener("visibilitychange", run);
       section.removeEventListener("pointermove", onMove);
       section.removeEventListener("pointerleave", onLeave);
-      handle.removeEventListener("pointerdown", onGrab);
-      handle.removeEventListener("pointerup", onDrop);
-      handle.removeEventListener("pointercancel", onCancel);
+      handle?.removeEventListener("pointerdown", onGrab);
+      handle?.removeEventListener("pointerup", onDrop);
+      handle?.removeEventListener("pointercancel", onCancel);
       geometry.dispose();
       rubber.dispose();
       renderer.dispose();

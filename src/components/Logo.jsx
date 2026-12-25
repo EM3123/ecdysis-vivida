@@ -43,7 +43,7 @@ export default function Logo({ to = "/", className = "text-strong" }) {
       aria-label="Vivida, home"
     >
       <BandMark size={26} />
-      <span className="font-display text-xl font-medium tracking-tight">
+      <span className="font-display text-xl font-normal tracking-tight">
         Vivida
       </span>
     </Link>

@@ -1,17 +1,13 @@
 import { Link } from "react-router-dom";
-import ContentsMenu from "./ContentsMenu.jsx";
 import DotGrid from "./DotGrid.jsx";
 import Footer from "./Footer.jsx";
 import Header from "./Header.jsx";
 import ParadoxDiagram from "./ParadoxDiagram.jsx";
 import PresentBiasChart from "./PresentBiasChart.jsx";
-import ScrollProgress from "./ScrollProgress.jsx";
-import SectionRail from "./SectionRail.jsx";
 import SourceTools from "./SourceTools.jsx";
 import { SECTIONS } from "./sections.js";
 import { renderAlt, SPECIES } from "./species.js";
 import { NOTES } from "./notes.js";
-import { useActiveSection } from "./useActiveSection.js";
 import Callout from "../ui/Callout.jsx";
 import Section, { SectionHeader } from "../ui/Section.jsx";
 import { Badge } from "../ui/Badge.jsx";
@@ -106,40 +102,16 @@ const FALSIFIERS = [
 const band = SPECIES.find((s) => s.key === "komodo");
 
 export default function VividaEducational() {
-  const activeSection = useActiveSection(SECTION_IDS);
-
-  const jumpTo = (id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-      block: "start",
-    });
-  };
-
   return (
     <div className="flex min-h-screen flex-col bg-canvas">
-      <ScrollProgress />
-      <SectionRail active={activeSection} onJump={jumpTo} />
-      <Header right={<ContentsMenu active={activeSection} onJump={jumpTo} />} />
+      <Header />
 
       <main id="top" className="flex-1">
         {/* Hero. The claim, and the object that the claim is about. */}
         <Section
-          ascii
-          asciiProps={{
-            color: "#57527a",
-            opacity: 0.08,
-            snakeOpacity: 0.45,
-            snakes: 4,
-            cell: 11,
-          }}
-          tone="canvas"
           size="lg"
-          className="pt-32"
-          innerClassName="[&>*]:max-w-reading"
+          className="bg-[#ffcb2e]"
+          innerClassName="[&>p]:max-w-reading"
         >
           <Display as="h1" size="xl">
             Why medical IDs come off
@@ -151,20 +123,23 @@ export default function VividaEducational() {
             look medical, and apps need a phone that the person often
             isn&rsquo;t carrying.
           </Lead>
+          <nav aria-label="On this page" className="flex flex-wrap gap-x-6">
+            {SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="inline-flex min-h-11 items-center font-bold underline decoration-2 hover:bg-night hover:text-on-night"
+              >
+                {s.label}
+              </a>
+            ))}
+          </nav>
         </Section>
 
         {/* I. Wandering. */}
         <Section
           id="wandering"
-          tone="panel"
-          ascii
-          asciiProps={{
-            color: "#57527a",
-            opacity: 0.06,
-            snakeOpacity: 0.4,
-            snakes: 3,
-            cell: 11,
-          }}
+          className="bg-[#f9b4c6]"
         >
           <div className="grid items-start gap-14 md:grid-cols-2">
             <div className="space-y-8">
@@ -199,9 +174,9 @@ export default function VividaEducational() {
         </Section>
 
         {/* II. Dementia. */}
-        <Section id="dementia">
+        <Section id="dementia" className="bg-[#cdb6f2]">
           <SectionHeader
-            title="7.4 million Americans live with Alzheimer's, and many of them wander too"
+            title="7.4 million Americans live with Alzheimer’s, and many of them wander too"
             lead={
               <>
                 The 7.4 million figure comes from the Alzheimer&rsquo;s
@@ -226,19 +201,11 @@ export default function VividaEducational() {
         {/* III. Why IDs come off. */}
         <Section
           id="comes-off"
-          tone="panel"
-          ascii
-          asciiProps={{
-            color: "#57527a",
-            opacity: 0.06,
-            snakeOpacity: 0.4,
-            snakes: 3,
-            cell: 11,
-          }}
+          
         >
           <SectionHeader
             title="Three reasons people go without an ID"
-            lead="The first two are about IDs that a family owns but the person won't wear. The third is about apps and trackers."
+            lead="The first two are about IDs that a family owns but the person won’t wear. The third is about apps and trackers."
           />
           <div className="space-y-16">
             {MECHANISMS.map((m) => (
@@ -270,7 +237,7 @@ export default function VividaEducational() {
         </Section>
 
         {/* IV. The loop it creates. */}
-        <Section id="loop">
+        <Section id="loop" className="bg-[#9fd3f2]">
           <SectionHeader title="What happens after a family buys an ID" />
           <div>
             <ParadoxDiagram />
@@ -280,14 +247,7 @@ export default function VividaEducational() {
         {/* V. The band. */}
         <Section
           id="band"
-          ascii
-          asciiProps={{
-            color: "#57527a",
-            opacity: 0.06,
-            snakeOpacity: 0.4,
-            snakes: 3,
-            cell: 11,
-          }}
+          className="bg-[#f9b4c6]"
         >
           <SectionHeader
             title="A soft band the wearer chooses"
@@ -326,7 +286,7 @@ export default function VividaEducational() {
         </Section>
 
         {/* VI. How it works. */}
-        <Section id="how" tone="panel">
+        <Section id="how" className="bg-[#ffcb2e]">
           <SectionHeader title="How a caregiver sets it up and a helper reads it" />
           <ol className="max-w-prose list-decimal space-y-4 pl-5 marker:text-muted">
             {STEPS.map((s) => (
@@ -338,8 +298,7 @@ export default function VividaEducational() {
           </ol>
           <div className="max-w-prose space-y-4">
             <Body>
-              The NFC tag has no battery. A phone held close powers it, and it
-              works with no signal. Phones differ in how well they read the tag,
+              The NFC tag has no battery. A phone held close powers it. Phones differ in how well they read the tag,
               so the band also has a QR code.
               <Ref n={10} />
             </Body>
@@ -373,7 +332,7 @@ export default function VividaEducational() {
         </Section>
 
         {/* Notes. Every claim above points here. */}
-        <Section id="notes" tone="panel">
+        <Section id="notes">
           <SectionHeader title="Sources for each claim" />
           <SourceTools />
           <ol className="max-w-reading border-b border-rule [--row-rule:var(--color-rule)]">
@@ -411,4 +370,3 @@ export default function VividaEducational() {
   );
 }
 
-const SECTION_IDS = SECTIONS.map((s) => s.id);

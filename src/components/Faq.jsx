@@ -6,7 +6,7 @@ import { FAQ } from "../data/faq.js";
 // a reader can scan the questions and open the ones they need.
 export default function Faq({ items = FAQ }) {
   return (
-    <div className="border-t border-rule">
+    <div className="border-t-2 border-strong">
       {items.map((item, i) => (
         <Disclosure key={item.q} summary={item.q} defaultOpen={i === 0}>
           <p>{item.a}</p>

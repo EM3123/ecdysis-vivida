@@ -6,7 +6,7 @@
 // here, so it can be tested in Node.
 
 export const GLYPHS =
-  " .:-=+*#%@/\\<>(){}[]|~^&$?!ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜÝŁŚŠŻŽ";
+  " .:-=+*#%@/\\<>(){}[]|~^&$?!ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'_ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØÙÚÛÜÝŁŚŠŻŽ";
 const CODE = new Map([...GLYPHS].map((ch, i) => [ch, i]));
 export const glyphCode = (ch) => CODE.get(ch) ?? CODE.get(ch.toUpperCase()) ?? 0;
 
@@ -39,8 +39,12 @@ export function createSkin(cols, rows) {
   let message = "";
   let turn = cols; // columns past this one run the other way across the page
 
-  const setMessage = (name) => {
-    message = messageFor(name);
+  let alone = false; // every row carries the message, with no details between
+
+  const setMessage = (name, only = false) => {
+    // Scales are wide apart, so words on their own need bigger gaps to read.
+    message = only ? `${name.toUpperCase().replaceAll(" ", "  ")}   ` : messageFor(name);
+    alone = only;
   };
   setMessage("Sam");
 
@@ -48,7 +52,7 @@ export function createSkin(cols, rows) {
     const flipped = c >= turn;
     const along = flipped ? c - turn : turn - c;
     const row = flipped ? -r : r;
-    const line = row % 2 ? DETAILS : message;
+    const line = row % 2 && !alone ? DETAILS : message;
     return line[mod(along + row * 7, line.length)];
   };
 

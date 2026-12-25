@@ -15,9 +15,9 @@ export default function Disclosure({
   return (
     <details
       open={defaultOpen || undefined}
-      className={cx("group border-b border-rule", className)}
+      className={cx("group border-b-2 border-strong", className)}
     >
-      <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-6 py-4 text-left text-base font-medium text-strong focus-visible:outline-2 focus-visible:outline-offset-4">
+      <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-6 py-4 text-left text-lg font-semibold text-strong focus-visible:outline-2 focus-visible:outline-offset-4">
         <span>{summary}</span>
         <ChevronDown
           size={18}
@@ -25,7 +25,7 @@ export default function Disclosure({
           className="mt-1 shrink-0 text-muted transition-transform duration-200 ease-standard group-open:rotate-180"
         />
       </summary>
-      <div className="max-w-reading pb-6 text-sm leading-relaxed text-body">
+      <div className="max-w-reading pb-6 text-base leading-relaxed text-body">
         {children}
       </div>
     </details>

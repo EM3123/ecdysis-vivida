@@ -15,8 +15,8 @@ const EVENT_X = LEFT + 20 * STEP;
 const EVENT_H = 152; // the emergency, when it finally arrives
 const DISCOUNTED_H = 9; // the same event, valued from this morning
 
-const COST = "#ff6a4d";
-const INK = "#1c1a3a";
+const COST = "#f0452f";
+const INK = "#4a0716";
 
 const bar = {
   hidden: { scaleY: 0 },
@@ -27,7 +27,7 @@ export default function PresentBiasChart() {
   return (
     <figure className="space-y-4">
       <motion.svg
-        viewBox="0 0 640 268"
+        viewBox="36 6 596 240"
         className="w-full"
         role="img"
         aria-label="A sketch comparing two things over time. A small discomfort repeats every day from today onward. One large benefit comes once, on an unplanned future day. Seen from today, that benefit looks very small, so the daily discomfort can outweigh it."
@@ -42,7 +42,7 @@ export default function PresentBiasChart() {
           y1={BASE}
           x2={RIGHT + 24}
           y2={BASE}
-          stroke="#f2e7d8"
+          stroke={INK}
           strokeWidth="1.5"
         />
 
@@ -97,7 +97,7 @@ export default function PresentBiasChart() {
         <motion.path
           d={`M ${EVENT_X + 8} ${BASE - EVENT_H + 6} C ${EVENT_X + 52} ${BASE - EVENT_H + 10}, ${EVENT_X + 52} ${BASE - 46}, ${EVENT_X + 31} ${BASE - DISCOUNTED_H - 9}`}
           fill="none"
-          stroke="#57527a"
+          stroke={INK}
           strokeWidth="1.25"
           strokeDasharray="4 3"
           markerEnd="url(#pb-arrow)"
@@ -120,43 +120,45 @@ export default function PresentBiasChart() {
             markerHeight="5"
             orient="auto-start-reverse"
           >
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#57527a" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill={INK} />
           </marker>
         </defs>
 
         {/* Direct labels: identity never rests on colour alone */}
         <text
           x={LEFT - 2}
-          y={BASE - COST_H - 30}
+          y={BASE - COST_H - 34}
           className="fill-ink-900 font-sans"
-          fontSize="12.5"
+          fontSize="20"
           fontWeight="600"
         >
           The discomfort
         </text>
         <text
           x={LEFT - 2}
-          y={BASE - COST_H - 16}
+          y={BASE - COST_H - 12}
           className="fill-ash-600 font-sans"
-          fontSize="11"
+          fontSize="19"
         >
           felt every minute it is worn
         </text>
 
         <text
-          x={EVENT_X - 5}
-          y={BASE - EVENT_H - 22}
+          x={RIGHT + 24}
+          textAnchor="end"
+          y={BASE - EVENT_H - 32}
           className="fill-ink-900 font-sans"
-          fontSize="12.5"
+          fontSize="20"
           fontWeight="600"
         >
           The wandering
         </text>
         <text
-          x={EVENT_X - 5}
-          y={BASE - EVENT_H - 8}
+          x={RIGHT + 24}
+          textAnchor="end"
+          y={BASE - EVENT_H - 10}
           className="fill-ash-600 font-sans"
-          fontSize="11"
+          fontSize="19"
         >
           happens without warning
         </text>
@@ -165,33 +167,33 @@ export default function PresentBiasChart() {
           x={EVENT_X + 50}
           y={BASE - 86}
           className="fill-ash-600 font-sans"
-          fontSize="11"
+          fontSize="19"
         >
-          how big the benefit
+          how big it
         </text>
         <text
           x={EVENT_X + 50}
-          y={BASE - 73}
+          y={BASE - 64}
           className="fill-ash-600 font-sans"
-          fontSize="11"
+          fontSize="19"
         >
           seems today
         </text>
 
         <text
           x={LEFT - 14}
-          y={BASE + 20}
+          y={BASE + 24}
           className="fill-ash-600 font-sans"
-          fontSize="11"
+          fontSize="19"
         >
           today
         </text>
         <text
           x={RIGHT + 24}
-          y={BASE + 20}
+          y={BASE + 24}
           textAnchor="end"
           className="fill-ash-600 font-sans"
-          fontSize="11"
+          fontSize="19"
         >
           an unplanned future day
         </text>

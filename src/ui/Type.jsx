@@ -3,11 +3,11 @@ import { cx } from "./logic.js";
 // The typographic vocabulary. Every piece of text on the site is one of these
 // five things, so the hierarchy is decided here and not re-argued per page.
 //
-//   Display   Schibsted Grotesk. Headlines and the one big number on a page.
-//   Lead      Inter at reading size. The sentence under a headline.
-//   Body      Inter. Everything else you read.
-//   Label     Inter, medium weight. Names a field, a caption or a short list.
-//   Figure    Inter with tabular numbers, for anything a reader compares.
+//   Display   Dela Gothic One. Headlines and the one big number on a page.
+//   Lead      Familjen Grotesk at reading size. The sentence under a headline.
+//   Body      Familjen Grotesk. Everything else you read.
+//   Label     Familjen Grotesk, medium weight. Names a field, a caption or a short list.
+//   Figure    Familjen Grotesk with tabular numbers, for anything a reader compares.
 
 const DISPLAY = {
   xl: "text-display-xl",
@@ -37,7 +37,7 @@ export function Display({
   return (
     <Tag
       className={cx(
-        "font-display font-medium tracking-[-0.012em]",
+        "font-display font-normal tracking-[-0.025em]",
         DISPLAY[size],
         TONE[tone],
         className,

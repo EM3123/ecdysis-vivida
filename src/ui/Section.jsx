@@ -46,7 +46,8 @@ export default function Section({
       {...rest}
       className={cx(
         "relative isolate overflow-hidden px-6",
-        TONES[tone],
+        // A section that brings its own ground skips the tone's one.
+        /\bbg-/.test(className) ? "text-body" : TONES[tone],
         PADDING[size],
         className,
       )}
@@ -87,7 +88,7 @@ export function SectionHeader({
   return (
     <header
       className={cx(
-        "max-w-reading space-y-5",
+        "max-w-reading space-y-7",
         align === "center" && "mx-auto text-center",
         className,
       )}

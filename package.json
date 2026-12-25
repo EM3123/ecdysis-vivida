@@ -34,5 +34,5 @@
     "oxlint": "^1.81.0",
     "vite": "^8.3.0"
   },
-  "description": "The Adherence Paradox — a behavioral research case study on medical-ID non-wear, for Vivida by Ecdysis."
+  "description": "Vivida, a medical ID band that speaks for the kid wearing it."
 }

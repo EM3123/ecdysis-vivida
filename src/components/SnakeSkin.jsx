@@ -96,7 +96,7 @@ export function ScaleSwatch({
 /** A hairline of scales, used as a section rule. */
 export function ScaleRule({
   id,
-  color = "#57527a",
+  color = "#4a0716",
   opacity = 0.7,
   className = "",
 }) {

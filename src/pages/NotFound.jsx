@@ -21,7 +21,7 @@ export default function NotFound() {
       >
         <AsciiSkin
           className="-z-10"
-          color="#57527a"
+          color="#4a0716"
           opacity={0.1}
           snakeOpacity={0.45}
           snakes={3}
@@ -30,7 +30,7 @@ export default function NotFound() {
         <Display as="h1" size="xl" className="mt-4 max-w-2xl">
           {route.description}
         </Display>
-        <Body tone="muted" className="mt-5 max-w-prose">
+        <Body tone="muted" className="mt-10 max-w-prose">
           The address may be old or mistyped. You can use the button below to go
           back to the home page.
         </Body>
