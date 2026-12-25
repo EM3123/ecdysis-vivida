@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 import { cx } from "../ui/logic.js";
-import ParticleImage from "./ParticleImage.jsx";
 import { renderAlt, SPECIES } from "./species.js";
 
-// The band in particles, over the plain pictures of it.
-//
 // The render of one design, with the other four stacked behind it, unseen. The
 // stack is what lets a hovered colour fade in at once: the four spare images
 // load just after the page does, so none is fetched on the hover itself.
@@ -19,7 +16,7 @@ export default function BandStack({ shown, loading, className = "" }) {
   }, []);
 
   return (
-    <ParticleImage src={shown.image} className={cx("band-stack", className)}>
+    <div className={cx("band-stack", className)}>
       {SPECIES.filter((s) => all || s.key === shown.key).map((s) => {
         const on = s.key === shown.key;
         return (
@@ -36,6 +33,6 @@ export default function BandStack({ shown, loading, className = "" }) {
           />
         );
       })}
-    </ParticleImage>
+    </div>
   );
 }

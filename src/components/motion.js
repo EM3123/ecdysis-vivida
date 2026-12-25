@@ -1,9 +1,7 @@
 import { useEffect } from "react";
 
-// The motion vocabulary. Three things move, each for a reason:
+// The motion vocabulary. Two things move, each for a reason:
 //
-//   ParticleImage   the band gathers out of points and sheds from one colour to
-//                   the next, because ecdysis is shedding a skin
 //   Covers          each picture is put together in front of the reader in the
 //                   order it should be read: the helper comes in, then the phone
 //   Everything else rises a little as it scrolls into view, once

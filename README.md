@@ -200,22 +200,14 @@ one attribute with a `MutationObserver`, and an inline script in `index.html`
 applies the stored choice before first paint so someone who turned it off never
 sees a frame. `prefers-reduced-motion` stops the snakes independently.
 
-Three other things move, and all of them end by themselves:
+One other thing moves, and it ends by itself:
 
-- **The band is made of particles** (`ParticleImage.jsx`, `particles.js`). It
-  gathers when it comes into view, sheds into the next colour when a design is
-  picked, and moves away from the cursor. The points have a place, a speed and a
-  spring home, worked out on the graphics chip with WebGL2 and no library. When
-  they settle, the real picture is swapped back in and the drawing stops. A slow
-  machine gets fewer points.
-- **The tap demo** sends points from the band's circle to the phone
-  (`DataStream.jsx`).
 - **The explaining sections play once as they scroll in** (`useEntrance` in
   `motion.js`, styles at the end of `index.css`). The order carries the meaning:
   the helper comes in before the phone, the calendar fills day by day, and the
   children are counted out one at a time.
 
-With motion paused or reduced, without WebGL, without scripts and on paper, every
+With motion paused or reduced, without scripts and on paper, every
 picture is simply there in its final state.
 
 ## The scale field

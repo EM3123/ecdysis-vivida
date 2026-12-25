@@ -495,25 +495,6 @@
     margin-inline-start: calc(50% - 50vw);
   }
 
-  /* The real picture and its particles trade places when the points settle. */
-  .particle-image {
-    position: relative;
-  }
-  .particle-image > canvas {
-    opacity: 0;
-    transition: opacity 260ms linear 120ms;
-  }
-  .particle-image[data-particles="on"] > canvas {
-    opacity: 1;
-    transition: none;
-  }
-  @media screen {
-    .particle-image:is([data-particles="on"], [data-particles="wait"]) > img {
-      opacity: 0;
-      transition: none;
-    }
-  }
-
   /* One ring around the circle on the band, once, when a phone comes near. */
   .tap-pulse {
     opacity: 0;
