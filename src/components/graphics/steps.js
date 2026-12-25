@@ -1,46 +1,39 @@
-// The picture sequences: which cutout goes with which sentence. The cutouts are
-// real engravings from the 1870s and 80s with our band added (see the README).
+// The picture sequences: which picture goes with which sentence. The pictures are
+// computer renders from the same camera and light as the band renders, so they
+// sit on the page the same way the band does.
 
-const scene = (name, alt) => ({ src: `/images/cutouts/${name}.webp`, alt });
+const scene = (name, alt) => ({ src: `/images/scenes/${name}.webp`, alt });
 
-const FOUND = scene(
-  "found",
-  "Paper cutout. A man kneels and holds out a hand to a child who is alone. A strip of newsprint says: What's your name? The child wears a coral band.",
-);
 const TAP = scene(
   "tap",
-  "Paper cutout. A hand holds a phone just above a wrist that has the coral band on it.",
+  "Computer render of a phone held so that its top edge is next to the circle on a coral band.",
 );
 const CARD = scene(
   "card",
-  "Paper cutout of a phone. The screen says: Sam, 7. Autistic. May not speak. Below that is a button, Call Mom.",
+  "Computer render of a phone beside the band. The screen says: Medical ID. Sam, age 7. Autistic. May not speak to you. Please keep your voice low. Below that is a button, Call Mom.",
 );
 const CALL = scene(
   "call",
-  "Paper cutout. A woman holds a phone up to her ear. A strip of newsprint says: I'm on my way.",
+  "Computer render of a phone beside the band. The screen shows a call to Mom that has been going for four seconds.",
 );
-const SET_UP = scene(
-  "setup",
-  "Paper cutout. Two parents lean over a desk while one of them writes.",
+const FORM = scene(
+  "form",
+  "Computer render of a phone with a form for Sam's band. Name: Sam, age 7. What to know: May not speak. Who to call: Mom. Below that is a button, Save to band.",
 );
-const WEAR = scene(
-  "wear",
-  "Paper cutout of an arm and hand with the coral band around the wrist.",
+const STACK = scene(
+  "stack",
+  "Computer render of the five band designs in a stack: black, blue, coral, green and cream.",
 );
 const ALERT = scene(
   "alert",
-  "Paper cutout of a phone. Two strips of newsprint on the screen say: Sam's band was scanned.",
+  "Computer render of a phone with a message on it that says: Sam's band was scanned.",
 );
 const SCAN = scene(
   "scan",
-  "Paper cutout of a phone with its camera open. On the screen is the band on a wrist, with a square QR code on it.",
+  "Computer render of a phone with its camera open. On the screen is a close-up of the band with a square QR code on it.",
 );
 
 export const FOUND_STEPS = [
-  {
-    picture: FOUND,
-    text: "Someone finds Sam alone. Sam can't tell them a name.",
-  },
   { picture: TAP, text: "They hold their phone to Sam's band." },
   { picture: CARD, text: "The phone shows who Sam is and who to call." },
   { picture: CALL, text: "They call, and Sam's mom answers." },
@@ -48,13 +41,13 @@ export const FOUND_STEPS = [
 
 export const CAREGIVER_STEPS = [
   {
-    picture: SET_UP,
+    picture: FORM,
     text: "You write what the band says",
     detail:
       "Put in a name, what a helper should know, and who to call. It's saved on the band.",
   },
   {
-    picture: WEAR,
+    picture: STACK,
     text: "They wear it",
     detail:
       "The band is soft silicone in a design the wearer picked. It's meant to be worn all day.",

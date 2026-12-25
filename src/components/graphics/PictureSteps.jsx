@@ -1,17 +1,21 @@
 import { cx } from "../../ui/logic.js";
 import { Body } from "../../ui/Type.jsx";
 
-// A row of cutouts, each with one sentence under it. Four fit across a laptop
-// and two across a phone, so the order still reads left to right.
+// A row of pictures, each with one sentence under it. Three stack on a phone.
+// Four go two by two there, so the order still reads left to right.
 
-const COLS = { 2: "", 4: "lg:grid-cols-4" };
+const COLS = {
+  2: "grid-cols-2",
+  3: "sm:grid-cols-3",
+  4: "grid-cols-2 lg:grid-cols-4",
+};
 
 export default function PictureSteps({ steps, ordered = true, className }) {
   const Tag = ordered ? "ol" : "ul";
   return (
     <Tag
       className={cx(
-        "grid list-none grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8",
+        "grid list-none gap-x-5 gap-y-10 sm:gap-x-8",
         COLS[steps.length],
         className,
       )}

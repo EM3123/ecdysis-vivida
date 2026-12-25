@@ -1,41 +1,74 @@
 // An engraved ID on a woven strap, with the four things that can bother the
-// skin pointed out. Drawn, not photographed, so it is nobody's real product.
+// skin pointed out. It is modelled for this page, so it is nobody's real product.
 
 const LABELS = [
-  { text: "Rough strap", x: 60, y: 34, line: "M110 46 L128 130" },
-  { text: "Hard edge", x: 480, y: 34, line: "M480 46 L428 116" },
-  { text: "Seam", x: 90, y: 294, line: "M118 270 L196 186" },
-  { text: "Heavy plate", x: 370, y: 294, line: "M400 270 L352 190" },
+  {
+    text: "Rough strap",
+    x: 20,
+    y: 60,
+    line: "M100 82 L100 330",
+    dot: [100, 336],
+  },
+  {
+    text: "Hard edge",
+    x: 940,
+    y: 60,
+    anchor: "end",
+    line: "M860 82 L696 322",
+    dot: [692, 328],
+  },
+  { text: "Seam", x: 20, y: 700, line: "M80 660 L152 502", dot: [155, 496] },
+  {
+    text: "Heavy plate",
+    x: 620,
+    y: 700,
+    line: "M690 660 L588 536",
+    dot: [584, 531],
+  },
 ];
 
 export default function SteelId() {
   return (
     <figure className="space-y-3">
       <svg
-        viewBox="0 0 640 310"
+        viewBox="0 0 960 720"
         role="img"
-        aria-label="A drawing of an engraved steel ID on a woven strap. Four parts are pointed out: the rough strap, the seam where the strap is sewn, the heavy plate and its hard edge."
-        className="block h-auto w-full max-w-xl font-print"
+        aria-label="An engraved steel ID on a woven strap. Four parts are pointed out: the rough strap, the seam where the strap is sewn, the heavy plate and its hard edge."
+        className="band-parts block h-auto w-full max-w-xl font-sans"
       >
         <image
-          href="/images/cutouts/steel-id.webp"
+          href="/images/scenes/steel-id.webp"
           x={0}
-          y={15}
-          width={640}
-          height={280}
+          y={90}
+          width={960}
+          height={540}
         />
         {LABELS.map((l) => (
           <g key={l.text}>
-            <path d={l.line} stroke="#fcf9f1" strokeWidth="8" />
-            <path d={l.line} stroke="#14122c" strokeWidth="3" />
-            <text x={l.x} y={l.y} fontSize="27" fontWeight="700" fill="#14122c">
+            <path d={l.line} stroke="#fffdf8" strokeWidth={9} fill="none" />
+            <path d={l.line} stroke="#14122c" strokeWidth={3.5} fill="none" />
+            <circle
+              cx={l.dot[0]}
+              cy={l.dot[1]}
+              r={8}
+              fill="#14122c"
+              stroke="#fffdf8"
+              strokeWidth={4}
+            />
+            <text
+              x={l.x}
+              y={l.y}
+              textAnchor={l.anchor ?? "start"}
+              fontWeight={500}
+              fill="#14122c"
+            >
               {l.text}
             </text>
           </g>
         ))}
       </svg>
       <figcaption className="text-sm leading-relaxed text-muted">
-        A drawing of a typical engraved ID, not a real product.
+        A computer render of a typical engraved ID, not a real product.
       </figcaption>
     </figure>
   );

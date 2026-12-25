@@ -113,11 +113,15 @@ export default function Landing() {
         </div>
 
         <Section tone="panel" size="sm">
-          <SectionHeader title="What happens when someone finds them" />
+          <SectionHeader
+            title="What happens when someone finds them"
+            lead="Say a stranger finds Sam alone, and Sam can't tell them a name."
+          />
           <PictureSteps steps={FOUND_STEPS} />
           <Body size="sm" tone="muted" className="max-w-prose">
-            Sam is an example. The first bands aren&apos;t made yet, and
-            we&apos;re still testing the tap on different phones.
+            Sam is an example, and these are computer renders. The first bands
+            aren&apos;t made yet, and we&apos;re still testing the tap on
+            different phones.
           </Body>
         </Section>
       </main>
