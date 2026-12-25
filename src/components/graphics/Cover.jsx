@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { useEntrance } from "../motion.js";
 import { cx } from "../../ui/logic.js";
 
 // One block of flat colour with a picture on it, like the cover of a podcast.
@@ -17,6 +19,7 @@ export function CoverRow({ as: Tag = "div", cols, children }) {
     <Tag
       className={cx("cover-row grid list-none [&_a]:text-inherit", COLS[cols])}
       data-ascii-avoid
+      data-still
     >
       {children}
     </Tag>
@@ -37,8 +40,13 @@ export default function Cover({
   className,
   children,
 }) {
+  const ref = useRef(null);
+  useEntrance(ref);
   return (
-    <Tag className={cx("flex flex-col", INKS[color], className)}>
+    <Tag
+      ref={ref}
+      className={cx("cover flex flex-col", INKS[color], className)}
+    >
       <div className="space-y-2 p-4 sm:p-6">
         <p className="font-display text-lg leading-tight font-semibold text-balance sm:text-2xl">
           {title}

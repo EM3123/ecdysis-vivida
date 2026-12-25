@@ -1,5 +1,6 @@
 import { useState } from "react";
 import BandStack from "../components/BandStack.jsx";
+import ParticleImage from "../components/ParticleImage.jsx";
 import TapDemo from "../components/TapDemo.jsx";
 import Faq from "../components/Faq.jsx";
 import BandParts from "../components/graphics/BandParts.jsx";
@@ -114,13 +115,15 @@ export default function Consumer() {
             </Lead>
           </div>
           <figure className="mx-auto w-full max-w-sm space-y-3">
-            <img
-              src="/images/band-stack.webp"
-              width={1000}
-              height={1100}
-              alt="Computer render of five Vivida bands stacked on top of each other, in black, blue, coral, green and cream. Each has fine scales, a coloured line and a plain circle."
-              className="block h-auto w-full"
-            />
+            <ParticleImage src="/images/band-stack.webp">
+              <img
+                src="/images/band-stack.webp"
+                width={1000}
+                height={1100}
+                alt="Computer render of five Vivida bands stacked on top of each other, in black, blue, coral, green and cream. Each has fine scales, a coloured line and a plain circle."
+                className="block h-auto w-full"
+              />
+            </ParticleImage>
             <Body
               as="figcaption"
               size="sm"

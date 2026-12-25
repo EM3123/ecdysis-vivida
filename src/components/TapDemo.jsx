@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, RotateCcw } from "lucide-react";
+import DataStream from "./DataStream.jsx";
 import Button from "../ui/Button.jsx";
 import { Body } from "../ui/Type.jsx";
 
@@ -124,6 +125,7 @@ export default function TapDemo({ species }) {
             )}
           </div>
         </motion.div>
+        <DataStream from={bandRef} to={phoneRef} play={read} />
       </div>
 
       <div className="space-y-5">

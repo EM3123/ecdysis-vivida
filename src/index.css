@@ -479,9 +479,39 @@
 
   /* The colour blocks run to both edges of the page. A section hides what hangs
      over its sides, so the width of a scrollbar never adds sideways scroll. */
+  /* A picture built of layers that are all the same size. */
+  .cover {
+    overflow: clip;
+  }
+  .layers {
+    display: grid;
+  }
+  .layers > img {
+    grid-area: 1 / 1;
+  }
+
   .cover-row {
     width: 100vw;
     margin-inline-start: calc(50% - 50vw);
+  }
+
+  /* The real picture and its particles trade places when the points settle. */
+  .particle-image {
+    position: relative;
+  }
+  .particle-image > canvas {
+    opacity: 0;
+    transition: opacity 260ms linear 120ms;
+  }
+  .particle-image[data-particles="on"] > canvas {
+    opacity: 1;
+    transition: none;
+  }
+  @media screen {
+    .particle-image:is([data-particles="on"], [data-particles="wait"]) > img {
+      opacity: 0;
+      transition: none;
+    }
   }
 
   /* One ring around the circle on the band, once, when a phone comes near. */
@@ -509,4 +539,159 @@
 }
 [data-motion="off"] .btn:active:not(:disabled) {
   transform: none;
+}
+
+/* Entrances. An element waits out of sight, then plays once when it scrolls into
+   view (see useEntrance in src/components/motion.js). None of this applies with
+   motion paused or reduced, or on paper: the final state is the plain one. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) {
+    & [data-rise="wait"],
+    & [data-anim="wait"] [data-move] {
+      opacity: 0;
+    }
+    & .cover[data-anim="wait"] {
+      clip-path: inset(100% 0 0 0);
+    }
+
+    & [data-rise="run"] {
+      animation: rise 700ms var(--ease-standard) backwards;
+    }
+    & .cover[data-anim="run"] {
+      animation: unroll 620ms var(--ease-standard) backwards;
+    }
+    & .cover:nth-child(2) {
+      --turn: 110ms;
+    }
+    & .cover:nth-child(3) {
+      --turn: 220ms;
+    }
+    & .cover:nth-child(4) {
+      --turn: 330ms;
+    }
+    & .cover[data-anim="run"],
+    & .cover[data-anim="run"] [data-move] {
+      animation-delay: calc(var(--turn, 0ms) + var(--wait, 0ms));
+    }
+
+    & [data-anim="run"] [data-move] {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: 800ms var(--spring) var(--wait, 0ms) backwards;
+    }
+    & [data-anim="run"] [data-move="turn"] {
+      --wait: 180ms;
+      animation-name: turn;
+    }
+    & [data-anim="run"] [data-move="left"] {
+      --wait: 320ms;
+      animation-name: from-left;
+    }
+    & [data-anim="run"] [data-move="right"] {
+      --wait: 620ms;
+      animation-name: from-right;
+    }
+    & [data-anim="run"] [data-move="up"] {
+      --wait: 320ms;
+      animation-name: from-below;
+    }
+    & [data-anim="run"] [data-move="side"] {
+      --wait: 620ms;
+      animation-name: from-side;
+    }
+    & [data-anim="run"] [data-move="pop"] {
+      animation-name: pop;
+      animation-duration: 420ms;
+    }
+    & .layers [data-move="pop"] {
+      --wait: 1000ms;
+    }
+    & [data-anim="run"] [data-move="fade"] {
+      animation-name: fade;
+      animation-duration: 400ms;
+      animation-timing-function: linear;
+    }
+    & [data-anim="run"] [data-move="draw"] {
+      stroke-dasharray: 1;
+      animation-name: draw;
+      animation-timing-function: var(--ease-standard);
+    }
+  }
+}
+
+:root {
+  /* A spring that goes about 8% past the end and comes back. */
+  --spring: linear(
+    0,
+    0.19 6%,
+    0.61 15%,
+    0.93 25%,
+    1.06 33%,
+    1.08 40%,
+    1.05 50%,
+    1.01 63%,
+    0.995 75%,
+    1
+  );
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes unroll {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes turn {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-70deg);
+  }
+}
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-45%) rotate(-8deg);
+  }
+}
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(45%) rotate(8deg);
+  }
+}
+@keyframes from-below {
+  from {
+    opacity: 0;
+    transform: translateY(45%) rotate(5deg);
+  }
+}
+@keyframes from-side {
+  from {
+    opacity: 0;
+    transform: translate(55%, 6%) rotate(10deg);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
 }

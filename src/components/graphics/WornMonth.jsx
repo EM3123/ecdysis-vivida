@@ -28,7 +28,16 @@ function Month({ color, title, wornDays, result }) {
           const y = Math.floor(i / 7) * CELL + CELL / 2;
           return (
             <g key={i}>
-              <circle cx={x} cy={y} r={18} fill={on ? "#1c2a9c" : "none"} />
+              {on && (
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={18}
+                  fill="#1c2a9c"
+                  data-move="pop"
+                  style={{ "--wait": `${300 + i * 45}ms` }}
+                />
+              )}
               <text
                 x={x}
                 y={y + 5.5}
@@ -42,34 +51,31 @@ function Month({ color, title, wornDays, result }) {
             </g>
           );
         })}
-        <circle
-          cx={cx}
-          cy={row * CELL + CELL / 2}
-          r={23}
-          fill="none"
-          stroke="#14122c"
-          strokeWidth={3.5}
-        />
-        <path
-          d={`M${cx} ${row * CELL + CELL / 2 + 23} V226`}
-          stroke="none"
-          strokeWidth={8}
-        />
-        <path
-          d={`M${cx} ${row * CELL + CELL / 2 + 23} V226`}
-          stroke="#14122c"
-          strokeWidth={2.5}
-        />
-        <text
-          x={cx}
-          y={246}
-          textAnchor="middle"
-          fontSize={18}
-          fontWeight={600}
-          fill="#14122c"
-        >
-          The child wanders
-        </text>
+        <g data-move="fade" style={{ "--wait": "1700ms" }}>
+          <circle
+            cx={cx}
+            cy={row * CELL + CELL / 2}
+            r={23}
+            fill="none"
+            stroke="#14122c"
+            strokeWidth={3.5}
+          />
+          <path
+            d={`M${cx} ${row * CELL + CELL / 2 + 23} V226`}
+            stroke="#14122c"
+            strokeWidth={2.5}
+          />
+          <text
+            x={cx}
+            y={246}
+            textAnchor="middle"
+            fontSize={18}
+            fontWeight={600}
+            fill="#14122c"
+          >
+            The child wanders
+          </text>
+        </g>
       </svg>
     </Cover>
   );

@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import AsciiSkin from "../components/AsciiSkin.jsx";
+import { useEntrance } from "../components/motion.js";
 import { cx } from "./logic.js";
 import { Display, Lead } from "./Type.jsx";
 
@@ -40,6 +42,8 @@ export default function Section({
   ...rest
 }) {
   const dark = tone === "night";
+  const inner = useRef(null);
+  useEntrance(inner, { children: true });
   return (
     <Tag
       id={id}
@@ -59,6 +63,7 @@ export default function Section({
         />
       )}
       <div
+        ref={inner}
         className={cx(
           "relative mx-auto space-y-10",
           WIDTH[width],

@@ -35,6 +35,7 @@ export default function ClosureSteps() {
             height={640}
             loading="lazy"
             decoding="async"
+            data-move="up"
             className="mx-auto block h-auto w-full max-w-lg"
           />
         </Cover>

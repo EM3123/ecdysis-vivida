@@ -1,4 +1,7 @@
+import { useRef } from "react";
+import { useEntrance } from "../motion.js";
 import { renderAlt } from "../species.js";
+import PartLabels from "./PartLabels.jsx";
 
 // The render of the picked design with its parts named. The lines end on the
 // same points in every colour, because all five renders share one camera. The
@@ -40,8 +43,11 @@ const PARTS = [
 ];
 
 export default function BandParts({ species }) {
+  const ref = useRef(null);
+  useEntrance(ref);
   return (
     <svg
+      ref={ref}
       viewBox="0 0 960 820"
       role="img"
       aria-label={`${renderAlt(species)} Four parts are named: the soft silicone strap, the row of size holes on the tail, the circle where a helper holds a phone, and the small hole where a caregiver's pin opens the band.`}
@@ -49,31 +55,9 @@ export default function BandParts({ species }) {
       data-ascii-avoid
     >
       {/* A flat disc behind the band. No design is pink, so all five stand out. */}
-      <circle cx={480} cy={420} r={330} fill="#f7bccb" />
+      <circle cx={480} cy={420} r={330} fill="#f7bccb" data-move="turn" />
       <image href={species.image} x={0} y={140} width={960} height={600} />
-      {PARTS.map((p) => (
-        <g key={p.text}>
-          <path d={p.line} stroke="#fff8ea" strokeWidth={9} fill="none" />
-          <path d={p.line} stroke="#14122c" strokeWidth={3.5} fill="none" />
-          <circle
-            cx={p.dot[0]}
-            cy={p.dot[1]}
-            r={8}
-            fill="#14122c"
-            stroke="#fff8ea"
-            strokeWidth={4}
-          />
-          <text
-            x={p.x}
-            y={p.y}
-            textAnchor={p.anchor ?? "start"}
-            fontWeight={600}
-            fill="#14122c"
-          >
-            {p.text}
-          </text>
-        </g>
-      ))}
+      <PartLabels parts={PARTS} />
     </svg>
   );
 }

@@ -2,38 +2,46 @@
 // real engravings from the 1870s and 80s with our band added (see the README).
 // The band stays in full colour, so it is the first thing you see.
 
-const cover = (name, alt) => ({ src: `/images/covers/${name}.webp`, alt });
+const cover = (name, moves, alt) => ({ name, moves, alt });
 
 const FOUND = cover(
   "found",
+  ["turn", "left", "right"],
   "A man kneels and holds out a hand to a child who is alone. The child wears a coral band.",
 );
 const TAP = cover(
   "tap",
+  ["turn", "left", "side"],
   "A hand holds a phone just above a wrist that has the coral band on it.",
 );
 const CARD = cover(
   "card",
+  ["turn", "up"],
   "A phone. The screen says: Sam, 7. Autistic. May not speak. Keep your voice low. Below that is a button, Call Mom.",
 );
 const CALL = cover(
   "call",
+  ["turn", "up", "pop"],
   "A woman seen from behind, with a phone to her ear.",
 );
 const SET_UP = cover(
   "setup",
+  ["turn", "up"],
   "Two parents lean over a desk while one of them writes.",
 );
 const WEAR = cover(
   "wear",
+  ["turn", "left"],
   "A child in a hat, seen from the side, with the coral band on one wrist.",
 );
 const ALERT = cover(
   "alert",
+  ["turn", "side"],
   "A phone with a message on it that says: Sam's band was scanned.",
 );
 const SCAN = cover(
   "scan",
+  ["turn", "up"],
   "A phone with its camera open. On the screen is a close-up of the band with a square QR code on it.",
 );
 
