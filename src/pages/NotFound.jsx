@@ -21,7 +21,7 @@ export default function NotFound() {
       >
         <AsciiSkin
           className="-z-10"
-          color="#57527a"
+          color="#868c9d"
           opacity={0.1}
           snakeOpacity={0.45}
           snakes={3}

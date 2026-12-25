@@ -18,7 +18,7 @@ const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 function RouteFallback() {
   return (
-    <div role="status" aria-busy="true" className="min-h-screen bg-bone-100">
+    <div role="status" aria-busy="true" className="min-h-screen bg-canvas">
       <span className="sr-only">Loading</span>
     </div>
   );

@@ -6,7 +6,7 @@ export const SECTIONS = [
   { id: "comes-off", label: "Why IDs come off" },
   { id: "loop", label: "After the purchase" },
   { id: "band", label: "The band" },
-  { id: "how", label: "How it works" },
+  { id: "how", label: "How it's read" },
   { id: "falsify", label: "What would prove us wrong" },
-  { id: "notes", label: "Notes and sources" },
+  { id: "notes", label: "Sources" },
 ];

@@ -9,7 +9,7 @@ dementia — and the buyer is the caregiver. Snake designs survive, but as
 something a child picks rather than as collectible drops.
 
 Palette and type come from the deck: Fredoka rounded sans, indigo `#1c1a3a` on
-warm cream `#fef7ee`, with amber, coral, lavender and teal. Token *names* were
+warm cream `#fef7ee`, with amber, coral, lavender and teal. Token _names_ were
 kept from the old system (`bone-*`, `ink-*`, `gold-*`) so the re-skin was one
 file; only the values moved. `gold` is amber now, `bone` is cream.
 
@@ -18,12 +18,12 @@ the brushed-gold inlay are gone, so nothing in the band has an edge or a seam.
 
 Four routes, built to an attention budget.
 
-| Route | Audience | Job |
-| --- | --- | --- |
-| `/` | everyone | The 10-second triage page. One claim, one number, the object, a fork. |
-| `/consumer` | buyers and wearers | The object, the five species, and the waitlist. |
-| `/research` | judges, clinicians | The full case study on adherence. |
-| `/investors` | **unlisted** | Burn, runway, the 24-month plan, the evidence ladder. |
+| Route        | Audience           | Job                                                                   |
+| ------------ | ------------------ | --------------------------------------------------------------------- |
+| `/`          | everyone           | The 10-second triage page. One claim, one number, the object, a fork. |
+| `/consumer`  | buyers and wearers | The object, the five species, and the waitlist.                       |
+| `/research`  | judges, clinicians | The full case study on adherence.                                     |
+| `/investors` | **unlisted**       | Burn, runway, the 24-month plan, the evidence ladder.                 |
 
 ## The attention budget
 
@@ -84,20 +84,22 @@ npm run lint
 
 ## Structure
 
-| Path | What it holds |
-| --- | --- |
-| `src/components/VividaEducational.jsx` | The page. All copy lives here. |
-| `src/components/graphics/` | The explaining pictures: colour blocks with cutout people, the labelled band, the closure steps, the two worn months and the counts of 100. |
-| `src/components/Band.jsx` | The object itself: open armature form, scale relief, gold line, medical cue. |
-| `src/components/motion.js` | The motion vocabulary: what moves, why, and the scroll entrances. |
-| `src/components/sections.js` | The jump-target registry, in document order. |
-| `src/components/SectionRail.jsx` | The right-margin jump rail (lg and up). |
-| `src/components/ContentsMenu.jsx` | The same jump list, in the nav, below lg. |
-| `src/components/ScrollProgress.jsx` | Reading progress, drawn on the nav's bottom edge. |
-| `src/components/useActiveSection.js` | Scroll-spy. Passive listener, rAF-coalesced. |
-| `src/components/SnakeSkin.jsx` | The scale motif: background field, colorway swatch, section rule. |
-| `src/components/species.js` | The five colorway drops and their hex values. |
-| `src/components/notes.js` | Every empirical claim, with its citation and status. |
+| Path                                           | What it holds                                                                              |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `src/components/VividaEducational.jsx`         | The page. All copy lives here.                                                             |
+| `src/components/graphics/`                     | The explaining pictures: the labelled band, the two made-up months and the counts of 100.  |
+| `src/components/PhoneFilm.jsx`                 | The film of a phone reading the band.                                                      |
+| `src/components/TextSnake.jsx`, `textSnake.js` | The snake a visitor can lead and feed. The second file is its movement, with no DOM in it. |
+| `src/components/Band.jsx`                      | The object itself: open armature form, scale relief, gold line, medical cue.               |
+| `src/components/motion.js`                     | The motion vocabulary: what moves, why, and the scroll entrances.                          |
+| `src/components/sections.js`                   | The jump-target registry, in document order.                                               |
+| `src/components/SectionRail.jsx`               | The right-margin jump rail (lg and up).                                                    |
+| `src/components/ContentsMenu.jsx`              | The same jump list, in the nav, below lg.                                                  |
+| `src/components/ScrollProgress.jsx`            | Reading progress, drawn on the nav's bottom edge.                                          |
+| `src/components/useActiveSection.js`           | Scroll-spy. Passive listener, rAF-coalesced.                                               |
+| `src/components/SnakeSkin.jsx`                 | The scale motif: background field, colorway swatch, section rule.                          |
+| `src/components/species.js`                    | The five colorway drops and their hex values.                                              |
+| `src/components/notes.js`                      | Every empirical claim, with its citation and status.                                       |
 
 ## Palette
 
@@ -200,12 +202,16 @@ one attribute with a `MutationObserver`, and an inline script in `index.html`
 applies the stored choice before first paint so someone who turned it off never
 sees a frame. `prefers-reduced-motion` stops the snakes independently.
 
-One other thing moves, and it ends by itself:
+Three other things move:
 
+- **The text snake follows the pointer** (`TextSnake.jsx`). A click or tap drops
+  an apple. It takes the colours of the design that is picked. It stops when it is
+  offscreen, and holds still when motion is paused or reduced.
+- **The phone film plays while it is in view** (`PhoneFilm.jsx`). When motion is
+  paused or reduced it is a still of the open card.
 - **The explaining sections play once as they scroll in** (`useEntrance` in
-  `motion.js`, styles at the end of `index.css`). The order carries the meaning:
-  the helper comes in before the phone, the calendar fills day by day, and the
-  children are counted out one at a time.
+  `motion.js`, styles at the end of `index.css`). The calendar fills day by day,
+  and the people are counted out one at a time.
 
 With motion paused or reduced, without scripts and on paper, every
 picture is simply there in its final state.
@@ -261,19 +267,22 @@ direct-labeled so identity never rests on color at all. If you add a series, run
 the dataviz validator before picking its color.
 
 Stack: Vite, React 19, Tailwind v4, framer-motion, lucide-react. Type is
-Newsreader for serif and Inter for sans, loaded in `index.html`.
+Atkinson Hyperlegible Next, drawn by the Braille Institute so letters aren't mixed
+up, and served from the site itself. Its zero has a slash that made prices read
+like code, so `scripts/make-plain-zero.py` makes one without it. The mono version
+is only for the text snakes. Both are under the SIL Open Font License.
 
 ## Platform
 
-| Route | Indexed | What it is |
-| --- | --- | --- |
-| `/` | yes | The landing page. The only page with structured data. |
-| `/consumer` | yes | The band, the designs, the FAQ and the waitlist. |
-| `/research` | yes | The evidence, with copy, download and share for the sources. |
-| `/card` | no | The emergency card simulator: what a finder reads, and whether it fits the tag. |
-| `/system` | no | The design system, with live contrast for every token. |
-| `/investors` | no | The investor brief: scenarios, unit economics, roadmap, print view. |
-| anything else | no | A real 404, not a redirect to the home page. |
+| Route         | Indexed | What it is                                                                      |
+| ------------- | ------- | ------------------------------------------------------------------------------- |
+| `/`           | yes     | The landing page. The only page with structured data.                           |
+| `/consumer`   | yes     | The band, the designs, the FAQ and the waitlist.                                |
+| `/research`   | yes     | The evidence, with copy, download and share for the sources.                    |
+| `/card`       | no      | The emergency card simulator: what a finder reads, and whether it fits the tag. |
+| `/system`     | no      | The design system, with live contrast for every token.                          |
+| `/investors`  | no      | The investor brief: scenarios, unit economics, roadmap, print view.             |
+| anything else | no      | A real 404, not a redirect to the home page.                                    |
 
 `src/lib/pageMeta.js` is the one route table. The router, the document head,
 `public/sitemap.xml` and `public/robots.txt` all read from it. `npm run build`
@@ -348,12 +357,13 @@ the product cannot make: HIPAA compliance, FDA approval or clearance, guarantees
 clinical proof. It also checks that an answer about an unfinished feature says it
 is unfinished. A failure there means a sentence has drifted past the evidence.
 
-## Where the cutout people come from
+## Where the pictures come from
 
-The pictures in `public/images/covers/` use Smithsonian Open Access images, all
-marked CC0, with our band and a phone added:
+The bands in `public/images/band-*.webp` are ray-traced in Blender from the same
+path, width and thickness as the CAD model. The scales are finer than on the
+current mold, so the mold has to be updated before the two match.
 
-- The child and the kneeling man: "Feeding the Squirrels in Union Square", William St. John Harper, Harper's Weekly.
-- The woman on the phone: "The Dinner Horn", Winslow Homer, Harper's Weekly, 1870. Her horn is now a phone.
-- The couple writing: "The Family Record", Winslow Homer, Harper's Bazar, 1875.
-- The hands: photos of plaster casts (SAAM 1968.155.140 and 1968.155.145), redrawn as engraved lines.
+`public/film/` is the same band with a 3D phone. The phone is `iphone.glb` from
+[hyperframes](https://github.com/heygen-com/hyperframes) (Apache License 2.0),
+with the logo removed. The screen is a page we made and recorded, and Sam is made
+up.

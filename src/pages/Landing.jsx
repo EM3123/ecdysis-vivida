@@ -1,131 +1,128 @@
 import { Link } from "react-router-dom";
-import AsciiSkin from "../components/AsciiSkin.jsx";
 import BandStack from "../components/BandStack.jsx";
+import DesignDots from "../components/DesignDots.jsx";
 import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
-import PictureSteps from "../components/graphics/PictureSteps.jsx";
-import { FOUND_STEPS } from "../components/graphics/steps.js";
-import { SPECIES } from "../components/species.js";
+import PhoneFilm from "../components/PhoneFilm.jsx";
+import TextSnake from "../components/TextSnake.jsx";
 import { useDesign } from "../components/useDesign.js";
 import Button from "../ui/Button.jsx";
 import Section, { SectionHeader } from "../ui/Section.jsx";
 import { Body, Display, Lead } from "../ui/Type.jsx";
 
-// The 10-second page: one claim, one number, the object, and one way on. Below
-// the first screen, four pictures show what the band is for. The first screen takes its colour from the band the reader picks, and the snakes in the
-// background keep off the words, turn round when tapped, and come to wherever the reader
-// taps.
+// The home page: what the band is for, what a helper sees, what it is made of,
+// and why it might stay on. The snake round the band takes the colours of
+// whichever design is picked.
+
+function TextLink({ to, children }) {
+  return (
+    <Link
+      to={to}
+      className="inline-flex min-h-11 items-center font-medium text-strong no-underline"
+    >
+      <span className="link">{children}</span>
+    </Link>
+  );
+}
 
 export default function Landing() {
-  const { picked, shown, theme, pick, choice, group } = useDesign("coral");
+  const design = useDesign("coral");
+  const { shown, theme } = design;
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas" style={theme}>
       <Header />
 
-      <main className="flex flex-1 flex-col">
-        <div className="relative isolate flex flex-1 flex-col overflow-hidden pt-24 pb-16">
-          <AsciiSkin
-            className="-z-10"
-            color="#57527a"
-            opacity={0.08}
-            snakeOpacity={0.5}
-            snakes={4}
-            cell={11}
-            palette={[picked.accent, "#2bb5a0", "#4257f5", "#ff6a4d"]}
-          />
-
-          <div className="relative mx-auto grid w-full max-w-page flex-1 items-center gap-12 px-6 py-10 md:grid-cols-[1.15fr_1fr] md:py-16">
-            <div className="space-y-7">
-              <Display as="h1" size="xl" className="tracking-[-0.03em]">
-                A medical ID band
-                <br />a phone can read
-              </Display>
-
-              <Lead tone="body">
-                <strong className="font-medium text-strong">
-                  About 1 in 2 autistic kids try to wander from safety.
-                </strong>{" "}
-                Many of them can&apos;t tell the person who finds them their
-                name or who to call. Vivida is a soft silicone band with that
-                information on it. When someone holds a phone to the band, the
-                phone shows a name and a number to call.
-              </Lead>
-
-              <Body size="sm" tone="muted" className="max-w-prose">
-                The CAD model is 10 mm wide and 2.8 mm thick, and the finished
-                band should weigh about 5 g. It has no battery.
-              </Body>
-
-              <div className="flex flex-wrap items-center gap-5">
-                <Button as={Link} to="/consumer" variant="accent">
-                  See the band
-                </Button>
-                <Link
-                  to="/research"
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-strong no-underline"
-                >
-                  <span className="link">Read the evidence</span>
-                </Link>
-              </div>
+      <main className="flex-1">
+        <Section
+          size="sm"
+          className="flex min-h-[min(100svh,56rem)] items-center pt-24 md:pt-24"
+          innerClassName="grid w-full items-center gap-x-12 md:grid-cols-[1fr_1.25fr]"
+        >
+          <div className="space-y-6">
+            <Display as="h1" size="xl">
+              A wristband that tells a stranger who to call
+            </Display>
+            <Lead tone="body">
+              Some kids and adults can&rsquo;t say who they are when
+              they&rsquo;re lost. A helper holds a phone to this band and sees
+              their name, what to know about them, and your number.
+            </Lead>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Button as={Link} to="/consumer" variant="accent" size="lg">
+                See the band
+              </Button>
+              <TextLink to="/research">Why medical IDs come off</TextLink>
             </div>
-
-            <figure
-              className="mx-auto w-full max-w-sm space-y-4"
-              data-ascii-avoid
-            >
-              <div className="relative isolate">
-                {/* No design is this blue, so every band stands out on it. */}
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1/2 left-1/2 -z-10 aspect-square w-3/5 -translate-1/2 rounded-full bg-pop-sky"
-                />
-                <BandStack shown={shown} />
-              </div>
-              <div
-                role="group"
-                aria-label="Choose a design"
-                className="btn-row justify-center"
-                {...group}
-              >
-                {SPECIES.map((w) => (
-                  <button
-                    key={w.key}
-                    type="button"
-                    aria-label={w.name}
-                    aria-pressed={w.key === picked.key}
-                    onClick={() => pick(w)}
-                    {...choice(w)}
-                    className="btn btn-sm btn-round hover:border-rule-strong aria-pressed:border-strong"
-                  >
-                    {/* 32px circle, 1px border, 4px gap: the dot is 22px. */}
-                    <span
-                      className="size-5.5 rounded-full"
-                      style={{ backgroundColor: w.ring }}
-                    />
-                  </button>
-                ))}
-              </div>
-              <figcaption className="text-center">
-                <Body size="sm" tone="muted" className="md:min-h-[3.25em]">
-                  This is the {shown.name} design. It&apos;s a computer render,
-                  because the first bands aren&apos;t made yet.
-                </Body>
-                <Body size="sm" tone="muted" className="hidden md:block">
-                  Tap a snake to turn it around. Tap the page to feed them.
-                </Body>
-              </figcaption>
-            </figure>
           </div>
-        </div>
 
-        <Section tone="panel" size="sm">
-          <SectionHeader title="What happens when someone finds them" />
-          <PictureSteps steps={FOUND_STEPS} />
-          <Body size="sm" tone="muted" className="max-w-prose">
-            Sam is an example. The first bands aren&apos;t made yet, and
-            we&apos;re still testing the tap on different phones.
-          </Body>
+          <figure className="space-y-5">
+            <TextSnake
+              colors={shown.snake}
+              className="grid aspect-[1/0.86] cursor-crosshair place-items-center"
+            >
+              <BandStack shown={shown} className="w-[58%]" />
+            </TextSnake>
+            <DesignDots design={design} />
+            <figcaption className="text-center">
+              <Body size="sm" tone="muted">
+                <span className="pointer-coarse:hidden">
+                  The snake follows your cursor. Click to feed it.
+                </span>
+                <span className="hidden pointer-coarse:inline">
+                  Tap to feed the snake.
+                </span>{" "}
+                The band is a computer render, because the first ones
+                aren&rsquo;t made yet.
+              </Body>
+            </figcaption>
+          </figure>
+        </Section>
+
+        <Section innerClassName="grid items-center gap-x-16 md:grid-cols-[1.1fr_1fr]">
+          <PhoneFilm className="mx-auto max-w-lg max-md:order-last" />
+          <div className="space-y-6">
+            <SectionHeader
+              title="What the helper sees"
+              lead="They hold the top of their phone near the circle. The card tells them how to help Sam, and one button calls his mom."
+            />
+            <Body tone="muted" className="max-w-prose">
+              Sam is made up. On a real band, you write the card. We&rsquo;re
+              still testing which phones can read the band by tap, so it will
+              also have a QR code.
+            </Body>
+          </div>
+        </Section>
+
+        <Section
+          size="sm"
+          width="full"
+          className="px-0!"
+          innerClassName="grid grid-cols-1 gap-10"
+        >
+          <img
+            src="/images/band-close.webp"
+            width={2000}
+            height={1000}
+            loading="lazy"
+            alt="Close-up render of a green band. Overlapping scales with a ridge down each one run up to a smooth round circle."
+            className="block h-[60svh] w-full object-cover md:h-[80svh]"
+          />
+          <div className="px-6">
+            <SectionHeader
+              className="mx-auto max-w-page!"
+              title="Soft silicone, no buckle, no battery"
+              lead="The design is 10 mm wide and should weigh about 5 grams. The phone that reads it supplies the power."
+            />
+          </div>
+        </Section>
+
+        <Section>
+          <SectionHeader
+            title="About half of autistic kids try to wander off"
+            lead="In one survey, 49% had tried it after they turned four. In another, only 24% of caregivers used an ID bracelet or shoe tag. We think more kids would wear one that's comfortable and that they chose."
+          />
+          <TextLink to="/research">Read the evidence</TextLink>
         </Section>
       </main>
 

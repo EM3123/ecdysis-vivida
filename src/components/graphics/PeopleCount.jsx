@@ -1,46 +1,50 @@
-import Cover from "./Cover.jsx";
+import { useRef } from "react";
+import { useEntrance } from "../motion.js";
+import { Body, Display } from "../../ui/Type.jsx";
 
-// One hundred children as plain shapes, with some of them cut out and stuck on
-// top one at a time, so the reader sees the count being made. They fill from the
-// top row, ten to a row, and can be read off without a legend.
+// One hundred dots for one hundred people, ten to a row. The counted ones fill
+// in one at a time from the top, so the reader watches the count being made.
 
-export default function PeopleCount({ count, color, title, children }) {
+export default function PeopleCount({ count, title, children }) {
+  const ref = useRef(null);
+  useEntrance(ref);
   return (
-    <Cover as="figure" color={color} title={title} detail={children}>
+    <figure ref={ref} className="space-y-6">
+      <figcaption className="space-y-2">
+        <Display as="h3" size="m">
+          {title}
+        </Display>
+        <Body size="sm" tone="muted">
+          {children}
+        </Body>
+      </figcaption>
       <svg
-        viewBox="0 0 900 1000"
+        viewBox="0 0 400 400"
         role="img"
-        aria-label={`One hundred small figures of a child, ten to a row. ${count} are drawn in full and the rest are plain shapes.`}
-        className="mx-auto block h-auto w-full max-w-lg p-4 sm:p-6"
+        aria-label={`One hundred dots, ten to a row. ${count} are filled.`}
+        className="block h-auto w-full max-w-sm"
       >
-        <image
-          href={`/images/covers/children-${color}.webp`}
-          width={900}
-          height={1000}
-        />
-        {Array.from({ length: count }, (_, i) => {
-          const x = (i % 10) * 90 + 45;
-          const y = Math.floor(i / 10) * 100 + 50;
-          // The same children face left as in the shapes underneath.
-          const turned = (i * 7 + Math.floor(i / 10)) % 3 === 1;
+        {Array.from({ length: 100 }, (_, i) => {
+          const at = {
+            cx: (i % 10) * 40 + 20,
+            cy: Math.floor(i / 10) * 40 + 20,
+          };
           return (
-            <g
-              key={i}
-              transform={`translate(${x} ${y})${turned ? " scale(-1 1)" : ""}`}
-            >
-              <image
-                href="/images/covers/child.webp"
-                x={-29}
-                y={-49}
-                width={59}
-                height={98}
-                data-move="pop"
-                style={{ "--wait": `${300 + i * 26}ms` }}
-              />
+            <g key={i}>
+              <circle {...at} r={13} className="fill-well" />
+              {i < count && (
+                <circle
+                  {...at}
+                  r={13}
+                  className="fill-mark"
+                  data-move="pop"
+                  style={{ "--wait": `${200 + i * 26}ms` }}
+                />
+              )}
             </g>
           );
         })}
       </svg>
-    </Cover>
+    </figure>
   );
 }

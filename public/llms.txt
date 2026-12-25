@@ -1,49 +1,46 @@
 # Vivida medical ID band
 
-> A soft, sensory-friendly ID band for kids and adults who can't say who they are. A helper taps or scans it with a phone to see a name and a number to call.
+> A soft medical ID band for kids and adults who can't always say who they are. A helper holds a phone to it and sees a name and a number to call.
 
 ## Pages
-- [Vivida: a medical ID band a phone can read](https://ecdysis-vivida.vercel.app/): A soft, sensory-friendly ID band for kids and adults who can't say who they are. A helper taps or scans it with a phone to see a name and a number to call.
+- [Vivida: a wristband that tells a stranger who to call](https://ecdysis-vivida.vercel.app/): A soft medical ID band for kids and adults who can't always say who they are. A helper holds a phone to it and sees a name and a number to call.
 - [The Vivida medical ID band: designs and how it works](https://ecdysis-vivida.vercel.app/consumer): A soft silicone medical ID band that a phone reads by tap or QR code. See the five designs and what a helper would see, or join the list for the first run.
-- [The evidence on why medical ID bracelets come off | Vivida](https://ecdysis-vivida.vercel.app/research): Research on wandering, dementia, stigma and sensory comfort, and on why people take medical ID bracelets off. Sources are listed.
+- [The evidence on why medical ID bracelets come off | Vivida](https://ecdysis-vivida.vercel.app/research): Why kids and adults who wander often have no ID on, with the research behind it and what we haven't proved yet.
 
 ## Questions and answers
 
 ### What is the Vivida medical ID band?
-Vivida is a soft silicone medical ID band for people who cannot say who they are in an emergency, such as a nonverbal autistic child or an adult with dementia. A stranger holds a phone to it, or scans its QR code, and sees a name and a number to call.
+It's a soft silicone wristband for people who may not be able to say who they are, such as a nonverbal autistic child or an adult with dementia. A helper holds a phone to it, or scans its QR code, and sees a name and a number to call.
 
 ### Who is it for?
-It's for anyone who may not be able to explain their condition in an emergency. That includes nonverbal autistic children, people with Down syndrome or dementia, and people with type 1 diabetes or severe allergies. We expect most buyers to be parents or caregivers.
+Anyone who might not be able to explain their condition in an emergency. That includes nonverbal autistic kids, people with Down syndrome or dementia, and people with type 1 diabetes or severe allergies. We expect parents and caregivers to buy most of them.
 
 ### How much does it cost, and can I buy one now?
-You can't buy one yet, but you can join the list for the first run. The planned price is $29 for the kids' band and $39 for the adult band.
+You can't buy one yet, but you can leave your email and we'll write when you can. We plan to charge $29 for the kids' band and $39 for the adult band.
 
 ### Can the wearer take it off?
-The closure is still being designed. We want a band that the wearer can't easily undo and that a caregiver can open with a pin. We haven't tested it on a wrist yet.
+The lock is still being designed. We want a band that's hard for the wearer to undo and that a caregiver can open with a pin. Nobody has worn one yet.
 
 ### Who makes Vivida?
-Vivida is being built by a first-year student at Carnegie Mellon University, with support from the university's Swartz Center for Entrepreneurship.
+A first-year student at Carnegie Mellon University, with support from the university's Swartz Center for Entrepreneurship.
 
 ### Does a helper need an app?
-No. They hold a phone with NFC near the circle on the band and the card opens. If the phone can't read the tag, they can scan the QR code on the band with its camera. We're still testing the tap on different phones.
+No. They hold a phone near the circle and the card opens. If their phone can't read the tag, they scan the QR code with its camera. We're still testing the tap on different phones.
 
-### Does the band need charging or a phone signal?
-No. There's no battery in the band, because the phone that reads it powers the tag. It also works with no signal.
+### Does the band need charging?
+No. There's no battery. The phone that reads the band powers the tag.
 
-### Where is the information stored?
-It's stored on the band. You choose what goes on it, and a helper can read it without an account or a signal. The band has no GPS, so it can't show where someone is.
-
-### How much can it hold?
-It holds a few short lines with a name, what a helper should know, and a number to call. The card preview shows whether your details fit before anything is written.
+### What information goes on it?
+Whatever you choose to write. There's room for a few short lines with a name, what a helper should know, and a number to call. The band has no GPS, so it can't show where someone is.
 
 ### What if the information changes?
-The band can be rewritten. How a caregiver does that is still being designed.
+The band can be rewritten. How you'll do that is still being designed.
 
 ### Is it a medical device?
-No, it's an ID. It doesn't diagnose, treat or monitor anything, and it has no FDA clearance. We'll go through a regulatory review before we sell anything.
+No, it's an ID. It doesn't diagnose, treat or monitor anything, and it has no FDA clearance. We'll go through a regulatory review before we sell any.
 
 ### Is it comfortable for sensitive skin?
-It's soft silicone with no metal. A wear test with ten people over one to two weeks is planned, and we'll publish the results whether they're good or bad.
+It's soft silicone with no metal. A wear test is planned with ten people over one to two weeks, and we'll publish the results whether they're good or bad.
 
 ### Is there a subscription?
-The band works without one. A paid alert that tells you when the band is scanned is planned, free for the first year and then $24 a year. It hasn't been tested yet.
+The band works without one. A paid alert that tells you when the band is scanned is planned. It would be free for the first year and then $24 a year, and it hasn't been tested yet.

@@ -330,7 +330,7 @@ export default function Investors() {
           size="lg"
           className="pt-32"
           ascii
-          asciiProps={{ color: "#57527a", opacity: 0.08, snakes: 4, cell: 11 }}
+          asciiProps={{ color: "#868c9d", opacity: 0.08, snakes: 4, cell: 11 }}
           width="reading"
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -377,7 +377,7 @@ export default function Investors() {
           tone="panel"
           ascii
           asciiProps={{
-            color: "#57527a",
+            color: "#868c9d",
             opacity: 0.06,
             snakes: 2,
             cell: 11,
@@ -413,7 +413,7 @@ export default function Investors() {
           id="scenarios"
           ascii
           asciiProps={{
-            color: "#57527a",
+            color: "#868c9d",
             opacity: 0.06,
             snakes: 2,
             cell: 11,
@@ -441,7 +441,7 @@ export default function Investors() {
           id="unit-economics"
           ascii
           asciiProps={{
-            color: "#57527a",
+            color: "#868c9d",
             opacity: 0.06,
             snakes: 2,
             cell: 11,

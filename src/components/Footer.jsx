@@ -9,7 +9,7 @@ import { cx } from "../ui/logic.js";
 // device. Tone decides whether it sits on paper or on ink.
 
 export const LEGAL =
-  "Vivida stores caregiver-entered information on the band and makes it available through an NFC tag and a QR code. It does not diagnose, treat or monitor anything. The band sends nothing on its own and does not track location. We make no FDA clearance claim. Formal regulatory review comes before any commercial release.";
+  "Vivida is an ID. It shares what you or a caregiver write on it, by phone tap or QR code. It doesn't diagnose, treat or monitor anything, and it can't track where someone is. It has no FDA clearance, and we'll go through a regulatory review before we sell any.";
 
 const LINKS = [
   { to: "/", label: "Home" },
@@ -35,7 +35,7 @@ export default function Footer({
     >
       {night && (
         <AsciiSkin
-          className="-z-10"
+          className="left-auto! -z-10 w-1/2 max-md:hidden"
           tone="dark"
           color="#ffc940"
           opacity={0.12}

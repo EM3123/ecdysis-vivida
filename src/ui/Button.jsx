@@ -9,7 +9,7 @@ import { cx } from "./logic.js";
 // The size sets the height, and index.css works the rest out from it.
 
 const VARIANTS = {
-  primary: ["bg-night text-on-night", "hover:bg-ink-600"],
+  primary: ["bg-strong text-canvas", "hover:bg-body"],
   accent: [
     "bg-accent-fill text-night-deep",
     "hover:bg-[color-mix(in_srgb,var(--color-accent-fill)_86%,var(--color-night-deep))]",

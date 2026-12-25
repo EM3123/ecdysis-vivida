@@ -70,7 +70,7 @@ export default function SourceTools({ notes = NOTES }) {
       <p
         role="status"
         aria-live="polite"
-        className="font-sans text-xs text-ash-600"
+        className="font-sans text-xs text-muted"
       >
         {message}
       </p>

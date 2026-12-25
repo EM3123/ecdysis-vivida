@@ -191,7 +191,7 @@ function closePockets(cells, cols, rows) {
 
 export default function AsciiSkin({
   className = "",
-  color = "#57527a",
+  color = "#868c9d",
   opacity = 0.1,
   palette,
   accent,

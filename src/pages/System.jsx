@@ -94,7 +94,7 @@ export default function System() {
         <Section tone="canvas" size="sm" className="pt-32" width="reading">
           <Label as="p">Design system</Label>
           <h1 className="text-4xl md:text-5xl">
-            Warm paper, indigo ink, and five designs.
+            Dark ground, light type and five designs
           </h1>
           <Body tone="muted" className="max-w-prose text-base">
             Three layers. The palette is the deck&rsquo;s colours by name.
@@ -145,7 +145,7 @@ export default function System() {
         </Section>
 
         <Section tone="panel" size="sm">
-          <SectionHeader title="Three faces, and one scale that grows smoothly." />
+          <SectionHeader title="One typeface, and one scale that grows smoothly." />
           <div className="grid gap-8 md:grid-cols-2">
             {TYPE_TOKENS.map((t) => (
               <Card key={t.name} padding="md" className="space-y-4">
@@ -154,13 +154,13 @@ export default function System() {
                 </Label>
                 <p
                   className={
-                    t.value === "Schibsted Grotesk"
-                      ? "font-display text-3xl font-medium text-strong"
+                    t.name === "font-serif"
+                      ? "font-display text-3xl font-bold text-strong"
                       : "font-sans text-lg text-body"
                   }
                 >
-                  {t.value === "Schibsted Grotesk"
-                    ? "The medical ID that speaks for them."
+                  {t.name === "font-serif"
+                    ? "A wristband that tells a stranger who to call"
                     : "Soft silicone, no metal, nothing to catch."}
                 </p>
                 <Body size="sm" tone="muted">
@@ -170,14 +170,14 @@ export default function System() {
             ))}
             <Card padding="md" className="space-y-4 md:col-span-2">
               <Label as="p" tone="mark">
-                Mono · labels and figures
+                font-mono
               </Label>
               <p className="font-mono text-base text-strong">
-                FIG 0042 · 76 of 100 · 504 bytes
+                /\\/\\:.:/\\/\\ 504 bytes
               </p>
               <Body size="sm" tone="muted">
-                JetBrains Mono. Used for labels, the byte meter, the note
-                numbers and anything a reader compares.
+                Atkinson Hyperlegible Mono. It draws the text snakes, and sets
+                code and byte counts on this page.
               </Body>
             </Card>
           </div>

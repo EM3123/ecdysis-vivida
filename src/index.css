@@ -1,7 +1,19 @@
 @import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+@import "@fontsource-variable/atkinson-hyperlegible-mono/wght.css";
+
+/* The same typeface's zero without its slash, which made prices and dates read
+   like code. Made by scripts/make-plain-zero.py. */
+@font-face {
+  font-family: "Plain Zero";
+  src: url("./fonts/plain-zero.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+30;
+}
 
 /*
-  Vivida design system, v2.
+  Vivida design system, v3: a dark page, one typeface, and one snake.
 
   Three layers, and each layer only refers to the one below it:
 
@@ -18,18 +30,26 @@
 */
 
 @theme {
+  /* One typeface, drawn by the Braille Institute so that letters are hard to
+     mix up. The band has to be read in a hurry too. The mono cut is for the snakes
+     and nothing else a visitor reads. */
   /* ---- 3. Scales: typography ------------------------------------------- */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Plain Zero", "Atkinson Hyperlegible Next Variable", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-serif:
+    "Plain Zero", "Atkinson Hyperlegible Next Variable", ui-sans-serif,
+    system-ui, sans-serif;
   --font-display: var(--font-serif);
   --font-mono:
-    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    "Atkinson Hyperlegible Mono Variable", ui-monospace, Menlo, Consolas,
+    monospace;
 
   /* Fluid display sizes. Each one grows smoothly between a phone and a laptop. */
-  --text-display-xl: clamp(2.3rem, 1.3rem + 3.2vw, 3.9rem);
-  --text-display-xl--line-height: 1.05;
-  --text-display-l: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem);
-  --text-display-l--line-height: 1.08;
+  --text-display-xl: clamp(2.6rem, 1.3rem + 4.4vw, 5rem);
+  --text-display-xl--line-height: 1;
+  --text-display-l: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-display-l--line-height: 1.04;
   --text-display-m: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
   --text-display-m--line-height: 1.16;
   --text-display-s: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
@@ -56,69 +76,63 @@
   --container-reading: 42rem;
 
   /* ---- 1. Palette: the deck's colours, by hue and step ------------------ */
-  --color-bone-50: #fffdf8;
-  --color-bone-100: #fef7ee;
-  --color-bone-200: #f2e7d8;
+  --color-bone-50: #f7f4ed;
+  --color-bone-100: #eceae2;
+  --color-bone-200: #d6d4cc;
 
-  --color-ink-900: #14122c;
-  --color-ink-800: #1c1a3a;
-  --color-ink-700: #2a2652;
-  --color-ink-600: #3a3566;
+  --color-ink-900: #0f1117;
+  --color-ink-800: #171a23;
+  --color-ink-700: #232734;
+  --color-ink-600: #343a4b;
 
-  --color-ash-600: #57527a;
-  --color-ash-500: #6f6a93;
-  --color-ash-400: #c9c4e6;
+  --color-ash-600: #666c7d;
+  --color-ash-500: #868c9d;
+  --color-ash-400: #b4b8c4;
 
   --color-gold-600: #ffc940;
-  --color-gold-800: #8a5f00;
+  --color-gold-800: #d9a32a;
 
-  --color-coral: #ff6a4d;
-  --color-coral-700: #c23a22;
-  --color-teal: #2bb5a0;
-  --color-teal-700: #1a7d6e;
+  --color-coral: #ff7a5c;
+  --color-coral-700: #ff9a82;
+  --color-teal: #37c6b0;
+  --color-teal-700: #5fd8c5;
   --color-amber-soft: #fed468;
 
-  --color-mamba: #1c1a3a;
-  --color-komodo: #2bb5a0;
-  --color-boa: #4257f5;
-  --color-leucistic: #fed468;
-  --color-coralsnake: #ff6a4d;
-
-  /* The flat colours behind the cutout pictures, shared with the videos. */
-  --color-pop-butter: #ffd25e;
-  --color-pop-pink: #f7bccb;
-  --color-pop-sky: #a8d4f4;
-  --color-pop-mint: #bfe5cd;
-  --color-pop-cobalt: #1c2a9c;
+  --color-mamba: #d4a854;
+  --color-komodo: #37c6b0;
+  --color-boa: #8fa0ff;
+  --color-leucistic: #f0e4c4;
+  --color-coralsnake: #ff7a5c;
 
   /* ---- 2. Semantic roles: what a colour is for -------------------------- */
-  --color-canvas: var(--color-bone-50);
-  --color-panel: var(--color-bone-100);
-  --color-well: var(--color-bone-200);
+  --color-canvas: var(--color-ink-900);
+  --color-panel: var(--color-ink-800);
+  --color-well: var(--color-ink-700);
   --color-night: var(--color-ink-800);
   --color-night-deep: var(--color-ink-900);
 
-  --color-body: var(--color-ink-700);
-  --color-strong: var(--color-ink-900);
-  --color-muted: var(--color-ash-600);
+  --color-body: var(--color-bone-200);
+  --color-strong: var(--color-bone-50);
+  --color-muted: var(--color-ash-400);
   --color-on-night: var(--color-bone-100);
   --color-on-night-muted: var(--color-ash-400);
 
-  --color-accent: var(--color-coral-700);
-  --color-accent-fill: var(--color-coral);
-  --color-mark: var(--color-gold-800);
+  --color-accent: var(--color-gold-600);
+  --color-accent-fill: var(--color-gold-600);
+  --color-mark: var(--color-gold-600);
   --color-mark-on-night: var(--color-gold-600);
   --color-highlight-fill: var(--color-amber-soft);
 
-  --color-rule: var(--color-bone-200);
+  --color-rule: var(--color-ink-600);
   --color-rule-strong: var(--color-ash-500);
-  --color-focus: var(--color-gold-800);
-  --color-ok: var(--color-teal-700);
-  --color-alert: var(--color-coral-700);
+  --color-focus: var(--color-gold-600);
+  --color-ok: var(--color-teal);
+  --color-alert: var(--color-coral);
 }
 
 @layer base {
   html {
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
@@ -140,8 +154,8 @@
   h4 {
     font-family: var(--font-display);
     color: var(--color-strong);
-    font-weight: 500;
-    letter-spacing: -0.012em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -227,6 +241,20 @@
 @media print {
   @page {
     margin: 16mm;
+  }
+
+  :root {
+    --color-canvas: #ffffff;
+    --color-panel: #ffffff;
+    --color-well: #eeeeee;
+    --color-night: #ffffff;
+    --color-night-deep: #ffffff;
+    --color-body: #222222;
+    --color-strong: #000000;
+    --color-muted: #444444;
+    --color-on-night: #000000;
+    --color-on-night-muted: #444444;
+    --color-rule: #cccccc;
   }
 
   html,
@@ -466,50 +494,24 @@
     transition: opacity 200ms var(--ease-standard);
   }
 
+  /* The film's own background is the page's. This hides any difference in how a
+     browser shows the two. */
+  .soft-edges {
+    mask-image:
+      linear-gradient(to right, transparent, #000 8% 92%, transparent),
+      linear-gradient(to bottom, transparent, #000 6% 84%, transparent);
+    mask-composite: intersect;
+  }
+
   /* The names on the labelled band, in the drawing's own units. The drawing is
-     a third of the size on a phone, so the type is set larger there. */
+     a fifth of the size on a phone, so the type is set larger there. */
   .band-parts text {
-    font-size: 36px;
+    font-size: 40px;
   }
   @media (width < 40rem) {
     .band-parts text {
-      font-size: 44px;
+      font-size: 74px;
     }
-  }
-
-  /* The colour blocks run to both edges of the page. A section hides what hangs
-     over its sides, so the width of a scrollbar never adds sideways scroll. */
-  /* A picture built of layers that are all the same size. */
-  .cover {
-    overflow: clip;
-  }
-  .layers {
-    display: grid;
-  }
-  .layers > img {
-    grid-area: 1 / 1;
-  }
-
-  .cover-row {
-    width: 100vw;
-    margin-inline-start: calc(50% - 50vw);
-  }
-
-  /* One ring around the circle on the band, once, when a phone comes near. */
-  .tap-pulse {
-    opacity: 0;
-    animation: tap-pulse 300ms var(--ease-standard) 1;
-  }
-}
-
-@keyframes tap-pulse {
-  from {
-    opacity: 1;
-    transform: scale(0.7);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.5);
   }
 }
 
@@ -531,61 +533,17 @@
     & [data-anim="wait"] [data-move] {
       opacity: 0;
     }
-    & .cover[data-anim="wait"] {
-      clip-path: inset(100% 0 0 0);
-    }
-
     & [data-rise="run"] {
       animation: rise 700ms var(--ease-standard) backwards;
     }
-    & .cover[data-anim="run"] {
-      animation: unroll 620ms var(--ease-standard) backwards;
-    }
-    & .cover:nth-child(2) {
-      --turn: 110ms;
-    }
-    & .cover:nth-child(3) {
-      --turn: 220ms;
-    }
-    & .cover:nth-child(4) {
-      --turn: 330ms;
-    }
-    & .cover[data-anim="run"],
-    & .cover[data-anim="run"] [data-move] {
-      animation-delay: calc(var(--turn, 0ms) + var(--wait, 0ms));
-    }
-
     & [data-anim="run"] [data-move] {
       transform-box: fill-box;
       transform-origin: center;
       animation: 800ms var(--spring) var(--wait, 0ms) backwards;
     }
-    & [data-anim="run"] [data-move="turn"] {
-      --wait: 180ms;
-      animation-name: turn;
-    }
-    & [data-anim="run"] [data-move="left"] {
-      --wait: 320ms;
-      animation-name: from-left;
-    }
-    & [data-anim="run"] [data-move="right"] {
-      --wait: 620ms;
-      animation-name: from-right;
-    }
-    & [data-anim="run"] [data-move="up"] {
-      --wait: 320ms;
-      animation-name: from-below;
-    }
-    & [data-anim="run"] [data-move="side"] {
-      --wait: 620ms;
-      animation-name: from-side;
-    }
     & [data-anim="run"] [data-move="pop"] {
       animation-name: pop;
       animation-duration: 420ms;
-    }
-    & .layers [data-move="pop"] {
-      --wait: 1000ms;
     }
     & [data-anim="run"] [data-move="fade"] {
       animation-name: fade;
@@ -620,44 +578,6 @@
   from {
     opacity: 0;
     transform: translateY(28px);
-  }
-}
-@keyframes unroll {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-@keyframes turn {
-  from {
-    opacity: 0;
-    transform: scale(0.2) rotate(-70deg);
-  }
-}
-@keyframes from-left {
-  from {
-    opacity: 0;
-    transform: translateX(-45%) rotate(-8deg);
-  }
-}
-@keyframes from-right {
-  from {
-    opacity: 0;
-    transform: translateX(45%) rotate(8deg);
-  }
-}
-@keyframes from-below {
-  from {
-    opacity: 0;
-    transform: translateY(45%) rotate(5deg);
-  }
-}
-@keyframes from-side {
-  from {
-    opacity: 0;
-    transform: translate(55%, 6%) rotate(10deg);
   }
 }
 @keyframes pop {

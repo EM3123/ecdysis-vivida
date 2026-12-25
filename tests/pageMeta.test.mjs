@@ -128,14 +128,20 @@ test("AI search crawlers are named in robots.txt and get the same rules", () => 
 
 test("index.html carries the page as plain text, in step with the FAQ", () => {
   const html = readFileSync(join(root, "index.html"), "utf8");
-  assert.ok(html.includes(staticFallbackHtml(FAQ)), "run node scripts/write-seo.mjs");
+  assert.ok(
+    html.includes(staticFallbackHtml(FAQ)),
+    "run node scripts/write-seo.mjs",
+  );
   // No static canonical: every route is served this file, so a fixed one would
   // fold /consumer and /research into the home page. PageMeta sets it per route.
   assert.ok(!html.includes('rel="canonical"'));
 });
 
 test("llms.txt matches the route table and the FAQ", () => {
-  assert.equal(readFileSync(join(root, "public/llms.txt"), "utf8"), llmsTxt(FAQ));
+  assert.equal(
+    readFileSync(join(root, "public/llms.txt"), "utf8"),
+    llmsTxt(FAQ),
+  );
 });
 
 test("the plain text never says calming and never quotes a survey number", () => {

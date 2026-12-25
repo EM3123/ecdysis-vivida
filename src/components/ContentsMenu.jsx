@@ -64,8 +64,8 @@ export default function ContentsMenu({ active, onJump }) {
                     aria-current={on ? "true" : undefined}
                     className={`flex min-h-11 w-full items-center gap-2.5 rounded-chip px-2.5 py-2 text-left text-sm transition-colors ${
                       on
-                        ? "bg-bone-100 font-medium text-ink-900"
-                        : "text-ash-600 hover:bg-bone-100 hover:text-ink-800"
+                        ? "bg-well font-medium text-strong"
+                        : "text-muted hover:bg-well hover:text-strong"
                     }`}
                   >
                     {s.label}

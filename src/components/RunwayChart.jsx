@@ -8,17 +8,17 @@ import { money } from "../data/financials.js";
 const W = 680;
 const H = 260;
 const PAD = { t: 26, r: 18, b: 34, l: 64 };
-const INK = "#1c1a3a";
-const CORAL = "#ff6a4d";
+const INK = "#f7f4ed";
+const CORAL = "#ff7a5c";
 
 export default function RunwayChart({ model }) {
   if (!model.ready) {
     return (
-      <div className="border border-dashed border-ash-400/60 bg-bone-50 p-8 font-sans">
-        <p className="text-sm font-medium text-ink-900">
+      <div className="border border-dashed border-ash-400/60 bg-panel p-8 font-sans">
+        <p className="text-sm font-medium text-strong">
           The cash curve cannot be drawn yet.
         </p>
-        <p className="mt-2 max-w-md text-sm leading-relaxed text-ash-600">
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
           Plotting this against missing inputs would produce a flat line at your
           opening balance and imply infinite runway, which is worse than showing
           nothing. Still needed:
@@ -133,7 +133,7 @@ export default function RunwayChart({ model }) {
         <text
           x={PAD.l}
           y={PAD.t - 10}
-          className="fill-ash-600 font-sans"
+          className="fill-muted font-sans"
           fontSize="10.5"
         >
           {money(model.cashOnHand)} today
@@ -145,17 +145,17 @@ export default function RunwayChart({ model }) {
             x={x(i)}
             y={H - 12}
             textAnchor="middle"
-            className="fill-ash-600 font-sans"
+            className="fill-muted font-sans"
             fontSize="10.5"
           >
             M{i}
           </text>
         ))}
       </svg>
-      <figcaption className="font-sans text-xs leading-relaxed text-ash-600">
+      <figcaption className="font-sans text-xs leading-relaxed text-muted">
         Closing cash each month, after recurring bills, planned one-off spend
         and any modelled inflows. Built from the inputs in{" "}
-        <code className="text-ink-600">src/data/financials.js</code> — change a
+        <code className="text-body">src/data/financials.js</code> — change a
         number there and this curve moves.
       </figcaption>
     </figure>

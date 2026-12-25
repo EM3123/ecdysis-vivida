@@ -41,7 +41,6 @@ export default function Section({
   children,
   ...rest
 }) {
-  const dark = tone === "night";
   const inner = useRef(null);
   useEntrance(inner, { children: true });
   return (
@@ -55,13 +54,7 @@ export default function Section({
         className,
       )}
     >
-      {ascii && (
-        <AsciiSkin
-          className="-z-10"
-          tone={dark ? "dark" : "light"}
-          {...asciiProps}
-        />
-      )}
+      {ascii && <AsciiSkin className="-z-10" tone="dark" {...asciiProps} />}
       <div
         ref={inner}
         className={cx(

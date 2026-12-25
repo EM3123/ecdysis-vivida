@@ -49,8 +49,9 @@ test("every colour in the stylesheet is listed on the page", () => {
 });
 
 test("the two font tokens match the stylesheet", () => {
-  const serif = /--font-serif:\s*"([^"]+)"/.exec(css)?.[1];
-  const sans = /--font-sans:\s*"([^"]+)"/.exec(css)?.[1];
+  // Plain Zero draws one character and stands in front of both.
+  const serif = /--font-serif:\s*(?:"Plain Zero",\s*)?"([^"]+)"/.exec(css)?.[1];
+  const sans = /--font-sans:\s*(?:"Plain Zero",\s*)?"([^"]+)"/.exec(css)?.[1];
   assert.equal(TYPE_TOKENS.find((t) => t.name === "font-serif").value, serif);
   assert.equal(TYPE_TOKENS.find((t) => t.name === "font-sans").value, sans);
 });

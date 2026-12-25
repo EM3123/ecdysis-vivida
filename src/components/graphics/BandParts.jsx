@@ -11,34 +11,34 @@ import PartLabels from "./PartLabels.jsx";
 const PARTS = [
   {
     text: "Soft silicone",
-    x: 40,
+    x: 60,
     y: 60,
-    line: "M150 78 L215 222",
-    dot: [215, 222],
+    line: "M270 84 L330 238",
+    dot: [330, 242],
   },
   {
     text: "Size holes",
-    x: 920,
+    x: 1520,
     y: 60,
     anchor: "end",
-    line: "M838 78 L838 420",
-    dot: [838, 424],
+    line: "M1460 84 L1460 456",
+    dot: [1460, 462],
   },
   {
     text: "Hold a phone here",
-    x: 330,
-    y: 790,
+    x: 640,
+    y: 990,
     anchor: "middle",
-    line: "M400 748 L462 676",
-    dot: [465, 672],
+    line: "M760 930 L868 690",
+    dot: [870, 684],
   },
   {
     text: "A pin opens it",
-    x: 920,
-    y: 790,
+    x: 1520,
+    y: 990,
     anchor: "end",
-    line: "M800 748 L753 598",
-    dot: [751, 592],
+    line: "M1370 930 L1334 590",
+    dot: [1333, 584],
   },
 ];
 
@@ -48,15 +48,12 @@ export default function BandParts({ species }) {
   return (
     <svg
       ref={ref}
-      viewBox="0 0 960 820"
+      viewBox="0 0 1580 1020"
       role="img"
       aria-label={`${renderAlt(species)} Four parts are named: the soft silicone strap, the row of size holes on the tail, the circle where a helper holds a phone, and the small hole where a caregiver's pin opens the band.`}
-      className="band-parts block h-auto w-full font-display"
-      data-ascii-avoid
+      className="band-parts block h-auto w-full"
     >
-      {/* A flat disc behind the band. No design is pink, so all five stand out. */}
-      <circle cx={480} cy={420} r={330} fill="#f7bccb" data-move="turn" />
-      <image href={species.image} x={0} y={140} width={960} height={600} />
+      <image href={species.image} x={0} y={130} width={1580} height={780} />
       <PartLabels parts={PARTS} />
     </svg>
   );

@@ -1,5 +1,6 @@
-import { Body } from "../../ui/Type.jsx";
-import Cover, { CoverRow } from "./Cover.jsx";
+import { useRef } from "react";
+import { useEntrance } from "../motion.js";
+import { Body, Display } from "../../ui/Type.jsx";
 
 // What happens after a family buys an ID, as two calendar months. A filled day
 // is a day it is on the wrist. The only question the picture asks is whether
@@ -9,18 +10,25 @@ const DAYS = 28;
 const WANDERS = 26;
 const CELL = 50;
 
-function Month({ color, title, wornDays, result }) {
+function Month({ title, wornDays, children }) {
+  const ref = useRef(null);
+  useEntrance(ref);
   const worn = WANDERS <= wornDays;
-  const col = (WANDERS - 1) % 7;
-  const row = Math.floor((WANDERS - 1) / 7);
-  const cx = col * CELL + CELL / 2;
+  const cx = ((WANDERS - 1) % 7) * CELL + CELL / 2;
+  const cy = Math.floor((WANDERS - 1) / 7) * CELL + CELL / 2;
   return (
-    <Cover as="figure" color={color} title={title} detail={result}>
+    <figure ref={ref} className="space-y-6">
+      <figcaption className="space-y-2">
+        <Display as="h3" size="m">
+          {title}
+        </Display>
+        <Body className="max-w-prose">{children}</Body>
+      </figcaption>
       <svg
         viewBox="0 0 350 256"
         role="img"
         aria-label={`A month of ${DAYS} days. The ID is worn on ${wornDays === DAYS ? "every day" : `the first ${wornDays} days and then not again`}. The child wanders on day ${WANDERS}, when the ID is ${worn ? "on" : "off"}.`}
-        className="mx-auto block h-auto w-full max-w-xl p-4 font-display sm:p-6"
+        className="block h-auto w-full max-w-lg"
       >
         {Array.from({ length: DAYS }, (_, i) => {
           const on = i < wornDays;
@@ -28,14 +36,15 @@ function Month({ color, title, wornDays, result }) {
           const y = Math.floor(i / 7) * CELL + CELL / 2;
           return (
             <g key={i}>
+              <circle cx={x} cy={y} r={18} className="fill-well" />
               {on && (
                 <circle
                   cx={x}
                   cy={y}
                   r={18}
-                  fill="#1c2a9c"
+                  className="fill-mark"
                   data-move="pop"
-                  style={{ "--wait": `${300 + i * 45}ms` }}
+                  style={{ "--wait": `${200 + i * 45}ms` }}
                 />
               )}
               <text
@@ -43,27 +52,27 @@ function Month({ color, title, wornDays, result }) {
                 y={y + 5.5}
                 textAnchor="middle"
                 fontSize={16}
-                fill={on ? "#fff8ea" : "#14122c"}
                 fontWeight={600}
+                className={on ? "fill-canvas" : "fill-muted"}
               >
                 {i + 1}
               </text>
             </g>
           );
         })}
-        <g data-move="fade" style={{ "--wait": "1700ms" }}>
+        <g data-move="fade" style={{ "--wait": "1600ms" }}>
           <circle
             cx={cx}
-            cy={row * CELL + CELL / 2}
-            r={23}
+            cy={cy}
+            r={22.5}
             fill="none"
-            stroke="#14122c"
-            strokeWidth={3.5}
+            strokeWidth={3}
+            className="stroke-strong"
           />
           <path
-            d={`M${cx} ${row * CELL + CELL / 2 + 23} V226`}
-            stroke="#14122c"
+            d={`M${cx} ${cy + 22.5} V226`}
             strokeWidth={2.5}
+            className="stroke-strong"
           />
           <text
             x={cx}
@@ -71,49 +80,38 @@ function Month({ color, title, wornDays, result }) {
             textAnchor="middle"
             fontSize={18}
             fontWeight={600}
-            fill="#14122c"
+            className="fill-strong"
           >
             The child wanders
           </text>
         </g>
       </svg>
-    </Cover>
+    </figure>
   );
 }
 
 export default function WornMonth() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <ul className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-body">
         <li className="flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="size-4 rounded-full bg-pop-cobalt"
-          />
-          Wearing the ID that day
+          <span aria-hidden="true" className="size-4 rounded-full bg-mark" />
+          The ID is on
         </li>
         <li className="flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="size-4 rounded-full border border-rule-strong"
-          />
-          Not wearing it
+          <span aria-hidden="true" className="size-4 rounded-full bg-well" />
+          The ID is off
         </li>
       </ul>
-      <CoverRow cols={2}>
-        <Month
-          color="pink"
-          title="With an engraved steel ID"
-          wornDays={5}
-          result="The seam and the edge bother the child's skin, so the ID comes off and isn't put back on. When the child wanders, it's at home."
-        />
-        <Month
-          color="mint"
-          title="With a soft band they choose"
-          wornDays={DAYS}
-          result="We hope they keep it on all day, so a helper can read it when it matters. We haven't tested the band on a wrist yet."
-        />
-      </CoverRow>
+      <div className="grid gap-14 md:grid-cols-2">
+        <Month title="An engraved steel ID" wornDays={5}>
+          The seam itches, so it comes off after a few days. It&rsquo;s in a
+          drawer when the child wanders.
+        </Month>
+        <Month title="A soft band they picked" wornDays={DAYS}>
+          We hope it stays on. Nobody has worn one yet, so we don&rsquo;t know.
+        </Month>
+      </div>
       <Body size="sm" tone="muted">
         Both months are made up to explain our idea. They aren&rsquo;t data.
       </Body>

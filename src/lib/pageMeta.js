@@ -17,9 +17,9 @@ export const ROUTES = [
   {
     path: "/",
     name: "Home",
-    title: "Vivida: a medical ID band a phone can read",
+    title: "Vivida: a wristband that tells a stranger who to call",
     description:
-      "A soft, sensory-friendly ID band for kids and adults who can't say who they are. A helper taps or scans it with a phone to see a name and a number to call.",
+      "A soft medical ID band for kids and adults who can't always say who they are. A helper holds a phone to it and sees a name and a number to call.",
     indexed: true,
     sitemap: true,
     priority: 1.0,
@@ -42,7 +42,7 @@ export const ROUTES = [
     name: "Evidence",
     title: "The evidence on why medical ID bracelets come off" + TITLE_SUFFIX,
     description:
-      "Research on wandering, dementia, stigma and sensory comfort, and on why people take medical ID bracelets off. Sources are listed.",
+      "Why kids and adults who wander often have no ID on, with the research behind it and what we haven't proved yet.",
     indexed: true,
     sitemap: true,
     priority: 0.8,
@@ -52,7 +52,7 @@ export const ROUTES = [
     name: "Card preview",
     title: "Emergency card preview" + TITLE_SUFFIX,
     description:
-      "Preview what a helper would read on the band and check that it fits on the tag.",
+      "Write a card, see what a helper would read, and check that it fits on the tag.",
     indexed: false,
     sitemap: false,
     priority: 0.3,
@@ -71,7 +71,8 @@ export const ROUTES = [
     path: "/investors",
     name: "Investor brief",
     title: "Investor brief" + TITLE_SUFFIX,
-    description: "Monthly spending, runway, the 24-month plan and the evidence so far.",
+    description:
+      "Monthly spending, runway, the 24-month plan and the evidence so far.",
     indexed: false,
     sitemap: false,
     priority: 0.1,
@@ -154,7 +155,7 @@ export function jsonLdFor(pathname) {
         name: "Vivida",
         url: `${SITE_ORIGIN}/`,
         description:
-          "Vivida makes a soft silicone medical ID band for people who cannot say who they are in an emergency.",
+          "Vivida makes a soft silicone medical ID band for people who can't always say who they are.",
       },
       {
         "@type": "Product",
@@ -232,8 +233,8 @@ export function staticFallbackHtml(faq, routes = ROUTES) {
     .filter((r) => r.sitemap && r.path !== "/")
     .map((r) => `        <li><a href="${r.path}">${esc(r.title)}</a></li>`);
   return [
-    '<main style="max-width:42rem;margin:0 auto;padding:2rem 1.25rem;font-family:Inter,system-ui,sans-serif;line-height:1.6">',
-    "      <h1>Vivida: a medical ID band a phone can read</h1>",
+    '<main style="max-width:42rem;margin:0 auto;padding:2rem 1.25rem;font-family:system-ui,sans-serif;line-height:1.6">',
+    "      <h1>Vivida: a wristband that tells a stranger who to call</h1>",
     `      <p>${esc(routes[0].description)}</p>`,
     "      <ul>",
     ...links,

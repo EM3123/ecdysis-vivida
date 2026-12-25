@@ -8,7 +8,7 @@ import { Label } from "./Type.jsx";
 const TONES = {
   ok: "bg-ok/10 text-ok",
   alert: "bg-alert/10 text-alert",
-  mark: "bg-highlight-fill/60 text-mark",
+  mark: "bg-mark/10 text-mark",
   muted: "bg-well text-muted",
   night: "bg-night text-on-night",
 };

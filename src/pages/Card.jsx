@@ -93,9 +93,7 @@ export default function CardPage() {
       <main id="top" className="flex-1">
         <Section tone="canvas" size="sm" className="pt-32" width="reading">
           <Label as="p">Card preview</Label>
-          <h1 className="text-4xl md:text-5xl">
-            Preview the emergency card
-          </h1>
+          <h1 className="text-4xl md:text-5xl">Preview the emergency card</h1>
           <Body tone="muted" className="max-w-prose text-base">
             Fill in the fields to see what a helper would read. The meter shows
             how much of the band&rsquo;s tag memory (NTAG215) the text uses.

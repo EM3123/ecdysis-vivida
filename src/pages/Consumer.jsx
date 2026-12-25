@@ -1,12 +1,10 @@
 import { useState } from "react";
 import BandStack from "../components/BandStack.jsx";
-import TapDemo from "../components/TapDemo.jsx";
 import Faq from "../components/Faq.jsx";
 import BandParts from "../components/graphics/BandParts.jsx";
-import ClosureSteps from "../components/graphics/ClosureSteps.jsx";
-import PictureSteps from "../components/graphics/PictureSteps.jsx";
-import { READ_WAYS } from "../components/graphics/steps.js";
 import Footer from "../components/Footer.jsx";
+import PhoneFilm from "../components/PhoneFilm.jsx";
+import TextSnake from "../components/TextSnake.jsx";
 import Header from "../components/Header.jsx";
 import { SPECIES } from "../components/species.js";
 import { useDesign } from "../components/useDesign.js";
@@ -29,20 +27,24 @@ import { Body, Display, Lead } from "../ui/Type.jsx";
 
 const FACTS = [
   {
-    term: "Power and signal",
-    body: "There's no battery in the band and no app to install. The phone that reads it powers the NFC tag, so the card opens where there's no signal. Calling the number still needs one.",
+    term: "If the tap fails",
+    body: "They point the camera at the QR code on the outside of the band.",
   },
   {
-    term: "Location and privacy",
-    body: "There's no GPS in the band, so it can't show where someone is. You choose what information goes on it.",
+    term: "Battery",
+    body: "There isn't one. The phone powers the tag while it reads it.",
+  },
+  {
+    term: "Tracking",
+    body: "There's no GPS, so the band can't show where someone is.",
   },
 ];
 
 const STATUS = [
-  "The 3D model, the mold and the rig for testing phone taps are built.",
-  "The next step is the production silicone pour. No band has been made yet.",
-  "The band has an NFC tag and a QR code. We're still testing how well different phones read the tag, and we'll say so if it isn't reliable enough.",
-  "The band holds information the caregiver writes. It isn't a medical device and it doesn't monitor anything.",
+  "We've built the 3D model, a mold and a rig for testing phone taps.",
+  "We haven't poured the first silicone band yet. That's next.",
+  "We're still testing which phones can read the tag. If it isn't reliable enough, we'll say so here.",
+  "The band is an ID. It isn't a medical device.",
 ];
 
 export default function Consumer() {
@@ -85,71 +87,20 @@ export default function Consumer() {
       <Header />
 
       <main id="top" className="flex-1">
-        {/* Hero: the claim, the object, and the first choice. */}
+        {/* The designs come first, because choosing one is the point. */}
         <Section
-          tone="canvas"
-          size="lg"
-          ascii
-          asciiProps={{
-            color: "#57527a",
-            opacity: 0.1,
-            snakeOpacity: 0.45,
-            snakes: 4,
-            cell: 11,
-          }}
-          className="pt-32"
-          innerClassName="grid items-center gap-14 md:grid-cols-[1.1fr_1fr]"
+          size="sm"
+          className="pt-28 md:pt-32"
+          innerClassName="grid items-center gap-x-14 md:grid-cols-[1fr_1.25fr]"
         >
           <div className="space-y-7">
             <Display as="h1" size="xl">
-              A soft medical ID
-              <br />
-              band they choose
+              They pick the snake. You write the card.
             </Display>
-            <Lead>
-              Vivida is made of soft silicone with no metal and no buckle, and
-              the wearer picks the design. If they&rsquo;re found without you, a
-              helper can hold a phone to the band and see their name, what to
-              know about them, and your number.
+            <Lead tone="body">
+              An ID only helps if it&rsquo;s being worn, so the person wearing
+              it chooses the design. You decide what a helper will read.
             </Lead>
-          </div>
-          <figure className="mx-auto w-full max-w-sm space-y-3">
-            <img
-              src="/images/band-stack.webp"
-              width={1000}
-              height={1100}
-              alt="Computer render of five Vivida bands stacked on top of each other, in black, blue, coral, green and cream. Each has fine scales, a coloured line and a plain circle."
-              className="block h-auto w-full"
-            />
-            <Body
-              as="figcaption"
-              size="sm"
-              tone="muted"
-              className="text-center"
-            >
-              Computer render. The first bands aren&rsquo;t made yet.
-            </Body>
-          </figure>
-        </Section>
-
-        {/* The designs. Choosing one is the first thing a child does with the band. */}
-        <Section
-          tone="panel"
-          ascii
-          asciiProps={{
-            color: "#57527a",
-            opacity: 0.08,
-            snakeOpacity: 0.4,
-            snakes: 3,
-            cell: 11,
-          }}
-          innerClassName="grid items-center gap-x-14 md:grid-cols-[1.4fr_1fr]"
-        >
-          <div className="space-y-8">
-            <SectionHeader
-              title="Five designs to choose from"
-              lead="We think a child is more likely to keep wearing a band they chose, so show them all five and let them pick."
-            />
             <div
               className="btn-row"
               role="group"
@@ -168,95 +119,70 @@ export default function Consumer() {
                 </ToggleChip>
               ))}
             </div>
-            <Body tone="body" className="min-h-[4.9em] max-w-prose">
-              {shown.note}
-            </Body>
+            <Body className="min-h-[3.3em] max-w-prose">{shown.note}</Body>
           </div>
-          <BandStack
-            shown={shown}
-            loading="lazy"
-            className="mx-auto w-full max-w-sm"
-          />
-        </Section>
-
-        {/* The parts, named on the render of the picked design. */}
-        <Section
-          style={{ backgroundColor: "var(--color-pop-sky)" }}
-          innerClassName="grid items-center gap-x-14 md:grid-cols-[1fr_1.4fr]"
-        >
-          <SectionHeader
-            title="The parts of the band"
-            lead="A helper only needs to find the circle. A QR code will go on the outside of the band too, but it isn't in this picture yet."
-          />
-          <figure className="space-y-3">
-            <BandParts species={shown} />
-            <Body as="figcaption" size="sm" tone="muted">
+          <figure className="space-y-4">
+            <TextSnake
+              colors={shown.snake}
+              className="grid aspect-[1/0.86] cursor-crosshair place-items-center"
+            >
+              <BandStack shown={shown} className="w-[58%]" />
+            </TextSnake>
+            <Body
+              as="figcaption"
+              size="sm"
+              tone="muted"
+              className="text-center"
+            >
               Computer render. The first bands aren&rsquo;t made yet.
             </Body>
           </figure>
         </Section>
 
-        {/* How it closes. The pictures are labelled as renders because the first
-            silicone pour has not happened yet, and this page never describes as
-            built what is not built. */}
+        {/* The parts, named on the render of the picked design, and how it closes.
+            This page never describes as built what is not built. */}
         <Section tone="panel">
           <SectionHeader
-            title="There's no buckle"
-            lead="We want a band that the wearer can't easily undo and that a caregiver can open with a pin. We're still designing how it locks."
+            title="No buckle"
+            lead="The tail tucks under the head. You'd open it with a pin, so it's hard for a child to pull off. We're still working out the lock, and nobody has worn one yet."
           />
-          <ClosureSteps />
-          <Body size="sm" tone="muted">
-            Computer renders of the closure. We haven&rsquo;t tested it on a
-            wrist yet.
-          </Body>
+          <figure className="space-y-3">
+            <BandParts species={shown} />
+            <Body as="figcaption" size="sm" tone="muted">
+              A QR code goes on the outside too. It isn&rsquo;t in this render
+              yet.
+            </Body>
+          </figure>
         </Section>
 
         {/* What a stranger does with it. */}
-        <Section
-          ascii
-          asciiProps={{
-            color: "#57527a",
-            opacity: 0.06,
-            snakeOpacity: 0.4,
-            snakes: 3,
-            cell: 11,
-          }}
-        >
-          <SectionHeader title="How a helper finds your number" />
-          <TapDemo species={species} />
-          <Display as="h3" size="m">
-            There are two ways to read it
-          </Display>
-          <PictureSteps steps={READ_WAYS} ordered={false} />
-          <dl className="max-w-3xl space-y-6">
-            {FACTS.map((f) => (
-              <div
-                key={f.term}
-                className="gap-x-10 sm:grid sm:grid-cols-[11rem_1fr]"
-              >
-                <dt className="font-medium text-strong">{f.term}</dt>
-                <Body as="dd">{f.body}</Body>
-              </div>
-            ))}
-          </dl>
+        <Section innerClassName="grid items-center gap-x-16 md:grid-cols-[1fr_1.1fr]">
+          <div className="space-y-10">
+            <SectionHeader
+              title="What the helper does"
+              lead="They hold the top of their phone near the circle. The card opens, and one button calls you. They don't need an app or an account."
+            />
+            <dl className="max-w-prose space-y-5">
+              {FACTS.map((f) => (
+                <div key={f.term}>
+                  <dt className="font-semibold text-strong">{f.term}</dt>
+                  <Body as="dd">{f.body}</Body>
+                </div>
+              ))}
+            </dl>
+            <Body size="sm" tone="muted" className="max-w-prose">
+              Sam and this card are made up. The phone is a 3D model, and
+              we&rsquo;re still testing the tap on real ones.
+            </Body>
+          </div>
+          <PhoneFilm className="mx-auto max-w-lg" />
         </Section>
 
         {/* Reservation. Pays through a Stripe-hosted link; see data/reservations.js. */}
-        <Section
-          id="reserve"
-          tone="panel"
-          ascii
-          asciiProps={{
-            color: "#57527a",
-            opacity: 0.07,
-            snakeOpacity: 0.4,
-            snakes: 3,
-            cell: 11,
-          }}
-        >
+        <Section id="reserve" tone="panel">
           <SectionHeader
-            title="Reserve a place in the first run"
-            lead="A refundable deposit holds your place in the first run. We'll use the deposits to show a manufacturer that people want the band before we commit to tooling. A deposit isn't a purchase."
+            title="Reserve one from the first run"
+            lead="You'll be able to hold a place with a refundable deposit. Deposits show a manufacturer that people want the band, which we need before we pay for tooling."
           />
 
           {justReserved && (
@@ -270,7 +196,7 @@ export default function Consumer() {
           <div className="grid gap-10 md:grid-cols-2">
             <div className="space-y-4">
               <Display as="h3" size="s">
-                Where it stands today
+                What we have so far
               </Display>
               <ul className="list-disc space-y-2 pl-5 leading-relaxed text-body marker:text-muted">
                 {STATUS.map((s) => (
@@ -278,9 +204,9 @@ export default function Consumer() {
                 ))}
                 {RESERVATION.unitPriceUsd && (
                   <li>
-                    The planned prices are $29 for kids and $39 for adults. The
-                    deposit is separate and refundable, and it doesn&rsquo;t
-                    commit you to buying.
+                    We plan to charge $29 for kids and $39 for adults. The
+                    deposit is separate, and it doesn&rsquo;t commit you to
+                    buying.
                   </li>
                 )}
                 {RESERVATION.shipWindow && (
@@ -294,7 +220,7 @@ export default function Consumer() {
 
             <div className="space-y-4">
               <Display as="h3" size="s">
-                Refund terms
+                How refunds work
               </Display>
               <ul className="list-disc space-y-2 pl-5 leading-relaxed text-body marker:text-muted">
                 {REFUND_TERMS.map((t) => (
@@ -318,40 +244,27 @@ export default function Consumer() {
               {reserveLive
                 ? `You pay on Stripe's secure page, and your card details never reach this site. For a refund, email ${RESERVATION.refundEmail}.`
                 : live
-                  ? "You can't pay for anything here yet. Join the list below and we'll email you when reservations open."
-                  : "You can't pay for anything here yet, and email sign-ups aren't open yet."}
+                  ? "You can't pay for anything yet. Leave your email below and we'll write when you can."
+                  : "You can't pay for anything or sign up yet."}
             </Body>
           </div>
         </Section>
 
         <Section>
-          <SectionHeader title="Common questions about the band" />
+          <SectionHeader title="Questions" />
           <Faq />
         </Section>
 
         {/* The waitlist. Its conversion rate is the evidence the venture is missing. */}
-        <Section
-          tone="night"
-          ascii
-          asciiProps={{
-            tone: "dark",
-            color: "#ffc940",
-            opacity: 0.12,
-            snakeOpacity: 0.4,
-            snakes: 3,
-            cell: 11,
-          }}
-          width="reading"
-          innerClassName="text-center"
-        >
+        <Section tone="panel" width="reading" innerClassName="text-center">
           <div className="space-y-6">
             <Display as="h2" size="l" tone="onNight">
-              Get an email when reservations open
+              Get an email when you can order one
             </Display>
             <Lead tone="onNightMuted" className="mx-auto">
               {live
-                ? "You can join the list without leaving a deposit. We'll email the list first, and the design you picked above helps us decide which ones to make more of."
-                : "Sign-ups aren't open yet. When they open, you can join the list without leaving a deposit."}
+                ? "You don't pay anything to join. We also save which design you picked, so we know which ones to make more of."
+                : "Sign-ups aren't open yet."}
             </Lead>
 
             {state === "done" ? (

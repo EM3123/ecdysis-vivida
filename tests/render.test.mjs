@@ -254,18 +254,9 @@ test("a section header puts its label before its headline", async () => {
   assert.ok(out.indexOf("I · Wandering") < out.indexOf("A headline"));
 });
 
-test("every picture in a sequence says in words what it shows", async () => {
-  const { default: PictureSteps } = await load(
-    "/src/components/graphics/PictureSteps.jsx",
-  );
-  const { FOUND_STEPS, CAREGIVER_STEPS, READ_WAYS } = await load(
-    "/src/components/graphics/steps.js",
-  );
-  for (const steps of [FOUND_STEPS, CAREGIVER_STEPS, READ_WAYS]) {
-    const out = html(createElement(PictureSteps, { steps }));
-    const labels = out.match(/role="img"[^>]*aria-label="[^"]{20,}"/g);
-    assert.equal(labels?.length, steps.length);
-  }
+test("the phone film says in words what it shows", async () => {
+  const { default: PhoneFilm } = await load("/src/components/PhoneFilm.jsx");
+  assert.match(html(createElement(PhoneFilm)), /aria-label="[^"]{60,}"/);
 });
 
 test("the example months say they aren't data", async () => {

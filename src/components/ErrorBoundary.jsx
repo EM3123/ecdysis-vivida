@@ -31,15 +31,15 @@ export default class ErrorBoundary extends Component {
     return (
       <div
         role="alert"
-        className="flex min-h-screen flex-col items-center justify-center gap-5 bg-bone-100 px-6 text-center font-sans text-ink-800"
+        className="flex min-h-screen flex-col items-center justify-center gap-5 bg-canvas px-6 text-center font-sans text-strong"
       >
         <p className="font-mono text-label text-coral-700">
           Something went wrong
         </p>
-        <h1 className="font-serif text-3xl font-light text-ink-900">
+        <h1 className="font-serif text-3xl font-bold text-strong">
           This page did not load.
         </h1>
-        <p className="max-w-md text-sm leading-relaxed text-ash-600">
+        <p className="max-w-md text-sm leading-relaxed text-muted">
           Nothing you entered has been sent anywhere. Try again, or go back to
           the home page.
         </p>
@@ -47,7 +47,7 @@ export default class ErrorBoundary extends Component {
           <button
             type="button"
             onClick={this.reset}
-            className="btn bg-night text-on-night hover:bg-ink-600"
+            className="btn bg-strong text-canvas hover:bg-body"
           >
             Try again
           </button>

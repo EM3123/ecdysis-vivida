@@ -23,14 +23,14 @@ export default function SectionRail({ active, onJump }) {
                 aria-current={on ? "true" : undefined}
                 className="group relative flex h-11 w-11 cursor-pointer items-center justify-end pr-2"
               >
-                <span className="pointer-events-none absolute right-full mr-1 rounded-chip border border-bone-200 bg-bone-50 px-2 py-1 font-sans text-[11px] whitespace-nowrap text-ink-700 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="pointer-events-none absolute right-full mr-1 rounded-chip border border-bone-200 bg-panel px-2 py-1 font-sans text-[11px] whitespace-nowrap text-ink-700 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
                   {s.label}
                 </span>
                 <span
                   className={`block h-[3px] rounded-full transition-[width,background-color] duration-200 ${
                     on
                       ? "w-7 bg-gold-600"
-                      : "w-2.5 bg-ash-400 group-hover:w-5 group-hover:bg-gold-800"
+                      : "w-2.5 bg-ash-400 group-hover:w-5 group-hover:bg-mark"
                   }`}
                 />
               </button>

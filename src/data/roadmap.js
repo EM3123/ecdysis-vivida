@@ -31,8 +31,15 @@ export const ROADMAP = [
       "This stage covers interviews, a ten-person wear test, feedback from responders, and refundable deposits from people we don't know.",
     items: [
       { label: "30+ student interviews", status: "done" },
-      { label: "175 health and caregiver groups contacted, 29 replied (outreach closed Dec 17)", status: "done" },
-      { label: "Caregiver survey closed Dec 18, results in review", status: "progress" },
+      {
+        label:
+          "175 health and caregiver groups contacted, 29 replied (outreach closed Dec 17)",
+        status: "done",
+      },
+      {
+        label: "Caregiver survey closed Dec 18, results in review",
+        status: "progress",
+      },
       { label: "Supplier quote requests being finalized", status: "progress" },
       { label: "$10 refundable pre-orders", status: "next" },
       { label: "One clinic give-one pilot", status: "next" },
