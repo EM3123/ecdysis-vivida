@@ -180,7 +180,10 @@ export default function Consumer() {
         </Section>
 
         {/* The parts, named on the render of the picked design. */}
-        <Section innerClassName="grid items-center gap-x-14 md:grid-cols-[1fr_1.4fr]">
+        <Section
+          style={{ backgroundColor: "var(--color-pop-sky)" }}
+          innerClassName="grid items-center gap-x-14 md:grid-cols-[1fr_1.4fr]"
+        >
           <SectionHeader
             title="The parts of the band"
             lead="A helper only needs to find the circle. A QR code will go on the outside of the band too, but it isn't in this picture yet."
@@ -221,12 +224,10 @@ export default function Consumer() {
         >
           <SectionHeader title="How a helper finds your number" />
           <TapDemo species={species} />
-          <div className="max-w-3xl space-y-8">
-            <Display as="h3" size="m">
-              There are two ways to read it
-            </Display>
-            <PictureSteps steps={READ_WAYS} ordered={false} />
-          </div>
+          <Display as="h3" size="m">
+            There are two ways to read it
+          </Display>
+          <PictureSteps steps={READ_WAYS} ordered={false} />
           <dl className="max-w-3xl space-y-6">
             {FACTS.map((f) => (
               <div

@@ -45,27 +45,29 @@ export default function BandParts({ species }) {
       viewBox="0 0 960 820"
       role="img"
       aria-label={`${renderAlt(species)} Four parts are named: the soft silicone strap, the row of size holes on the tail, the circle where a helper holds a phone, and the small hole where a caregiver's pin opens the band.`}
-      className="band-parts block h-auto w-full font-sans"
+      className="band-parts block h-auto w-full font-display"
       data-ascii-avoid
     >
+      {/* A flat disc behind the band. No design is pink, so all five stand out. */}
+      <circle cx={480} cy={420} r={330} fill="#f7bccb" />
       <image href={species.image} x={0} y={140} width={960} height={600} />
       {PARTS.map((p) => (
         <g key={p.text}>
-          <path d={p.line} stroke="#fffdf8" strokeWidth={9} fill="none" />
+          <path d={p.line} stroke="#fff8ea" strokeWidth={9} fill="none" />
           <path d={p.line} stroke="#14122c" strokeWidth={3.5} fill="none" />
           <circle
             cx={p.dot[0]}
             cy={p.dot[1]}
             r={8}
             fill="#14122c"
-            stroke="#fffdf8"
+            stroke="#fff8ea"
             strokeWidth={4}
           />
           <text
             x={p.x}
             y={p.y}
             textAnchor={p.anchor ?? "start"}
-            fontWeight={500}
+            fontWeight={600}
             fill="#14122c"
           >
             {p.text}

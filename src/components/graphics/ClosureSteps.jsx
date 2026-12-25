@@ -1,18 +1,23 @@
+import Cover, { CoverRow } from "./Cover.jsx";
+
 // The closure in three renders from one camera: open, shut, and with the pin in.
 
 const STEPS = [
   {
-    src: "/images/closure-open.webp",
+    src: "/images/covers/closure-open.webp",
+    color: "butter",
     alt: "Computer render of the band open, with a gap between its wide head and its narrow tail.",
     text: "Open, the band goes around the wrist.",
   },
   {
-    src: "/images/closure-shut.webp",
+    src: "/images/covers/closure-shut.webp",
+    color: "mint",
     alt: "Computer render of the band closed, with the tail tucked under the head.",
     text: "The tail tucks under the head.",
   },
   {
-    src: "/images/closure-pin.webp",
+    src: "/images/covers/closure-pin.webp",
+    color: "sky",
     alt: "Computer render of the closed band with a small pin on a ring pushed into the hole in its head.",
     text: "To open it, a caregiver pushes a pin into the small hole.",
   },
@@ -20,21 +25,20 @@ const STEPS = [
 
 export default function ClosureSteps() {
   return (
-    <ol className="grid list-none gap-x-8 gap-y-8 sm:grid-cols-3">
+    <CoverRow as="ol" cols={3}>
       {STEPS.map((s) => (
-        <li key={s.src} className="space-y-3">
+        <Cover key={s.src} as="li" color={s.color} title={s.text}>
           <img
             src={s.src}
             alt={s.alt}
-            width={800}
-            height={528}
+            width={900}
+            height={640}
             loading="lazy"
             decoding="async"
-            className="block h-auto w-full"
+            className="mx-auto block h-auto w-full max-w-lg"
           />
-          <p className="leading-snug font-medium text-strong">{s.text}</p>
-        </li>
+        </Cover>
       ))}
-    </ol>
+    </CoverRow>
   );
 }

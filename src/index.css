@@ -84,6 +84,13 @@
   --color-leucistic: #fed468;
   --color-coralsnake: #ff6a4d;
 
+  /* The flat colours behind the cutout pictures, shared with the videos. */
+  --color-pop-butter: #ffd25e;
+  --color-pop-pink: #f7bccb;
+  --color-pop-sky: #a8d4f4;
+  --color-pop-mint: #bfe5cd;
+  --color-pop-cobalt: #1c2a9c;
+
   /* ---- 2. Semantic roles: what a colour is for -------------------------- */
   --color-canvas: var(--color-bone-50);
   --color-panel: var(--color-bone-100);
@@ -468,6 +475,13 @@
     .band-parts text {
       font-size: 44px;
     }
+  }
+
+  /* The colour blocks run to both edges of the page. A section hides what hangs
+     over its sides, so the width of a scrollbar never adds sideways scroll. */
+  .cover-row {
+    width: 100vw;
+    margin-inline-start: calc(50% - 50vw);
   }
 
   /* One ring around the circle on the band, once, when a phone comes near. */

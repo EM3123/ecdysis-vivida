@@ -1,28 +1,13 @@
-import { cx } from "../../ui/logic.js";
-import { Body } from "../../ui/Type.jsx";
+import Cover, { CoverRow } from "./Cover.jsx";
 
-// A row of pictures, each with one sentence under it. Three stack on a phone.
-// Four go two by two there, so the order still reads left to right.
+// A row of covers, each with one sentence over its picture. Four go two by two
+// on a phone, so the order still reads left to right.
 
-const COLS = {
-  2: "grid-cols-2",
-  3: "sm:grid-cols-3",
-  4: "grid-cols-2 lg:grid-cols-4",
-};
-
-export default function PictureSteps({ steps, ordered = true, className }) {
-  const Tag = ordered ? "ol" : "ul";
+export default function PictureSteps({ steps, ordered = true }) {
   return (
-    <Tag
-      className={cx(
-        "grid list-none gap-x-5 gap-y-10 sm:gap-x-8",
-        COLS[steps.length],
-        className,
-      )}
-      data-ascii-avoid
-    >
-      {steps.map(({ picture, text, detail }) => (
-        <li key={text} className="space-y-3">
+    <CoverRow as={ordered ? "ol" : "ul"} cols={steps.length}>
+      {steps.map(({ picture, color, text, detail }) => (
+        <Cover key={text} as="li" color={color} title={text} detail={detail}>
           <img
             src={picture.src}
             alt={picture.alt}
@@ -32,14 +17,8 @@ export default function PictureSteps({ steps, ordered = true, className }) {
             decoding="async"
             className="block h-auto w-full"
           />
-          <p className="leading-snug font-medium text-strong">{text}</p>
-          {detail && (
-            <Body size="sm" tone="muted">
-              {detail}
-            </Body>
-          )}
-        </li>
+        </Cover>
       ))}
-    </Tag>
+    </CoverRow>
   );
 }

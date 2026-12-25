@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ContentsMenu from "./ContentsMenu.jsx";
 import Footer from "./Footer.jsx";
 import Header from "./Header.jsx";
+import { CoverRow } from "./graphics/Cover.jsx";
 import PeopleCount from "./graphics/PeopleCount.jsx";
 import PictureSteps from "./graphics/PictureSteps.jsx";
 import { CAREGIVER_STEPS } from "./graphics/steps.js";
@@ -164,12 +165,10 @@ export default function VividaEducational() {
               who they are first.
             </Body>
           </div>
-          <div
-            className="grid max-w-3xl gap-x-14 gap-y-12 sm:grid-cols-2"
-            data-ascii-avoid
-          >
+          <CoverRow cols={2}>
             <PeopleCount
               count={49}
+              color="pink"
               title="49 of 100 autistic children have tried to wander off"
             >
               After age four, in a survey published in 2012.
@@ -177,13 +176,14 @@ export default function VividaEducational() {
             </PeopleCount>
             <PeopleCount
               count={24}
+              color="sky"
               title="24 of 100 use an ID bracelet or shoe tag"
             >
               From a different survey of caregivers, in 2020. In the same survey
               7% used MedicAlert and 6% used a GPS tracker.
               <Ref n={3} />
             </PeopleCount>
-          </div>
+          </CoverRow>
         </Section>
 
         {/* II. Dementia. */}

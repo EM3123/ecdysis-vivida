@@ -4,26 +4,26 @@
 const LABELS = [
   {
     text: "Rough strap",
-    x: 20,
-    y: 60,
-    line: "M100 82 L100 330",
-    dot: [100, 336],
+    x: 30,
+    y: 70,
+    line: "M112 92 L112 372",
+    dot: [112, 378],
   },
   {
     text: "Hard edge",
-    x: 940,
-    y: 60,
+    x: 930,
+    y: 70,
     anchor: "end",
-    line: "M860 82 L696 322",
-    dot: [692, 328],
+    line: "M850 92 L736 346",
+    dot: [733, 352],
   },
-  { text: "Seam", x: 20, y: 700, line: "M80 660 L152 502", dot: [155, 496] },
+  { text: "Seam", x: 30, y: 730, line: "M88 690 L178 526", dot: [182, 519] },
   {
     text: "Heavy plate",
-    x: 620,
-    y: 700,
-    line: "M690 660 L588 536",
-    dot: [584, 531],
+    x: 640,
+    y: 730,
+    line: "M700 690 L535 566",
+    dot: [530, 561],
   },
 ];
 
@@ -31,35 +31,35 @@ export default function SteelId() {
   return (
     <figure className="space-y-3">
       <svg
-        viewBox="0 0 960 720"
+        viewBox="0 0 960 760"
         role="img"
         aria-label="An engraved steel ID on a woven strap. Four parts are pointed out: the rough strap, the seam where the strap is sewn, the heavy plate and its hard edge."
-        className="band-parts block h-auto w-full max-w-xl font-sans"
+        className="band-parts block h-auto w-full max-w-xl bg-pop-butter font-display"
       >
         <image
-          href="/images/scenes/steel-id.webp"
+          href="/images/covers/steel-id.webp"
           x={0}
-          y={90}
+          y={60}
           width={960}
-          height={540}
+          height={640}
         />
         {LABELS.map((l) => (
           <g key={l.text}>
-            <path d={l.line} stroke="#fffdf8" strokeWidth={9} fill="none" />
+            <path d={l.line} stroke="#fff8ea" strokeWidth={9} fill="none" />
             <path d={l.line} stroke="#14122c" strokeWidth={3.5} fill="none" />
             <circle
               cx={l.dot[0]}
               cy={l.dot[1]}
               r={8}
               fill="#14122c"
-              stroke="#fffdf8"
+              stroke="#fff8ea"
               strokeWidth={4}
             />
             <text
               x={l.x}
               y={l.y}
               textAnchor={l.anchor ?? "start"}
-              fontWeight={500}
+              fontWeight={600}
               fill="#14122c"
             >
               {l.text}
@@ -68,7 +68,7 @@ export default function SteelId() {
         ))}
       </svg>
       <figcaption className="text-sm leading-relaxed text-muted">
-        A computer render of a typical engraved ID, not a real product.
+        A picture of a typical engraved ID, not a real product.
       </figcaption>
     </figure>
   );

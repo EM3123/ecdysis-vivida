@@ -134,6 +134,42 @@ export const COLOR_TOKENS = [
   },
 
   {
+    name: "pop-butter",
+    value: "#ffd25e",
+    group: "Accent",
+    use: "Colour block behind a cutout",
+    on: "#14122c",
+  },
+  {
+    name: "pop-pink",
+    value: "#f7bccb",
+    group: "Accent",
+    use: "Colour block behind a cutout",
+    on: "#14122c",
+  },
+  {
+    name: "pop-sky",
+    value: "#a8d4f4",
+    group: "Accent",
+    use: "Colour block behind a cutout",
+    on: "#14122c",
+  },
+  {
+    name: "pop-mint",
+    value: "#bfe5cd",
+    group: "Accent",
+    use: "Colour block behind a cutout",
+    on: "#14122c",
+  },
+  {
+    name: "pop-cobalt",
+    value: "#1c2a9c",
+    group: "Accent",
+    use: "Colour block behind a cutout",
+    on: "#fef7ee",
+  },
+
+  {
     name: "mamba",
     value: "#1c1a3a",
     group: "Designs",

@@ -87,7 +87,7 @@ npm run lint
 | Path | What it holds |
 | --- | --- |
 | `src/components/VividaEducational.jsx` | The page. All copy lives here. |
-| `src/components/graphics/` | The explaining pictures: renders of the band with a phone, the labelled band, the closure steps, the two worn months and the counts of 100. |
+| `src/components/graphics/` | The explaining pictures: colour blocks with cutout people, the labelled band, the closure steps, the two worn months and the counts of 100. |
 | `src/components/Band.jsx` | The object itself: open armature form, scale relief, gold line, medical cue. |
 | `src/components/motion.js` | The motion vocabulary: reveal, stagger, draw. |
 | `src/components/sections.js` | The jump-target registry, in document order. |
@@ -337,3 +337,13 @@ check.
 the product cannot make: HIPAA compliance, FDA approval or clearance, guarantees,
 clinical proof. It also checks that an answer about an unfinished feature says it
 is unfinished. A failure there means a sentence has drifted past the evidence.
+
+## Where the cutout people come from
+
+The pictures in `public/images/covers/` use Smithsonian Open Access images, all
+marked CC0, with our band and a phone added:
+
+- The child and the kneeling man: "Feeding the Squirrels in Union Square", William St. John Harper, Harper's Weekly.
+- The woman on the phone: "The Dinner Horn", Winslow Homer, Harper's Weekly, 1870. Her horn is now a phone.
+- The couple writing: "The Family Record", Winslow Homer, Harper's Bazar, 1875.
+- The hands: photos of plaster casts (SAAM 1968.155.140 and 1968.155.145), redrawn as engraved lines.

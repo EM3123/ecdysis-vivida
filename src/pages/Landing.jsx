@@ -74,7 +74,14 @@ export default function Landing() {
               className="mx-auto w-full max-w-sm space-y-4"
               data-ascii-avoid
             >
-              <BandStack shown={shown} />
+              <div className="relative isolate">
+                {/* No design is this blue, so every band stands out on it. */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1/2 left-1/2 -z-10 aspect-square w-3/5 -translate-1/2 rounded-full bg-pop-sky"
+                />
+                <BandStack shown={shown} />
+              </div>
               <div
                 role="group"
                 aria-label="Choose a design"
@@ -113,15 +120,11 @@ export default function Landing() {
         </div>
 
         <Section tone="panel" size="sm">
-          <SectionHeader
-            title="What happens when someone finds them"
-            lead="Say a stranger finds Sam alone, and Sam can't tell them a name."
-          />
+          <SectionHeader title="What happens when someone finds them" />
           <PictureSteps steps={FOUND_STEPS} />
           <Body size="sm" tone="muted" className="max-w-prose">
-            Sam is an example, and these are computer renders. The first bands
-            aren&apos;t made yet, and we&apos;re still testing the tap on
-            different phones.
+            Sam is an example. The first bands aren&apos;t made yet, and
+            we&apos;re still testing the tap on different phones.
           </Body>
         </Section>
       </main>
