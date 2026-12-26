@@ -50,6 +50,8 @@ over. Unlisted pages get a noindex tag and no content.
 - Anything a page draws first must work without a browser: check for `window` before
   using it outside an effect. A test draws every public page this way.
 - `vercel.json` has no catch-all, so a wrong address gets `404.html` and a real 404.
+- Built files are kept by browsers for a day, not forever. Vercel puts the same rule on
+  a missing file's 404, and a year-long one would outlast a rollback.
 - Its content policy blocks inline and outside scripts, fonts and embeds. Add new ones
   there first.
 
