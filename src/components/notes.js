@@ -22,9 +22,9 @@ export const NOTES = [
   {
     id: 3,
     claim:
-      "Most autistic children don't wear an ID. 24% of caregivers use an ID bracelet or shoe tag, 7% use MedicAlert and 6% use a GPS tracker.",
+      "Most families who deal with wandering have never tried an ID. 24% had ever used an ID bracelet or shoe tag, 7% a MedicAlert bracelet and 6% a GPS tracker.",
     source:
-      "Andersen et al., Journal of Autism and Developmental Disorders, 2020. Caregivers of autistic children.",
+      "Andersen et al., Journal of Autism and Developmental Disorders, 2020. 526 caregivers who reported wandering, or steps to prevent it, in the past two years.",
     status: "cited",
   },
   {
