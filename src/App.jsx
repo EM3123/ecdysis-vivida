@@ -11,6 +11,7 @@ import Landing from "./pages/Landing.jsx";
 // first paint light on a phone.
 const Consumer = lazy(() => import("./pages/Consumer.jsx"));
 const Research = lazy(() => import("./components/VividaEducational.jsx"));
+const Whisper = lazy(() => import("./pages/Whisper.jsx"));
 const Card = lazy(() => import("./pages/Card.jsx"));
 const System = lazy(() => import("./pages/System.jsx"));
 const Investors = lazy(() => import("./pages/Investors.jsx"));
@@ -40,6 +41,7 @@ export default function App() {
                 <Route path="/i" element={<Landing />} />
                 <Route path="/consumer" element={<Consumer />} />
                 <Route path="/research" element={<Research />} />
+                <Route path="/whisper" element={<Whisper />} />
                 <Route path="/card" element={<Card />} />
                 <Route path="/system" element={<System />} />
                 {/* Unlisted: no nav link, noindex, disallowed in robots.txt. */}

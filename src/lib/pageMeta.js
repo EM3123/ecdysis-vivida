@@ -48,6 +48,16 @@ export const ROUTES = [
     priority: 0.8,
   },
   {
+    path: "/whisper",
+    name: "The whisper",
+    title: "What a care worker sees: a private view demo" + TITLE_SUFFIX,
+    description:
+      "Try a demo with a made-up person. A stranger's phone gets a name and a number. A care worker's phone looks the same and shows more under a thumb.",
+    indexed: true,
+    sitemap: true,
+    priority: 0.7,
+  },
+  {
     path: "/card",
     name: "Card preview",
     title: "Emergency card preview" + TITLE_SUFFIX,

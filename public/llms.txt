@@ -6,6 +6,7 @@
 - [Vivida: a medical ID band a phone can read](https://ecdysis-vivida.vercel.app/): A soft, sensory-friendly ID band for kids and adults who can't say who they are. A helper taps or scans it with a phone to see a name and a number to call.
 - [The Vivida medical ID band: designs and how it works](https://ecdysis-vivida.vercel.app/consumer): A soft silicone medical ID band that a phone reads by tap or QR code. See the five designs and what a helper would see, or join the list for the first run.
 - [The evidence on why medical ID bracelets come off | Vivida](https://ecdysis-vivida.vercel.app/research): Research on wandering, dementia, stigma and sensory comfort, and on why people take medical ID bracelets off. Sources are listed.
+- [What a care worker sees: a private view demo | Vivida](https://ecdysis-vivida.vercel.app/whisper): Try a demo with a made-up person. A stranger's phone gets a name and a number. A care worker's phone looks the same and shows more under a thumb.
 
 ## Questions and answers
 

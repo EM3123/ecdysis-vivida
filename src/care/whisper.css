@@ -1,0 +1,71 @@
+/* The whisper page. The band runs across the top and the phone hangs from its
+   circle, so --at has to match where strapLayoutFor() in scene.js puts it. */
+.wh { overflow-x: clip; }
+.vb .wh-top {
+  --phone: clamp(17rem, min(23.5vw, 39vh), 23rem);
+  --at: 74.5vw;
+  position: relative; display: grid; align-content: end;
+  grid-template-columns: 57vw; min-height: max(100svh, 47rem, calc(var(--phone) * 2.16 + 10.4rem));
+  padding-bottom: 2.2rem; background: var(--page); transition: background-color 0.4s; overflow: hidden;
+}
+.wh-top h1 { position: relative; z-index: 2; font-size: min(7.3vw, 12.6vh); line-height: 0.95; }
+.wh-stage { position: absolute; inset: 0; pointer-events: none; }
+.wh-stage > * { pointer-events: auto; }
+.vh-stage.wh-band { position: absolute; top: 3.2rem; left: 0; width: 110vw; height: clamp(17rem, 42vh, 25rem); pointer-events: none; }
+
+.wh-say { position: relative; z-index: 2; margin-top: 1.5rem; max-width: 44rem; }
+.wh-say fieldset { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.2rem; }
+.wh-say legend { font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
+.wh-say label { cursor: pointer; }
+.wh-say label span { display: block; font-family: var(--font-display); font-size: clamp(1.4rem, 2.35vw, 2.3rem); line-height: 1.2; letter-spacing: -0.02em; padding: 0.3rem 0.35em; margin-left: -0.35em; }
+.wh-say input { position: absolute; opacity: 0; pointer-events: none; }
+.wh-say label:hover span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.16em; }
+.wh-say input:checked + span { text-decoration: none; background: var(--color-strong); color: var(--page); margin-left: 0; }
+.wh-say input:focus-visible + span { outline: 3px solid var(--color-strong); outline-offset: 3px; }
+.wh-line { margin-top: 0.7rem; font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.35; min-height: 2.7em; }
+
+.wh-phone {
+  position: absolute; z-index: 1; left: var(--at); top: calc(3.2rem + clamp(17rem, 42vh, 25rem) * 0.36);
+  width: var(--phone); aspect-ratio: 402 / 860; margin-left: calc(var(--phone) / -2);
+  border-radius: calc(var(--phone) * 0.15); background: #1c1214;
+  box-shadow: 0 0 0 calc(var(--phone) * 0.028) #1c1214, 0 0 0 calc(var(--phone) * 0.034) #54433f, 1.6rem 2.2rem 2.6rem rgb(74 7 22 / 0.34);
+  transform: translateY(80vh) rotate(9deg); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.wh-phone[data-in="true"] { transform: rotate(2deg); transition: transform 0.85s cubic-bezier(0.2, 1.25, 0.4, 1) 0.35s; }
+.wh-phone[data-still="true"] { transition: none; }
+.wh-phone canvas { display: block; width: 100%; height: 100%; border-radius: calc(var(--phone) * 0.13); }
+.wh-phone button { position: absolute; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.wh-call { left: 5.5%; right: 5.5%; top: 37%; height: 12.5%; border-radius: 99px; }
+.wh-hold { inset: 53% 0 0; touch-action: none; border-radius: 0 0 calc(var(--phone) * 0.13) calc(var(--phone) * 0.13); }
+.wh-phone button:focus-visible { outline: 4px solid var(--color-strong); outline-offset: 3px; }
+
+/* A thumbprint's worth of ring, until someone presses. */
+.wh-hold:enabled::after {
+  content: ""; position: absolute; left: 50%; top: 52%; width: 4.4rem; height: 4.4rem; margin: -2.2rem;
+  border: 5px solid #fff1d8; border-radius: 50%; animation: wh-press 1.8s 0.7s ease-in-out 5 both;
+}
+.wh-hold[data-used="true"]::after { visibility: hidden; }
+@keyframes wh-press { 0%, 100% { transform: scale(1); opacity: 0.95; } 45% { transform: scale(0.7); opacity: 1; } }
+[data-motion="off"] .wh-hold::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .wh-hold:enabled::after { animation: none; } }
+
+.wh-far { position: absolute; right: 3.2vw; bottom: 2.2rem; width: calc(97vw - var(--at) - var(--phone) / 2 - 2.6vw); font-size: 0.95rem; line-height: 1.35; }
+.wh-far canvas { width: calc(var(--phone) * 0.235); height: auto; border-radius: calc(var(--phone) * 0.032); box-shadow: 0 0 0 3px #1c1214; margin-bottom: 0.8rem; }
+
+.vb .wh-true { background: #ffcb2e; display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem 5vw; padding-block: clamp(3.5rem, 10vh, 7rem); }
+.wh-true h2 { font-size: clamp(2.4rem, 5.6vw, 5.4rem); }
+.wh-true div { display: grid; gap: 1.1rem; max-width: 40rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.4; }
+.wh-true strong { font-weight: 700; }
+
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+  .vb .wh-top { --phone: min(74vw, 24rem); --at: 50%; display: block; min-height: 0; padding-top: 4.6rem; }
+  .wh-top h1 { font-size: 12.6vw; }
+  .wh-line { min-height: 0; }
+  .wh-say label span { font-size: 6.4vw; }
+  .wh-stage { position: relative; inset: auto; margin-inline: -5vw; padding-top: min(24vw, 12rem); }
+  .vh-stage.wh-band { top: 0; width: 100vw; height: min(84vw, 34rem); }
+  .wh-phone { position: relative; top: 0; }
+  .wh-far { position: relative; right: auto; bottom: auto; width: auto; display: flex; align-items: center; gap: 1.2rem; padding: 3.4rem 5vw 0; max-width: 26rem; font-size: 1.05rem; }
+  .wh-far canvas { margin: 0; flex: none; }
+  .vb .wh-true { grid-template-columns: minmax(0, 1fr); }
+}

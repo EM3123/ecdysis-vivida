@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { signupSource } from "../lib/pageMeta.js";
 import { useEffect, useRef, useState } from "react";
 import { useStill } from "./useStill.js";
@@ -86,7 +86,8 @@ export default function Home() {
           />
         </p>
         <p className="vh-notyet">
-          I’m not made yet. <a href="#signup">Tell me when you are</a>
+          I’m not made yet. <a href="#signup">Tell me when you are</a>.{" "}
+          Care workers get more, and <Link to="/whisper">I whisper it</Link>.
         </p>
         <p className="vh-render">
           Computer render. The first bands aren’t made yet, and Sam is made up.
