@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import DotGrid from "./DotGrid.jsx";
 import Footer from "./Footer.jsx";
 import Header from "./Header.jsx";
+import HundredFamilies from "./HundredFamilies.jsx";
 import ParadoxDiagram from "./ParadoxDiagram.jsx";
-import PresentBiasChart from "./PresentBiasChart.jsx";
+import ScratchyMonth from "./ScratchyMonth.jsx";
 import SourceTools from "./SourceTools.jsx";
 import { SECTIONS } from "./sections.js";
 import { renderAlt, SPECIES } from "./species.js";
@@ -118,7 +118,7 @@ export default function VividaEducational() {
           </Display>
           <Lead>
             Many people who wander can&rsquo;t say who they are, and most
-            autistic children don&rsquo;t wear an ID. This page covers three
+            families who deal with wandering have never tried an ID. This page covers three
             reasons we think explain it. Medical IDs can be uncomfortable, they
             look medical, and apps need a phone that the person often
             isn&rsquo;t carrying.
@@ -160,14 +160,12 @@ export default function VividaEducational() {
               </div>
             </div>
             <div className="space-y-4">
-              <p className="font-medium text-strong">
-                Out of 100 autistic children
-              </p>
-              <DotGrid />
-              <Body size="sm" tone="muted" className="max-w-xs">
-                24% of caregivers surveyed use an ID bracelet or shoe tag, 7%
-                use MedicAlert and 6% use a GPS tracker.
-                <Ref n={3} /> Most of the children don&rsquo;t wear an ID.
+              <HundredFamilies />
+              <Body size="sm" tone="muted" className="max-w-prose">
+                From a survey of 526 caregivers of autistic people who wander,
+                or who had taken steps to prevent it. In the same survey, 7% had
+                used a MedicAlert bracelet and 6% a GPS tracker.
+                <Ref n={3} />
               </Body>
             </div>
           </div>
@@ -227,7 +225,7 @@ export default function VividaEducational() {
                   <Body className="max-w-prose">{m.implication}</Body>
                   {m.id === "sensory" && (
                     <div className="pt-6">
-                      <PresentBiasChart />
+                      <ScratchyMonth />
                     </div>
                   )}
                 </div>

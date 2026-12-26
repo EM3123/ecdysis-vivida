@@ -9,8 +9,6 @@
 // list, and it is what made text appear to trail the scroll earlier.
 //
 // What still moves, and why:
-//   DotGrid          dots arrive one at a time because the unit is a person
-//   PresentBiasChart bars grow because the cost accumulates
 //   RunwayChart      the line draws because it is time passing
 //   AsciiSkin        the field molts because ecdysis is shedding a skin
 //   Band             one focal entrance on the hero
