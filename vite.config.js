@@ -11,6 +11,12 @@ const assigned = Number(process.env.PORT) || undefined
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Preview builds show the store as it will look when it opens. See src/data/store.js.
+  define: {
+    __STORE_PREVIEW__: JSON.stringify(
+      process.env.VERCEL_ENV === 'preview' || process.env.STORE_PREVIEW === '1',
+    ),
+  },
   server: {
     port: assigned ?? 5173,
     // Fail loudly rather than drift when the port was handed to us; keep the

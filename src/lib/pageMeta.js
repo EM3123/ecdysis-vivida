@@ -3,6 +3,7 @@
 // document head, robots.txt and sitemap.xml all read from here, so they cannot
 // drift apart. A test in tests/ checks the static files still agree with it.
 
+import { isStoreOpen } from "../data/store.js";
 import { isWaitlistLive } from "../data/waitlist.js";
 
 // The public origin. PLACEHOLDER: this is the vercel.app address. When the real
@@ -36,6 +37,19 @@ export const ROUTES = [
     indexed: true,
     sitemap: true,
     priority: 0.9,
+  },
+  {
+    path: "/store",
+    name: "Store",
+    title: isStoreOpen() ? "Vivida store: medical ID bands" : "Vivida store: not open yet",
+    description:
+      (isStoreOpen()
+        ? "Pick a Vivida medical ID band and put a name on it."
+        : "The Vivida band isn't for sale yet. Try a name on one.") +
+      " Get a free yearly calendar reminder to check any medical ID.",
+    indexed: true,
+    sitemap: true,
+    priority: 0.7,
   },
   {
     path: "/research",

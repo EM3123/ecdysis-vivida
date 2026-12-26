@@ -12,6 +12,7 @@ const LINKS = [
   { to: "/", label: "Home" },
   { to: "/consumer", label: "The band" },
   { to: "/whisper", label: "The whisper" },
+  { to: "/store", label: "Store" },
   { to: "/research", label: "Evidence" },
 ];
 

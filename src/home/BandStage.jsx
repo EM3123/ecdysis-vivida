@@ -6,7 +6,7 @@ import { useStill } from "./useStill.js";
 // picture of something the page also says in text, so it is hidden from
 // screen readers.
 
-export default function BandStage({ design = "coral", words, talking = true, restart = true, className = "" }) {
+export default function BandStage({ design = "coral", words, talking = true, restart = true, shed = null, oldWords = "", straight = false, className = "" }) {
   const { still } = useStill();
   const box = useRef(null);
   const canvas = useRef(null);
@@ -14,7 +14,7 @@ export default function BandStage({ design = "coral", words, talking = true, res
   const latest = useRef(null);
 
   useEffect(() => {
-    latest.current = { design, words, talking, restart, still };
+    latest.current = { design, words, talking, restart, still, shed, oldWords, straight };
   });
 
   useEffect(() => {
@@ -24,7 +24,8 @@ export default function BandStage({ design = "coral", words, talking = true, res
         .then((createScene) => {
           if (gone) return;
           const now = latest.current;
-          const s = createScene({ canvas: canvas.current, section: box.current, design: now.design });
+          const s = createScene({ canvas: canvas.current, section: box.current, design: now.design, straight: now.straight });
+          if (now.shed !== null) s.setShed(now.shed, now.oldWords);
           s.say(now.words, { on: now.talking });
           s.setStill(now.still);
           scene.current = s;
@@ -53,6 +54,9 @@ export default function BandStage({ design = "coral", words, talking = true, res
     () => scene.current?.say(words, { on: talking, restart: latest.current.restart }),
     [words, talking],
   );
+  useEffect(() => {
+    if (shed !== null) scene.current?.setShed(shed, oldWords);
+  }, [shed, oldWords]);
   useEffect(() => scene.current?.setStill(still), [still]);
 
   return (

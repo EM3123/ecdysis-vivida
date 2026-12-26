@@ -111,6 +111,7 @@ export function usePhone({ phoneKey, still, near }) {
   }, [close]);
 
   const last = useRef(0); // where arrow keys start from
+  const pressed = useRef(false);
   const lifted = useRef(-1e4); // when a real press last ended
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -126,13 +127,15 @@ export function usePhone({ phoneKey, still, near }) {
   const hold = {
     onPointerDown: (e) => {
       if (e.button !== 0 || isVirtual(e)) return;
+      pressed.current = true;
       clearTimeout(timer.current);
       e.currentTarget.setPointerCapture(e.pointerId);
       point(e);
     },
     onPointerMove: (e) => e.currentTarget.hasPointerCapture(e.pointerId) && point(e),
     onPointerUp: (e) => {
-      if (!isVirtual(e)) lifted.current = e.timeStamp;
+      if (pressed.current) lifted.current = e.timeStamp;
+      pressed.current = false;
       close();
     },
     onPointerCancel: close,

@@ -43,7 +43,7 @@ export const FAQ = [
   },
   {
     q: "What if the information changes?",
-    a: "The band can be rewritten. How you'll do that is still being designed.",
+    a: "The band can be rewritten. How you'll do that is still being designed. The store page has a free yearly reminder to check that what it says is still true.",
   },
   {
     q: "Is it a medical device?",
