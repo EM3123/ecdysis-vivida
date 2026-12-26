@@ -27,9 +27,16 @@ const PHONES = [
     key: CARE_KEY,
     band: "SSSSH",
     page: "#cdb6f2",
-    line: "The screen looks the same, but this phone has a key. Press and hold the scales and slide your thumb. I’ll tell you two lines at a time. Let go and I never said it.",
+    line: "The screen looks the same, but this phone has a key. Press and hold the scales and slide your thumb. Let go and I never said it.",
   },
 ];
+
+// The care worker's phone after the family changes its mind.
+const REMOVED = {
+  key: null,
+  band: "NOT YOU.",
+  line: "Sam’s mom took the key back. This phone still gets my scrambled words, and that’s all it gets now. Hold the scales and look.",
+};
 
 function Phone({ who, still, near }) {
   const { canvas, mirror, mode, tip, said, hold, call } = usePhone({ phoneKey: who.key, still, near });
@@ -55,7 +62,7 @@ function Phone({ who, still, near }) {
           {mode !== "card"
             ? ""
             : tip < 0
-              ? "The phone shows: This is Sam. Six years old. Hears you, won’t answer. Likes trains. Call Mom."
+              ? "The phone shows: This is Sam. Six years old. Hears you, won’t answer. No penicillin. Call Mom."
               : who.key
                 ? said
                 : "Scrambled letters. This phone doesn’t have the key."}
@@ -72,9 +79,12 @@ function Phone({ who, still, near }) {
 export default function Whisper() {
   const { still } = useStill();
   const [id, setId] = useState("stranger");
+  const [removed, setRemoved] = useState(false);
   const [near, setNear] = useState(false);
   const stage = useRef(null);
-  const who = PHONES.find((p) => p.id === id);
+  const picked = PHONES.find((p) => p.id === id);
+  const caring = id === "care";
+  const who = caring && removed ? { ...picked, ...REMOVED } : picked;
 
   // The tap waits until the phone can be seen.
   useEffect(() => {
@@ -103,7 +113,19 @@ export default function Whisper() {
                 </label>
               ))}
             </fieldset>
-            <p id="wh-line" className="wh-line" aria-live="polite">{who.line}</p>
+            <p id="wh-line" className="wh-line" aria-live="polite">
+              {who.line}
+              {caring && (
+                <>
+                  {" "}
+                  {removed ? "She can " : "His mom can "}
+                  <button type="button" className="vh-hold" onClick={() => setRemoved(!removed)}>
+                    {removed ? "give it back" : "take the key back"}
+                  </button>
+                  .
+                </>
+              )}
+            </p>
             <p className="vh-render">Sam is made up. This is a demo, and the first bands aren’t made yet.</p>
           </div>
           <div className="wh-stage" ref={stage}>
@@ -122,19 +144,21 @@ export default function Whisper() {
             </p>
             <p>
               <strong>The key is in the wrong place.</strong> This page plays both phones, so it holds the key too, and
-              somebody nosy could dig it out. The plan is that a real key would only ever be on the care worker’s own phone.
+              somebody nosy could dig it out. The plan: the band carries the words, locked. Vivida keeps
+              the key, never gets the words, and hands the key only to phones the family has said yes to.
             </p>
             <p>
               <strong>The scales hide a lot, not everything.</strong> Someone leaning over a shoulder can read the two
               lines under the thumb. The other ten stay covered.
             </p>
             <p>
-              <strong>It isn’t in a band yet.</strong> Still to work out: how a care worker gets a key, and how a family
-              takes one back.
+              <strong>It isn’t in a band yet.</strong> And taking a key back can’t make somebody forget what they
+              already read.
             </p>
             <p>
               <strong>Sam is pretend.</strong> So are his mom’s number and every line about him. The plan is that a
-              family writes the real ones and picks what gets said out loud.
+              family writes the real ones and picks what gets said out loud. Anything a stranger needs in an emergency should be
+              out loud, like the penicillin.
             </p>
           </div>
         </section>

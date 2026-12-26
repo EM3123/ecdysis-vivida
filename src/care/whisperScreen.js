@@ -133,7 +133,7 @@ export function createWhisperScreen(canvas, density) {
     g.fillText("Sam", 26, 206);
     g.font = plain(28);
     g.fillText("Six years old. Hears you,", 30, 252);
-    g.fillText("won’t answer. Likes trains.", 30, 286);
+    g.fillText("won’t answer. No penicillin.", 30, 286);
     g.fillStyle = calling ? INK : LEMON;
     g.beginPath();
     g.roundRect(22, 318, W - 44, 108, 54);

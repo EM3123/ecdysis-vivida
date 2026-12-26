@@ -4,7 +4,7 @@ import { lock, newKey, unlock } from "../src/care/lock.js";
 import { CARE_KEY, LOCKED } from "../src/care/sam.js";
 import { letterAt, ROW_LETTERS, ROWS, rowsFrom, sentence, tipAt, tipOfRow, TIPS } from "../src/care/whispers.js";
 import { cardText, emptyCard } from "../src/lib/card.js";
-import { capacityReport } from "../src/lib/ndef.js";
+import { capacityReport, encodeRecord, NTAG215_USER_BYTES, wrapTlv } from "../src/lib/ndef.js";
 
 test("the care worker's key opens the whispers, and they fit the scales", async () => {
   const text = await unlock(LOCKED, CARE_KEY);
@@ -41,4 +41,12 @@ test("every height on the scales opens one whisper, and each can be reached", ()
 test("the card and the locked whispers fit on the tag together", () => {
   const card = cardText({ ...emptyCard(), name: "Sam", contact: "Mom", phone: "(412) 555-0142", notes: "Six. Hears you, won't answer. Likes trains." });
   assert.ok(capacityReport(`${card}\nLOCKED: ${LOCKED}`).fits);
+});
+
+test("they still fit as a web link, the only kind of tag an iPhone reads without an app", () => {
+  const card = "Sam|6|Hears you, won't answer. No penicillin.|Mom|4125550142";
+  const link = `ecdysis-vivida.vercel.app/w#${encodeURIComponent(card)}.${LOCKED}`;
+  // 0x04 stands for "https://" in an NDEF link record.
+  const record = encodeRecord(Uint8Array.from([4, ...new TextEncoder().encode(link)]), { type: "U" });
+  assert.ok(wrapTlv(record).length <= NTAG215_USER_BYTES, `${wrapTlv(record).length} bytes`);
 });

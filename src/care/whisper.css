@@ -24,6 +24,9 @@
 .wh-say input:focus-visible + span { outline: 3px solid var(--color-strong); outline-offset: 3px; }
 .wh-line { margin-top: 0.7rem; font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.35; min-height: 2.7em; }
 
+.wh-line button { cursor: pointer; }
+.wh-line button:hover { background: var(--color-strong); color: var(--page); }
+
 .wh-phone {
   position: absolute; z-index: 1; left: var(--at); top: calc(3.2rem + clamp(17rem, 42vh, 25rem) * 0.36);
   width: var(--phone); aspect-ratio: 402 / 860; margin-left: calc(var(--phone) / -2);

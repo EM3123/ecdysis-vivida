@@ -6,6 +6,8 @@ import { writeFileSync } from "node:fs";
 import { lock, newKey } from "../src/care/lock.js";
 import { ROW_LETTERS, TIPS } from "../src/care/whispers.js";
 
+// Nothing a stranger would need in an emergency belongs here: that goes on the
+// open card, which is why the allergy isn't in this list.
 // Two rows each, at most 18 letters a row.
 const WHISPERS = [
   "COME IN FROM THE", "FRONT. SIT LOW.",
@@ -13,7 +15,7 @@ const WHISPERS = [
   "DON'T TAKE HIS", "ARM. OFFER YOURS.",
   "SAY: FIRST COAT,", "THEN TRAINS.",
   "IF HE RUNS, CHECK", "WATER FIRST.",
-  "NO PENICILLIN.", "ASK MOM FOR MORE.",
+  "TWO KNEE TAPS MEAN", "HE NEEDS A TOILET.",
 ];
 if (WHISPERS.length !== TIPS * 2) throw new Error(`need ${TIPS * 2} rows`);
 for (const w of WHISPERS)
@@ -25,9 +27,10 @@ writeFileSync(
   new URL("../src/care/sam.js", import.meta.url),
   `// Written by scripts/lock-whispers.mjs. Sam is made up.
 //
-// LOCKED is what every phone gets from the band. CARE_KEY opens it. On a real
-// band the key would live only on a care worker's own phone. This page plays
-// both phones, so it has to hold both, and the page says so.
+// LOCKED is what every phone gets from the band. CARE_KEY opens it. The plan is
+// that Vivida's server holds the key, never gets the words, and hands the key
+// only to phones the family has said yes to. This page plays all of them, so it
+// has to hold both, and the page says so.
 
 export const LOCKED =
   "${locked}";
