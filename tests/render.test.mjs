@@ -253,3 +253,22 @@ test("a section header puts its label before its headline", async () => {
   );
   assert.ok(out.indexOf("I · Wandering") < out.indexOf("A headline"));
 });
+
+test("the closed store offers nothing to buy, and the open one asks before adding a second band", async () => {
+  const { default: Store } = await load("/src/pages/Store.jsx");
+  // The page reads the visitor's motion settings while it renders.
+  globalThis.document = { documentElement: { dataset: {} } };
+  globalThis.window = { matchMedia: () => ({ matches: false }) };
+  const closed = routed(createElement(Store, { selling: false }));
+  assert.match(closed, /You can’t have me yet\./);
+  assert.match(closed, /Shed day/);
+  for (const bad of ["Pay $", "Do you want one too", "a kid’s size"])
+    assert.ok(!closed.includes(bad), `the closed store must not say "${bad}"`);
+
+  const open = routed(createElement(Store, { selling: true }));
+  assert.match(open, /can’t take money/, "an open store with no links says it is a preview");
+  assert.match(open, /<button[^>]*disabled=""[^>]*>Pay \$29</, "one band until the visitor says yes");
+  assert.doesNotMatch(open, /aria-pressed="true"/, "neither answer is picked for them");
+  delete globalThis.document;
+  delete globalThis.window;
+});

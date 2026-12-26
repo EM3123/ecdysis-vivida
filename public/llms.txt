@@ -5,6 +5,7 @@
 ## Pages
 - [Vivida: a medical ID band a phone can read](https://ecdysis-vivida.vercel.app/): A soft, sensory-friendly ID band for kids and adults who can't say who they are. A helper taps or scans it with a phone to see a name and a number to call.
 - [The Vivida medical ID band: designs and how it works](https://ecdysis-vivida.vercel.app/consumer): A soft silicone medical ID band that a phone reads by tap or QR code. See the five designs and what a helper would see, or join the list for the first run.
+- [Vivida store: not open yet](https://ecdysis-vivida.vercel.app/store): The Vivida band isn't for sale yet. Try a name on one. Get a free yearly calendar reminder to check any medical ID.
 - [The evidence on why medical ID bracelets come off | Vivida](https://ecdysis-vivida.vercel.app/research): Research on wandering, dementia, stigma and sensory comfort, and on why people take medical ID bracelets off. Sources are listed.
 
 ## Questions and answers
@@ -34,7 +35,7 @@ No. There's no battery. The phone that reads the band powers the tag.
 Whatever you choose to write. There's room for a few short lines with a name, what a helper should know, and a number to call. The band has no GPS, so it can't show where someone is.
 
 ### What if the information changes?
-The band can be rewritten. How you'll do that is still being designed.
+The band can be rewritten. How you'll do that is still being designed. The store page has a free yearly reminder to check that what it says is still true.
 
 ### Is it a medical device?
 No, it's an ID. It doesn't diagnose, treat or monitor anything, and it has no FDA clearance. We'll go through a regulatory review before we sell any.

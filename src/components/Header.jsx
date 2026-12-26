@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
+import { showsSelling } from "../data/store.js";
 import { useStill } from "../home/useStill.js";
 import "../home/home.css";
 
@@ -8,6 +9,8 @@ import "../home/home.css";
 
 const LINKS = [
   { to: "/consumer", label: "The band" },
+  // The store joins the menu when it opens. Until then the footer links to it.
+  ...(showsSelling() ? [{ to: "/store", label: "Store" }] : []),
   { to: "/research", label: "Evidence" },
 ];
 

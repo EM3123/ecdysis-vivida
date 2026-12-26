@@ -39,11 +39,14 @@ export function createSkin(cols, rows) {
   let message = "";
   let turn = cols; // columns past this one run the other way across the page
 
+  let oldMessage = "";
+  let oldFrom = cols; // columns from here on still wear the old skin
   let alone = false; // every row carries the message, with no details between
 
+  // Scales are wide apart, so words on their own need bigger gaps to read.
+  const spaced = (words) => `${words.toUpperCase().replaceAll(" ", "  ")}   `;
   const setMessage = (name, only = false) => {
-    // Scales are wide apart, so words on their own need bigger gaps to read.
-    message = only ? `${name.toUpperCase().replaceAll(" ", "  ")}   ` : messageFor(name);
+    message = only ? spaced(name) : messageFor(name);
     alone = only;
   };
   setMessage("Sam");
@@ -52,7 +55,7 @@ export function createSkin(cols, rows) {
     const flipped = c >= turn;
     const along = flipped ? c - turn : turn - c;
     const row = flipped ? -r : r;
-    const line = row % 2 && !alone ? DETAILS : message;
+    const line = c >= oldFrom ? oldMessage : row % 2 && !alone ? DETAILS : message;
     return line[mod(along + row * 7, line.length)];
   };
 
@@ -98,6 +101,11 @@ export function createSkin(cols, rows) {
     release,
     step,
     setMessage,
+    // What the skin that hasn't been shed yet says, and the column it starts at.
+    setOld: (words, from) => {
+      oldMessage = spaced(words);
+      oldFrom = from;
+    },
     setTurn: (c) => {
       turn = c;
     },

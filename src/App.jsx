@@ -10,6 +10,7 @@ import Landing from "./pages/Landing.jsx";
 // bundle. Everything else is split out and loads on demand, which keeps the
 // first paint light on a phone.
 const Consumer = lazy(() => import("./pages/Consumer.jsx"));
+const Store = lazy(() => import("./pages/Store.jsx"));
 const Research = lazy(() => import("./components/VividaEducational.jsx"));
 const Card = lazy(() => import("./pages/Card.jsx"));
 const System = lazy(() => import("./pages/System.jsx"));
@@ -39,6 +40,7 @@ export default function App() {
                 <Route path="/t" element={<Landing />} />
                 <Route path="/i" element={<Landing />} />
                 <Route path="/consumer" element={<Consumer />} />
+                <Route path="/store" element={<Store />} />
                 <Route path="/research" element={<Research />} />
                 <Route path="/card" element={<Card />} />
                 <Route path="/system" element={<System />} />

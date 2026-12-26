@@ -164,7 +164,7 @@ uniform sampler2D uRelief, uOwner, uSkin, uAtlas;
 uniform vec2 uGrid;
 uniform float uTurn, uCircle;
 uniform vec3 uInk, uLit, uLine, uMark;
-uniform float uDarkLit, uTwoTone;
+uniform float uDarkLit, uTwoTone, uShed;
 float discRelief(vec2 p){
   float d = length(p - vec2(${CIRCLE_AT.toFixed(1)}, 0.));
   float h = -.62 * (1. - smoothstep(4.5, 4.95, d)) + .34 * exp(-pow((d - 5.3) / .32, 2.));
@@ -198,6 +198,10 @@ const SURFACE = /* glsl */ `
   float inkOn = textureGrad(uAtlas, guv, dFdx(lat) / ${ATLAS}. , dFdy(lat) / ${ATLAS}.).r;
   inkOn *= step(abs(gl.x), .48) * step(abs(gl.y), .48) * scaly;
   float gap = smoothstep(.34, .06, relief.b) * scaly;
+  // The old skin: dull paper from uShed back to the tail, rolled up at its edge.
+  float old = smoothstep(uShed - .12, uShed + .12, bp.x + .5 * sin(bp.y * 1.7) + .25 * sin(bp.y * 4.1));
+  float roll = old * (1. - smoothstep(uShed + 2.6, uShed + 3.8, bp.x));
+  float crease = .5 + .5 * sin((bp.x - uShed) * 5.2 + sin(bp.y * 1.3) * 1.4);
 `;
 
 function patch(material, uniforms) {
@@ -218,6 +222,11 @@ function patch(material, uniforms) {
         diffuseColor.rgb = mix(diffuseColor.rgb, uInk, inkOn * wake * uDarkLit);
         diffuseColor.rgb = mix(diffuseColor.rgb, uLine, lineOn);
         diffuseColor.rgb = mix(diffuseColor.rgb, uInk, 1. - smoothstep(.8, 1., length(bp - vec2(${HOLE_AT.toFixed(1)}, 0.))));
+        vec3 paper = vec3(.74, .58, .38) * (1. - gap * .55) * (1. + scaly * (cell.b - .5) * .2);
+        paper = mix(paper, vec3(.2, .08, .05), inkOn * wake * .82 * (1. - roll));
+        paper = mix(paper, vec3(.86, .74, .54) * (.62 + .45 * crease), roll);
+        diffuseColor.rgb = mix(diffuseColor.rgb, paper, old);
+        diffuseColor.rgb *= 1. - .45 * (1. - old) * smoothstep(uShed - 2.4, uShed, bp.x);
         float ringLight = uCircle * exp(-pow((dCircle - 5.) / .34, 2.));`,
       )
       .replace(
@@ -241,7 +250,7 @@ function patch(material, uniforms) {
         /* glsl */ `#include <emissivemap_fragment>
         float side = step(.5, fract(centre.y));
         vec3 lit = mix(uLit, uLit * vec3(1., .5, .4), side * uTwoTone);
-        totalEmissiveRadiance += lit * inkOn * wake * (1. - uDarkLit) + uLit * ringLight;`,
+        totalEmissiveRadiance += lit * inkOn * wake * (1. - uDarkLit) * (1. - old) + uLit * ringLight;`,
       );
   };
 }
@@ -281,8 +290,8 @@ function layoutFor(w, h, tall, wordsEnd = 0) {
 }
 
 // A band on its own, in a box w by h, with its head toward the right.
-function strapLayoutFor(w, h) {
-  if (w < 760) {
+function strapLayoutFor(w, h, straight) {
+  if (w < 760 && !straight) {
     const band = Math.min(w * 0.215, h * 0.3);
     const top = h * 0.3;
     const low = h * 0.74;
@@ -296,7 +305,7 @@ function strapLayoutFor(w, h) {
     };
   }
   return {
-    band: Math.min(h * 0.44, w * 0.12, 190),
+    band: Math.min(h * 0.44, w * (w < 760 ? 0.22 : 0.12), 190),
     path: [
       [-w * 0.9, h * 0.6], [-w * 0.2, h * 0.66], [w * 0.12, h * 0.42], [w * 0.38, h * 0.52],
       [w * 0.64, h * 0.56], [w * 0.92, h * 0.44],
@@ -308,7 +317,7 @@ function strapLayoutFor(w, h) {
 
 // Without a handle there is no phone: just the band, which can be given words
 // and a colour.
-export function createScene({ canvas, section, handle = null, onState, design = "coral" }) {
+export function createScene({ canvas, section, handle = null, onState, design = "coral", straight = false }) {
   const alone = !handle;
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.shadowMap.enabled = true;
@@ -357,6 +366,7 @@ export function createScene({ canvas, section, handle = null, onState, design = 
     uDarkLit: { value: 0 },
     uTwoTone: { value: alone ? 0 : 1 },
     uCircle: { value: 0 },
+    uShed: { value: 1e6 },
     uInk: { value: rgb("#6a0f1c") },
     uLit: { value: rgb("#fff1d8") },
     uLine: { value: rgb("#ffcf33") },
@@ -451,6 +461,7 @@ export function createScene({ canvas, section, handle = null, onState, design = 
   const look = { a: 0, v: 0, lift: 1 };
   const ph = { x: 0, y: 0, z: 0, r: 0, vx: 0, vy: 0, placed: false, drag: false, dx: 0, dy: 0 };
   const read = { mode: "wait", t: 0, front: -1, held: false, auto: 0, demoed: false };
+  const shed = { on: false, f: 0, at: 1e6, words: "" };
   const speech = { on: false, front: 0 };
   const circle = new Vector3();
   let circleAngle = 0;
@@ -465,7 +476,7 @@ export function createScene({ canvas, section, handle = null, onState, design = 
     W = box.width;
     H = box.height;
     L = alone
-      ? strapLayoutFor(W, H)
+      ? strapLayoutFor(W, H, straight)
       : layoutFor(W, H, window.matchMedia(TALL).matches, titleEnd());
     q = L.band / STRAP;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, W < 760 ? 2.5 : 2));
@@ -509,8 +520,24 @@ export function createScene({ canvas, section, handle = null, onState, design = 
     uniforms.uTurn.value = turnCol;
     skin.setTurn(turnCol);
     ph.placed = false;
+    if (shed.on) placeShed();
     if (still) settle();
     paint();
+  };
+
+  // Turn how far the skin is pulled, 0 to 1, into a place along the band. Where
+  // the band lies straight, the edge sits over the slider's handle. Where it is
+  // folded, the pull is measured along the part that is on the page.
+  const placeShed = () => {
+    if (!curve) return;
+    const folded = W < 760 && !straight;
+    const x = W * lerp(0.46, -0.46, shed.f);
+    const i = table.pos.findIndex((p) => p.x > (folded ? -W / 2 : x) && p.x < W / 2);
+    const back = ((1 - (i < 0 ? 500 : i) / 500) * curveLength) / q;
+    shed.at = folded ? back * shed.f : shed.f === 1 ? 1e6 : back;
+    if (shed.f === 1) shed.at = 1e6;
+    uniforms.uShed.value = shed.at;
+    skin.setOld(shed.words, Math.round(shed.at / SCALE_LONG));
   };
 
   const sample = (s) => {
@@ -566,6 +593,13 @@ export function createScene({ canvas, section, handle = null, onState, design = 
       const ub = u / q;
       let w = lerp(HEAD, STRAP, smooth(26, 44, ub));
       let t = lerp(4.1, 4.6, smooth(26, 44, ub));
+      if (shed.on) {
+        // Old skin sits a little proud of the new, and bunches where it is pulled.
+        const back = ub - shed.at;
+        const puff = smooth(-0.3, 0.9, back) * (0.035 + 0.15 * (1 - smooth(1.6, 4.6, back)));
+        w *= 1 + puff;
+        t *= 1 + puff * 2;
+      }
       const nose = clamp(ub / 4.6);
       w *= 0.62 + 0.38 * Math.sqrt(1 - (1 - nose) ** 2);
       const tip = clamp(ub / 1.5);
@@ -904,6 +938,13 @@ export function createScene({ canvas, section, handle = null, onState, design = 
           for (let c = 0; c < skin.cols; c += 1) skin.release(c, r);
       }
       speech.on = on;
+      skin.step(0, time);
+      paint();
+    },
+    // Pull the old skin back: 0 is all of it on, 1 is all of it off.
+    setShed(f, words) {
+      Object.assign(shed, { on: true, f, words });
+      placeShed();
       skin.step(0, time);
       paint();
     },
