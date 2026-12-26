@@ -16,7 +16,7 @@ const LABEL = {
 export function bibliographyLines(notes, { includeInternal = true } = {}) {
   return notes
     .filter((n) => includeInternal || n.status !== "internal")
-    .map((n) => `[${n.id}] ${n.source}${LABEL[n.status] ?? ""}`);
+    .map((n) => `[${n.id}] ${n.source}${n.url ? ` ${n.url}` : ""}${LABEL[n.status] ?? ""}`);
 }
 
 /** The text a reader copies or downloads: a header, the numbered list, and a rule about what it is. */

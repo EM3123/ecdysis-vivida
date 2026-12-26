@@ -28,3 +28,8 @@ outreach/.env
 outreach/state/
 outreach/__pycache__/
 outreach/**/__pycache__/
+
+# The signup list and its key. This repository is public.
+signups.csv
+.env*
+!.env.example

@@ -1,22 +1,11 @@
-import { lazy, Suspense } from "react";
+import { createElement, Suspense } from "react";
 import { MotionConfig } from "framer-motion";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
+import Arrive from "./components/Arrive.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import PageMeta from "./components/PageMeta.jsx";
 import SkipLink from "./components/SkipLink.jsx";
-import Landing from "./pages/Landing.jsx";
-
-// The landing page is the first thing a visitor sees, so it is in the main
-// bundle. Everything else is split out and loads on demand, which keeps the
-// first paint light on a phone.
-const Consumer = lazy(() => import("./pages/Consumer.jsx"));
-const Store = lazy(() => import("./pages/Store.jsx"));
-const Research = lazy(() => import("./components/VividaEducational.jsx"));
-const Whisper = lazy(() => import("./pages/Whisper.jsx"));
-const Card = lazy(() => import("./pages/Card.jsx"));
-const System = lazy(() => import("./pages/System.jsx"));
-const Investors = lazy(() => import("./pages/Investors.jsx"));
-const NotFound = lazy(() => import("./pages/NotFound.jsx"));
+import { Missing, PAGES } from "./routes.js";
 
 function RouteFallback() {
   return (
@@ -26,34 +15,26 @@ function RouteFallback() {
   );
 }
 
+// The router is given by the caller: the browser's in main.jsx, and a fixed
+// address in prerender.jsx.
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <PageMeta />
-        <SkipLink />
-        <ErrorBoundary>
-          <Suspense fallback={<RouteFallback />}>
-            <div id="main" tabIndex={-1} className="outline-none">
-              <Routes>
-                <Route path="/" element={<Landing />} />
-                {/* Links in the TikTok and Instagram bios, so visits can be told apart. */}
-                <Route path="/t" element={<Landing />} />
-                <Route path="/i" element={<Landing />} />
-                <Route path="/consumer" element={<Consumer />} />
-                <Route path="/store" element={<Store />} />
-                <Route path="/research" element={<Research />} />
-                <Route path="/whisper" element={<Whisper />} />
-                <Route path="/card" element={<Card />} />
-                <Route path="/system" element={<System />} />
-                {/* Unlisted: no nav link, noindex, disallowed in robots.txt. */}
-                <Route path="/investors" element={<Investors />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </div>
-          </Suspense>
-        </ErrorBoundary>
-      </BrowserRouter>
+      <PageMeta />
+      <Arrive />
+      <SkipLink />
+      <ErrorBoundary>
+        <Suspense fallback={<RouteFallback />}>
+          <div id="main" tabIndex={-1} className="outline-none">
+            <Routes>
+              {Object.entries(PAGES).map(([path, Page]) => (
+                <Route key={path} path={path} element={createElement(Page)} />
+              ))}
+              <Route path="*" element={<Missing />} />
+            </Routes>
+          </div>
+        </Suspense>
+      </ErrorBoundary>
     </MotionConfig>
   );
 }

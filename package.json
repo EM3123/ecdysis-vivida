@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "test:snake": "node scripts/test-snake.mjs",
     "prebuild": "node scripts/write-seo.mjs",
+    "signups": "node --env-file-if-exists=.env.local scripts/signups.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "check": "npm run lint && npm test && npm run build"
   },

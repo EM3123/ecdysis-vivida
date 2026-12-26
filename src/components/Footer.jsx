@@ -14,6 +14,7 @@ const LINKS = [
   { to: "/whisper", label: "The whisper" },
   { to: "/store", label: "Store" },
   { to: "/research", label: "Evidence" },
+  { to: "/privacy", label: "Privacy" },
 ];
 
 export default function Footer({ note = LEGAL }) {

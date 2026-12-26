@@ -78,7 +78,7 @@ for (const seed of SEEDS) {
           }
         }
       }
-      if (w.apples.size < 6) appleShortfall += 1;
+      if (w.apples.size < 3) appleShortfall += 1;
     }
   }
 

@@ -272,3 +272,29 @@ test("the closed store offers nothing to buy, and the open one asks before addin
   delete globalThis.document;
   delete globalThis.window;
 });
+
+test("every public page is written out in full, with one main heading, and unlisted ones are left empty", async () => {
+  // No browser here, as in the build. An earlier test fakes one.
+  delete globalThis.document;
+  delete globalThis.window;
+  const { FILES, renderFile } = await load("/src/prerender.jsx");
+  const { FAQ } = await load("/src/data/faq.js");
+  const { ROUTES } = await load("/src/lib/pageMeta.js");
+  assert.equal(FILES.length, ROUTES.length + 1);
+  const pages = {};
+  for (const f of FILES) {
+    const { body } = await renderFile(f);
+    pages[f.file] = body;
+    if (!f.words) {
+      assert.equal(body, "", `${f.file} gives its words away`);
+      continue;
+    }
+    assert.equal(body.match(/<h1/g)?.length, 1, `${f.file} has one h1`);
+    assert.ok(!body.includes('aria-busy="true"'), `${f.file} is only a loading screen`);
+  }
+  for (const f of FAQ) assert.ok(pages["consumer.html"].includes(html(createElement("p", null, f.a))));
+  assert.match(pages["research.html"], /doi\.org\/10\.1542/);
+  assert.match(pages["404.html"], /can’t find this page/);
+  // Without its code, the form must not put the email in the page's address.
+  assert.match(pages["index.html"], /<form[^>]*action="\/api\/waitlist"[^>]*method="post"/);
+});

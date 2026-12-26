@@ -6,11 +6,13 @@ import { useEffect, useState } from "react";
 
 const KEY = "vivida:motion";
 const REDUCE = "(prefers-reduced-motion: reduce)";
-const isOff = () => document.documentElement.dataset.motion === "off";
+// The page is also rendered to plain HTML at build time, where there is no browser.
+const inBrowser = typeof window !== "undefined";
+const isOff = () => inBrowser && document.documentElement.dataset.motion === "off";
 
 export function useStill() {
   const [paused, setPaused] = useState(isOff);
-  const [reduced, setReduced] = useState(() => window.matchMedia(REDUCE).matches);
+  const [reduced, setReduced] = useState(() => inBrowser && window.matchMedia(REDUCE).matches);
 
   useEffect(() => {
     const m = window.matchMedia(REDUCE);

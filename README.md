@@ -1,55 +1,76 @@
 # Vivida
 
-**The medical ID that speaks for them.**
+The website for Vivida, a soft medical ID band for kids and adults who can't say
+who they are. Live at https://ecdysis-vivida.vercel.app. Pushing `main` publishes it.
 
-Built to Vivida Pitch 2.0 (Dec 2026). The earlier version of this site argued
-fashion-led adherence for adults with Type 1 diabetes; that thesis is gone. The
-audience is now autistic and nonverbal kids, little kids, and people with
-dementia — and the buyer is the caregiver. Snake designs survive, but as
-something a child picks rather than as collectible drops.
+The band isn't made yet and nothing is for sale. The site says so, and has to keep
+saying so until it changes.
 
-Palette and type come from the deck: Fredoka rounded sans, indigo `#1c1a3a` on
-warm cream `#fef7ee`, with amber, coral, lavender and teal. Token *names* were
-kept from the old system (`bone-*`, `ink-*`, `gold-*`) so the re-skin was one
-file; only the values moved. `gold` is amber now, `bone` is cream.
+**The idea:** the band is a character that speaks for the kid. "He won't tell you
+his name. I will." It talks in the first person, except where a page says what is
+and isn't real yet. Pink page, coral band, cherry ink. Dela Gothic One for
+headlines, Familjen Grotesk for reading, Martian Mono in the band's scales.
+`src/home/README.md` covers the 3D scenes.
 
-Product spec changed with it: **silicone, no metal.** The stainless armature and
-the brushed-gold inlay are gone, so nothing in the band has an edge or a seam.
+```bash
+npm install
+npm run dev         # http://localhost:5173
+npm run check       # lint, tests and build, in order
+npm run test:snake  # 15 simulated minutes of the snake game, three seeds
+```
 
-Four routes, built to an attention budget.
+## Pages
 
-| Route | Audience | Job |
+| Address | In search | What it is |
 | --- | --- | --- |
-| `/` | everyone | The 10-second triage page. One claim, one number, the object, a fork. |
-| `/consumer` | buyers and wearers | The object, the five species, and the waitlist. |
-| `/research` | judges, clinicians | The full case study on adherence. |
-| `/investors` | **unlisted** | Burn, runway, the 24-month plan, the evidence ladder. |
+| `/` | yes | The band, a phone to hold to it, and the email signup. `/t` and `/i` are the same page, for the TikTok and Instagram bios. |
+| `/consumer` | yes | The five designs, what's real so far, and the questions. `/band` leads here. |
+| `/store` | yes | Closed. `src/data/store.js` says how to open it. Preview builds show it open. |
+| `/research` | yes | The evidence. `/evidence` leads here. |
+| `/whisper` | yes | The care worker demo, with a made-up person. |
+| `/privacy` | yes | What the site keeps, and a form to be taken off the list. |
+| `/card` | no | What a finder would read, and whether it fits on the tag. |
+| `/system` | no | The design tokens, with live contrast. |
+| `/investors` | no | The investor brief. |
 
-## The attention budget
+`src/lib/pageMeta.js` is the one table of pages: titles, descriptions, link previews,
+`sitemap.xml`, `robots.txt` and `llms.txt` all come from it. `src/routes.js` says
+which file draws each page. A new page needs a line in both.
 
-Nielsen (NN/g), built on Liu, White and Dumais's Weibull analysis of over two
-billion dwell times across 205,873 pages: the first 10 seconds are ruthless
-triage, users stay highly likely to leave through the next 20, and the curve only
-flattens around 30 seconds. Survive that and you often get two minutes or more.
+**Unlisted isn't private.** Anyone with the link can read `/investors`, so nothing
+that would do harm belongs on it.
 
-So `/` carries one claim and a fork and does not scroll on a laptop. Explaining is
-the next page's job, and the next page has a far more generous budget. Do not add
-sections to the landing page without taking something else off it.
+## How a page is served
 
-## The unlisted investor route
+`npm run build` runs `scripts/prerender.mjs`, which writes every page as its own HTML
+file with its words, title and link preview already in it. Link previews and most AI
+crawlers don't run JavaScript, so this is all they see. React then loads and takes
+over. Unlisted pages get a noindex tag and no content.
 
-`/investors` is not linked from any nav, is disallowed in `public/robots.txt`, and
-gets a `noindex,nofollow` meta tag from `RobotsPolicy`, which owns that tag for the
-whole app from inside the router. An earlier version created the tag inside the
-investor page and removed it on unmount; under StrictMode's mount/cleanup/mount
-cycle the stale element reference leaked `noindex` onto `/research` and dropped it
-from `/investors`. Reconciling from the live DOM on every location change has one
-owner and no race.
+- Anything a page draws first must work without a browser: check for `window` before
+  using it outside an effect. A test draws every public page this way.
+- `vercel.json` has no catch-all, so a wrong address gets `404.html` and a real 404.
+- Its content policy blocks inline and outside scripts, fonts and embeds. Add new ones
+  there first.
 
-**This is obscurity, not security.** Anyone with the link can read the page, and
-the `noindex` tag is injected by JavaScript, so it only reaches crawlers that
-execute JS. `robots.txt` is the stronger of the two. Do not put anything on this
-route that would genuinely harm you if a stranger read it.
+## The signup list
+
+The form posts to `api/waitlist.js`, which saves one file per address in a private
+Vercel Blob store: `signups/` for the live site, `test/` for previews. The same
+address takes a `DELETE`, used by the form on `/privacy`. The form also works
+without JavaScript.
+
+To save the whole list as a spreadsheet:
+
+```bash
+npx vercel link && npx vercel env pull   # once
+npm run signups                          # writes signups.csv
+```
+
+This repository is public. `signups.csv` and `.env` files are ignored by git; keep it so.
+
+Changing what the site stores or sends means changing `src/pages/Privacy.jsx` and its
+date.
 
 ## Financial model
 
@@ -68,80 +89,10 @@ near-black RGB triple and report wild false failures. Convert through a canvas
 instead — set `ctx.fillStyle` to the colour and read the pixel back — which
 handles every colour space and alpha exactly.
 
-# The Adherence Paradox
-
-An educational case-study page on the behavioral research behind Vivida, the
-medical-ID line of the Ecdysis platform. It argues the adherence problem rather
-than pitching the product, and it builds to the nudge: desirability as the
-intervention, not as decoration.
-
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build
-npm run lint
-```
-
-## Structure
-
-| Path | What it holds |
-| --- | --- |
-| `src/components/VividaEducational.jsx` | The page. All copy lives here. |
-| `src/components/ParadoxDiagram.jsx` | The five stages as a ruled row, with a toggle between the steel ID and the soft band. |
-| `src/components/Band.jsx` | The object itself: open armature form, scale relief, gold line, medical cue. |
-| `src/components/DotGrid.jsx` | 100 dots, 58 filled — the BETTER registry non-wear rate. |
-| `src/components/PresentBiasChart.jsx` | The discounting schematic. No units; the shape is the claim. |
-| `src/components/motion.js` | The motion vocabulary: reveal, stagger, draw. |
-| `src/components/sections.js` | The jump-target registry, in document order. |
-| `src/components/SectionRail.jsx` | The right-margin jump rail (lg and up). |
-| `src/components/ContentsMenu.jsx` | The same jump list, in the nav, below lg. |
-| `src/components/ScrollProgress.jsx` | Reading progress, drawn on the nav's bottom edge. |
-| `src/components/useActiveSection.js` | Scroll-spy. Passive listener, rAF-coalesced. |
-| `src/components/SnakeSkin.jsx` | The scale motif: background field, colorway swatch, section rule. |
-| `src/components/species.js` | The five colorway drops and their hex values. |
-| `src/components/notes.js` | Every empirical claim, with its citation and status. |
-
-## Palette
-
-Tokens in `src/index.css` are taken from the Vivida pitch deck so the page and
-the deck read as one system: brushed gold `#c6a15b`, bone paper `#ede6d6`, warm
-near-blacks, and one hex per snake species.
-
-Two tokens need care. `gold-600` is the accent on dark backgrounds only — on
-paper it falls to about 2:1, so light backgrounds use `gold-800`. The deck's
-warm grey `ash-400` behaves the same way: fine on ink, display-size only on
-paper, where labels use `ash-600`. The page currently passes WCAG AA on every
-text node at 375px and at desktop width.
-
-## Before this page goes public
-
-`src/components/notes.js` drives the footnotes. Notes 1 through 5 carry the
-deck's primary sources. Note 6 (buyer and wearer are different people) is marked
-`pending` and renders a red **citation pending** badge until the discovery
-interviews back it; note 7 is flagged `internal data` pending stage-2 device
-testing. Nothing unsourced can ship silently.
-
-## Navigation and chrome
-
-Reading progress is a 2px bar drawn along the **bottom edge of the fixed nav**, so
-it doubles as that bar's border rather than adding a second band to the top of the
-screen. Nothing is pinned to the bottom of the viewport at all. The jump-to control
-lives in the right page margin as a rail of dashes with labels on hover, and
-collapses into a Contents menu inside the existing nav below `lg`, where the margin
-is too narrow for a rail.
-
-`scroll-padding-top: 5.5rem` on `<html>` clears the nav for every jump, including
-the footnote anchors — so no element should carry its own `scroll-mt-*`, or the two
-stack and overshoot.
-
-The scroll-spy measures section offsets once and re-measures only on resize and on
-`document.fonts.ready`. Its scroll handler is passive, coalesced into one rAF, and
-reads no layout, which is what keeps it off the critical path.
-
 ## The ASCII field, and the game in it
 
-Every section carries an `AsciiSkin` field, layered behind its content (`-z-10`
-inside an `isolate` section, so text is never covered). A field is a stack of
+The footer (`src/home/SnakePit.jsx`) and a few inner pages carry an `AsciiSkin`
+field. A field is a stack of
 `<pre>` layers, each a different colour:
 
 1. **the skin**: a scale texture, structure-based ASCII, with a molt wave passing
@@ -188,106 +139,14 @@ Three things that look right in the code and were wrong in practice:
   stay under half a cell, or neighbouring segments land a cell apart in opposite
   directions and the body breaks into dots.
 
-The fields are visible but deliberately quiet on paper: the skin at about 0.1
-opacity, the snakes at about 0.6 on the light sections and 0.6 on ink. Those are
-the dials. `snakes`, `snakeOpacity` and `opacity` are props on each call site.
-
 ## Motion, and switching it off
 
-Because the snakes run continuously, WCAG 2.2.2 applies: motion that starts
-automatically and lasts over five seconds needs a way to pause it. Every route
-carries a `MotionToggle`, including the landing page, which has no nav of its
-own. It writes `<html data-motion>` and `localStorage`, `AsciiSkin` watches that
-one attribute with a `MutationObserver`, and an inline script in `index.html`
-applies the stored choice before first paint so someone who turned it off never
-sees a frame. `prefers-reduced-motion` stops the snakes independently.
-
-## The scale field
-
-`AsciiSkin.jsx` renders the snakeskin motif as text, and it sheds. Ecdysis is the
-shedding of an outer skin, so a soft band travels down the field on a ~29 second
-cycle and the scales behind it are newer than the scales ahead. That is the only
-reason it moves: Tversky's congruence test asks whether the motion's structure
-matches the concept's structure, and here it does.
-
-It is **structure-based** ASCII (Xu, Zhang & Wong, ACM TOG 2010), not tone-based.
-Characters trace the parabolic arc of each scale rather than filling it by
-brightness, which is why a five-character ramp is enough where a tone ramp would
-need ten times the grid. A circle here closes into a ring and reads as a grid of
-beads; the arc has to be open at the bottom, matching the `Q` curve in the SVG
-tile the motif comes from.
-
-Three things that are easy to get wrong and are already handled: monospace cells
-are about 1.67x taller than wide, so the scale geometry corrects for that or the
-pattern comes out squashed; per-frame quantisation makes cells flicker, so a cell
-only changes glyph once its value clears a hysteresis margin; and the field runs
-at 12fps, not 60, because it is texture. It also pauses offscreen, renders a
-single static frame under `prefers-reduced-motion`, and sits inside
-`aria-hidden`.
-
-Opacity is the whole game. On paper it is grain (~0.10 to 0.13) and must stay
-under the body copy; on ink it can carry (~0.26 to 0.34) and is the one place the
-motif gets to be loud. The investor page gets grain on the hero only — the
-financial tables stay undecorated, because retro texture over numbers reads as
-costume.
-
-## Motion and graphics
-
-The reveal viewport box is **expanded** past the screen (`margin: "320px 0px 420px
-0px"`, `amount: 0`) rather than shrunk. An earlier version used `-60px`, which
-required 60px of an element to be visible before it began animating — that is
-exactly what makes text appear to trail the scroll. Throws are short (8px, 0.34s)
-for the same reason: anything longer reads as lag on a fast scroll.
-
-Motion carries intent rather than decorating every block: sections `reveal`, lists
-`stagger` their own children, the hero skin parallaxes on scroll, and the tab
-underline is a shared `layoutId`. Everything sits under `MotionConfig
-reducedMotion="user"`, and the SMIL pulse in the loop diagram is gated on
-`useReducedMotion()` separately, since `MotionConfig` does not reach SMIL.
-
-Chart colors are an accent-plus-ink pair (`#d2533a` against `#151513`) rather than
-two hues. The brand palette is entirely warm earth tones, and any two of them fail
-CVD separation as a categorical pair — coral against emerald scores ΔE 4.2 for
-protanopia. Separating by lightness instead scores 33.7, and both curves are
-direct-labeled so identity never rests on color at all. If you add a series, run
-the dataviz validator before picking its color.
-
-Stack: Vite, React 19, Tailwind v4, framer-motion, lucide-react. Type is
-Newsreader for serif and Inter for sans, loaded in `index.html`.
-
-## Platform
-
-| Route | Indexed | What it is |
-| --- | --- | --- |
-| `/` | yes | The landing page. The only page with structured data. |
-| `/consumer` | yes | The band, the designs, the FAQ and the waitlist. |
-| `/research` | yes | The evidence, with copy, download and share for the sources. |
-| `/card` | no | The emergency card simulator: what a finder reads, and whether it fits the tag. |
-| `/system` | no | The design system, with live contrast for every token. |
-| `/investors` | no | The investor brief: scenarios, unit economics, roadmap, print view. |
-| anything else | no | A real 404, not a redirect to the home page. |
-
-`src/lib/pageMeta.js` is the one route table. The router, the document head,
-`public/sitemap.xml` and `public/robots.txt` all read from it. `npm run build`
-regenerates the two static files before every build, and a test fails if the
-committed copies have drifted.
-
-Routes other than the landing page are split into their own chunks and load on
-demand. The landing page stays in the main bundle, so the first paint is light.
-
-## Checks
-
-```bash
-npm run lint      # oxlint
-npm test          # 78 unit tests, node:test, no dependencies
-npm run test:snake  # 15 simulated minutes of the snake game, three seeds
-npm run build     # regenerates SEO files, then the production bundle
-npm run check     # lint, unit tests and build, in order
-```
-
-CI runs lint, the tests, the snake simulation and the build on every push and
-pull request (`.github/workflows/ci.yml`). It also fails if the generated SEO
-files were not committed.
+The snakes and the 3D bands run continuously, so WCAG 2.2.2 applies: motion that
+starts by itself and lasts over five seconds needs a way to pause it. The Pause
+button in the header writes `<html data-motion>` and `localStorage`, every scene
+follows that one attribute (`src/home/useStill.js`), and `public/early.js` applies
+the stored choice before first paint. `prefers-reduced-motion` stops everything
+independently.
 
 ## The card simulator
 

@@ -8,9 +8,18 @@ import { isWaitlistLive } from "../data/waitlist.js";
 
 // The public origin. PLACEHOLDER: this is the vercel.app address. When the real
 // domain is bought, change this one line and run `node scripts/write-seo.mjs`.
-// The sitemap, robots.txt, llms.txt, canonical links and the static page text
-// all follow from it.
+// The sitemap, robots.txt, llms.txt, canonical and share links all follow
+// from it.
 export const SITE_ORIGIN = "https://ecdysis-vivida.vercel.app";
+
+/** The picture a shared link shows. A 1200 x 630 screenshot of the
+ * home page with everything but the words and the band hidden. */
+export const SHARE_IMAGE = {
+  path: "/share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "A coral Vivida band on pink, with the words: He won't tell you his name. I will.",
+};
 
 const TITLE_SUFFIX = " | Vivida";
 
@@ -70,6 +79,16 @@ export const ROUTES = [
     indexed: true,
     sitemap: true,
     priority: 0.7,
+  },
+  {
+    path: "/privacy",
+    name: "Privacy",
+    title: "What Vivida keeps about you" + TITLE_SUFFIX,
+    description:
+      "Vivida keeps the email address you give it and very little else. What is kept, who can see it, and how to take your address off the list.",
+    indexed: true,
+    sitemap: true,
+    priority: 0.3,
   },
   {
     path: "/card",
@@ -186,6 +205,7 @@ export function jsonLdFor(pathname) {
         ...org,
         name: "Vivida",
         url: `${SITE_ORIGIN}/`,
+        logo: `${SITE_ORIGIN}/icon-512.png`,
         description:
           "Vivida makes a soft silicone medical ID band for people who cannot say who they are in an emergency.",
       },
@@ -194,6 +214,7 @@ export function jsonLdFor(pathname) {
         name: "Vivida medical ID band",
         category: "Medical identification bracelet",
         material: "Silicone",
+        image: `${SITE_ORIGIN}${SHARE_IMAGE.path}`,
         brand: org,
         description:
           "A soft silicone ID band with an NFC tag and a QR code. A phone reads a name and a number to call, with no app and no battery.",
@@ -233,19 +254,18 @@ export const AI_SEARCH_BOTS = [
   "PerplexityBot",
 ];
 
-/** robots.txt, with the sitemap and the unlisted routes disallowed. */
-export function robotsTxt(routes = ROUTES) {
-  const disallow = routes
-    .filter((r) => !r.indexed)
-    .map((r) => `Disallow: ${r.path}`);
+/**
+ * robots.txt. Every page may be read. The unlisted ones carry a noindex tag, and
+ * a crawler that robots.txt turns away never sees that tag, so they are not
+ * blocked here. Naming them would also publish their addresses.
+ */
+export function robotsTxt() {
   return [
     "User-agent: *",
     "Allow: /",
-    ...disallow,
     "",
     ...AI_SEARCH_BOTS.map((b) => `User-agent: ${b}`),
     "Allow: /",
-    ...disallow,
     "",
     `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
     "",
@@ -253,31 +273,42 @@ export function robotsTxt(routes = ROUTES) {
 }
 
 const esc = (t) =>
-  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+export const JSON_LD_ID = "page-json-ld";
 
 /**
- * The page as plain HTML, placed inside #root in index.html. A crawler that
- * does not run JavaScript reads this. React replaces it when the app loads, and
- * every sentence in it also appears on the site.
+ * The page's own head tags as HTML, for scripts/prerender.mjs. Apps that preview
+ * links, and most AI crawlers, never run JavaScript, so these have to be in the
+ * file. src/lib/head.js updates the same tags when a visitor changes page.
  */
-export function staticFallbackHtml(faq, routes = ROUTES) {
-  const links = routes
-    .filter((r) => r.sitemap && r.path !== "/")
-    .map((r) => `        <li><a href="${r.path}">${esc(r.title)}</a></li>`);
+export function headHtml(pathname) {
+  const h = headFor(pathname);
+  const image = `${SITE_ORIGIN}${SHARE_IMAGE.path}`;
+  const ld = jsonLdFor(pathname);
+  const meta = (attr, key, content) => `<meta ${attr}="${key}" content="${esc(String(content))}" />`;
   return [
-    '<main style="max-width:42rem;margin:0 auto;padding:2rem 1.25rem;font-family:system-ui,sans-serif;line-height:1.6">',
-    "      <h1>Vivida: a medical ID band a phone can read</h1>",
-    `      <p>${esc(routes[0].description)}</p>`,
-    "      <ul>",
-    ...links,
-    "      </ul>",
-    "      <h2>Questions caregivers ask</h2>",
-    ...faq.flatMap((f) => [
-      `      <h3>${esc(f.q)}</h3>`,
-      `      <p>${esc(f.a)}</p>`,
-    ]),
-    "    </main>",
-  ].join("\n");
+    `<title>${esc(h.title)}</title>`,
+    meta("name", "description", h.description),
+    meta("name", "robots", h.robots),
+    // An unlisted or missing page has no address worth pointing search at.
+    ...(routeFor(pathname).indexed ? [`<link rel="canonical" href="${h.canonical}" />`] : []),
+    meta("property", "og:type", "website"),
+    meta("property", "og:site_name", "Vivida"),
+    meta("property", "og:title", h.ogTitle),
+    meta("property", "og:description", h.ogDescription),
+    meta("property", "og:url", h.ogUrl),
+    meta("property", "og:image", image),
+    meta("property", "og:image:width", SHARE_IMAGE.width),
+    meta("property", "og:image:height", SHARE_IMAGE.height),
+    meta("property", "og:image:alt", SHARE_IMAGE.alt),
+    meta("name", "twitter:card", "summary_large_image"),
+    meta("name", "twitter:title", h.ogTitle),
+    meta("name", "twitter:description", h.ogDescription),
+    ...(ld
+      ? [`<script type="application/ld+json" id="${JSON_LD_ID}">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`]
+      : []),
+  ].join("\n    ");
 }
 
 /** llms.txt: a short plain-text guide to the site. */

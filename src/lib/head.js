@@ -1,8 +1,6 @@
 // Writes the document head for a path. Every tag it touches is created on first
 // use and then updated in place, so running it on every navigation is safe.
-import { headFor, jsonLdFor } from "./pageMeta.js";
-
-const JSON_LD_ID = "page-json-ld";
+import { headFor, JSON_LD_ID, jsonLdFor } from "./pageMeta.js";
 
 /** Create or update a <meta> tag by name or property. */
 function upsertMeta(attr, key, content) {

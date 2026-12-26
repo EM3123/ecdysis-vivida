@@ -46,7 +46,7 @@ const ANSWERS = [
 export default function Consumer() {
   const [key, setKey] = useState("coral");
   const band = BANDS.find((b) => b.key === key);
-  const justReserved = window.location.hash === "#reserved";
+  const justReserved = typeof window !== "undefined" && window.location.hash === "#reserved";
 
   return (
     <div className="vb" style={{ "--page": band.page }}>

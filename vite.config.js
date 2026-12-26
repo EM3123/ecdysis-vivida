@@ -17,6 +17,8 @@ export default defineConfig({
       process.env.VERCEL_ENV === 'preview' || process.env.STORE_PREVIEW === '1',
     ),
   },
+  // scripts/prerender.mjs reads this to link each page's own styles, then deletes it.
+  build: { manifest: 'manifest.json' },
   server: {
     port: assigned ?? 5173,
     // Fail loudly rather than drift when the port was handed to us; keep the

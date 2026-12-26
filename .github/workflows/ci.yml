@@ -42,4 +42,4 @@ jobs:
         run: npm run build
 
       - name: Check generated SEO files are committed
-        run: git diff --exit-code -- public/sitemap.xml public/robots.txt
+        run: git diff --exit-code -- public/sitemap.xml public/robots.txt public/llms.txt

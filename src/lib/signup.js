@@ -49,3 +49,32 @@ export function readSignup(body) {
     return { error: "bad_email" };
   return { email, species: label(body.species), source: label(body.source) };
 }
+
+// Slips that send mail to nowhere, or to a stranger's server.
+const SLIPS = {
+  "gmail.com": ["gmial.com", "gmai.com", "gmal.com", "gamil.com", "gnail.com", "gmail.con", "gmail.co", "gmail.cm", "gmaill.com"],
+  "yahoo.com": ["yaho.com", "yahooo.com", "yahoo.con", "yhoo.com"],
+  "hotmail.com": ["hotmial.com", "hotmai.com", "hotmal.com", "hotmail.con"],
+  "outlook.com": ["outlok.com", "outloo.com", "outlook.con"],
+  "icloud.com": ["iclod.com", "icloud.con", "iclould.com", "icoud.com"],
+};
+
+/** The address someone probably meant, or null if theirs looks fine. */
+export function likelyMeant(email) {
+  const at = email.trim().lastIndexOf("@");
+  if (at < 1) return null;
+  const host = email.trim().slice(at + 1).toLowerCase();
+  const right = Object.keys(SLIPS).find((h) => SLIPS[h].includes(host));
+  return right ? `${email.trim().slice(0, at)}@${right}` : null;
+}
+
+/** The signups as a spreadsheet file, oldest first. */
+export function toCsv(rows) {
+  const columns = ["email", "joinedAt", "source", "species"];
+  // A cell that starts with one of these is run as a formula by a spreadsheet.
+  const cell = (v) => `"${String(v ?? "").replace(/^[=+@-]/, "'$&").replaceAll('"', '""')}"`;
+  const sorted = [...rows].sort((a, b) => String(a.joinedAt).localeCompare(String(b.joinedAt)));
+  return [columns, ...sorted.map((r) => columns.map((c) => r[c]))]
+    .map((r) => r.map(cell).join(","))
+    .join("\n") + "\n";
+}

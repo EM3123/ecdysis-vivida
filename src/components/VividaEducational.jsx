@@ -348,7 +348,13 @@ export default function VividaEducational() {
                     {note.claim}
                   </p>
                   <p className="flex flex-wrap items-center gap-2 text-xs leading-relaxed text-muted">
-                    <span>{note.source}</span>
+                    {note.url ? (
+                      <a href={note.url} target="_blank" rel="noreferrer" className="inline-flex min-h-6 items-center text-strong">
+                        {note.source}
+                      </a>
+                    ) : (
+                      <span>{note.source}</span>
+                    )}
                     {note.status === "pending" && (
                       <Badge tone="alert">survey in review</Badge>
                     )}
