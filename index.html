@@ -31,14 +31,8 @@
       name="twitter:description"
       content="A soft, sensory-friendly ID band for kids and adults who can't say who they are. A helper taps or scans it with a phone to see a name and a number to call."
     />
-
+    <script src="/early.js"></script>
   </head>
-  <script>
-      try {
-        if (localStorage.getItem("vivida:motion") === "off")
-          document.documentElement.dataset.motion = "off";
-      } catch (e) {}
-    </script>
   <body>
     <div id="root">
     <!-- static:start -->
@@ -78,14 +72,6 @@
     <!-- static:end -->
     </div>
     <script type="module" src="/src/main.jsx"></script>
-    <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-      // Count visits to the public pages only. Card previews and unlisted pages are left out.
-      window.va("beforeSend", function (event) {
-        var path = new URL(event.url).pathname;
-        return /^\/(card|system|investors)(\/|$)/.test(path) ? null : event;
-      });
-    </script>
     <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>

@@ -1,7 +1,7 @@
 # Vivida outreach listener
 
 Finds conversations about medical-ID non-wear, alerts you, and drafts a reply
-you edit and post yourself. Runs free on your laptop or on GitHub Actions.
+you edit and post yourself. Runs free on your laptop.
 
 **It never posts anything.** The Reddit client runs in read-only mode and
 asserts that before it starts. Every message that reaches a human was typed or
@@ -117,24 +117,11 @@ python listen.py --loop
 Runs every 30 minutes (`LOOP_INTERVAL_MINUTES` in `config.py`) until you stop
 it. Costs nothing, requires the machine to be awake.
 
-### On GitHub Actions (free, no machine required)
+### Only on your own computer
 
-`.github/workflows/outreach-listen.yml` is ready. Add each value from your
-`.env` as a repository secret: **Settings → Secrets and variables → Actions →
-New repository secret**.
-
-Then **Actions → Vivida outreach listener → Run workflow** to test it by hand
-before trusting the schedule. The workflow accepts a `dry_run` toggle for
-exactly that.
-
-Honest limitations, all noted in the workflow file: GitHub delays scheduled runs
-under load (sometimes 10–20 minutes, so this is not a real-time alerter),
-disables cron in repos with 60 days of no commits, and gives private repos 2,000
-minutes a month — this job uses about 1 minute per run, so every-30-minutes
-fits but does not leave much headroom.
-
-State lives in the Actions cache, so the workflow never pushes commits to your
-repo.
+Run this locally and nowhere public. The lead log pairs usernames with a health
+topic, so it must not go through GitHub Actions in a public repository: logs,
+caches and artifacts there can be read by other people.
 
 ---
 
@@ -229,7 +216,7 @@ and it is also the lowest-converting message in the set.
 
 `state/leads.csv` pairs Reddit usernames with an inferred health condition.
 That is sensitive personal data about identifiable people. It is gitignored,
-kept out of commits, and retained for 7 days as a workflow artifact. Keep it
+and kept out of commits. Keep it
 that way, do not paste it into anything shared, and delete it once a lead is
 resolved.
 

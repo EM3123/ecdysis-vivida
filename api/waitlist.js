@@ -8,15 +8,29 @@
 // The reply never says whether an address was already on the list.
 
 import { head, put } from "@vercel/blob";
-import { readSignup } from "../src/lib/signup.js";
+import { MAX_BODY, readSignup, sameSite, tryLimiter } from "../src/lib/signup.js";
 
 const reply = (status, body) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
+const allow = tryLimiter();
+
 export async function POST(request) {
+  const { headers } = request;
+  if (!sameSite(headers)) return reply(403, { error: "forbidden" });
+  // Vercel sets this header itself, so a visitor can't fake it.
+  if (!allow(headers.get("x-real-ip") ?? "unknown"))
+    return reply(429, { error: "slow_down" });
+  if (!headers.get("content-type")?.startsWith("application/json"))
+    return reply(415, { error: "bad_request" });
+  if (Number(headers.get("content-length")) > MAX_BODY)
+    return reply(413, { error: "bad_request" });
+
   let body;
   try {
-    body = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) return reply(413, { error: "bad_request" });
+    body = JSON.parse(raw);
   } catch {
     return reply(400, { error: "bad_request" });
   }
