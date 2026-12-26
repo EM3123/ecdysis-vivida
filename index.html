@@ -78,5 +78,14 @@
     <!-- static:end -->
     </div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      // Count visits to the public pages only. Card previews and unlisted pages are left out.
+      window.va("beforeSend", function (event) {
+        var path = new URL(event.url).pathname;
+        return /^\/(card|system|investors)(\/|$)/.test(path) ? null : event;
+      });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>

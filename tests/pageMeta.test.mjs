@@ -143,3 +143,10 @@ test("the plain text never says calming and never quotes a survey number", () =>
   for (const bad of ["calming", "survey", "% of"])
     assert.ok(!text.includes(bad), `"${bad}" must not appear`);
 });
+
+test("bio links show the home page and name where a signup came from", async () => {
+  const { headFor: head, signupSource } = await import("../src/lib/pageMeta.js");
+  assert.deepEqual(head("/t"), head("/"));
+  assert.deepEqual(head("/i/"), head("/"));
+  assert.deepEqual(["/t", "/i", "/"].map(signupSource), ["tiktok", "instagram", "home"]);
+});

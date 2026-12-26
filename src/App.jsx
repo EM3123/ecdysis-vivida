@@ -35,6 +35,9 @@ export default function App() {
             <div id="main" tabIndex={-1} className="outline-none">
               <Routes>
                 <Route path="/" element={<Landing />} />
+                {/* Links in the TikTok and Instagram bios, so visits can be told apart. */}
+                <Route path="/t" element={<Landing />} />
+                <Route path="/i" element={<Landing />} />
                 <Route path="/consumer" element={<Consumer />} />
                 <Route path="/research" element={<Research />} />
                 <Route path="/card" element={<Card />} />

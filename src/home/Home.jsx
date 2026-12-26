@@ -1,3 +1,5 @@
+import { useLocation } from "react-router-dom";
+import { signupSource } from "../lib/pageMeta.js";
 import { useEffect, useRef, useState } from "react";
 import { useStill } from "./useStill.js";
 import { loadScene } from "./loadScene.js";
@@ -106,7 +108,7 @@ export default function Home() {
           : ""}
       </p>
     </section>
-    <SignUp source="home" />
+    <SignUp source={signupSource(useLocation().pathname)} />
     </main>
     <Footer />
     </>

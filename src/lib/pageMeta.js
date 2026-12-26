@@ -95,9 +95,18 @@ export function normalizePath(pathname) {
   return trimmed === "" ? "/" : trimmed;
 }
 
+/** Addresses for the social bios. They show the home page, and tell visits apart. */
+export const BIO_LINKS = { "/t": "tiktok", "/i": "instagram" };
+
+/** Where a home page signup came from: a bio link, or the site itself. */
+export function signupSource(pathname) {
+  return BIO_LINKS[normalizePath(pathname)] ?? "home";
+}
+
 /** The route for a pathname, or the not-found entry. */
 export function routeFor(pathname) {
-  const p = normalizePath(pathname);
+  let p = normalizePath(pathname);
+  if (BIO_LINKS[p]) p = "/";
   return ROUTES.find((r) => r.path === p) ?? { ...NOT_FOUND, path: p };
 }
 
