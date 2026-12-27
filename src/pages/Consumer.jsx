@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Faq from "../components/Faq.jsx";
 import Footer from "../components/Footer.jsx";
 import Header from "../components/Header.jsx";
@@ -40,6 +41,7 @@ const ANSWERS = [
   {
     say: "I only know what you tell me.",
     fact: "You choose what goes on the card: a name, what a helper should know, and who to call.",
+    more: ["/write", "Write a card and see it"],
   },
 ];
 
@@ -101,7 +103,10 @@ export default function Consumer() {
           {ANSWERS.map((a) => (
             <div key={a.say}>
               <h2>{a.say}</h2>
-              <p>{a.fact}</p>
+              <p>
+                {a.fact}
+                {a.more && <> <Link className="underline underline-offset-4" to={a.more[0]}>{a.more[1]}</Link></>}
+              </p>
             </div>
           ))}
         </section>

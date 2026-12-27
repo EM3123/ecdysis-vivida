@@ -30,6 +30,7 @@ const SAYS = {
   writing: "Hold the chip flat against the back of your phone, near the top or the middle.",
   checking: "It’s written. Lift the phone away, then hold it to the chip again so I can check.",
   right: "Checked. The chip says exactly what you typed.",
+  changed: "You’ve changed the card since then. Write it again to put the new one on the chip.",
   wrong: "The chip doesn’t match what you typed. Write it again.",
   reading: "Hold the chip against the back of your phone.",
   loaded: "That’s what was on the chip. It’s in the boxes above now.",
@@ -43,6 +44,7 @@ function Android({ link, card, ready, onRead }) {
   const [state, setState] = useState("idle");
   const [problem, setProblem] = useState("");
   const able = useCanWrite();
+  const [written, setWritten] = useState(""); // the link that went on the chip
   const stop = useRef(null);
   useEffect(() => () => stop.current?.abort(), []);
 
@@ -62,6 +64,7 @@ function Android({ link, card, ready, onRead }) {
   const write = () =>
     run(async (signal) => {
       setState("writing");
+      setWritten(link);
       await writeLink(link, { signal });
       setState("checking");
       setState(sameCard(readCard(await readLink({ signal })), card) ? "right" : "wrong");
@@ -92,6 +95,7 @@ function Android({ link, card, ready, onRead }) {
       </p>
     );
   const waiting = WAITING.includes(state);
+  const says = state === "right" && written !== link ? "changed" : state;
   return (
     <>
       <p>This replaces whatever is on the chip now. Chrome will ask if it may use NFC.</p>
@@ -105,7 +109,7 @@ function Android({ link, card, ready, onRead }) {
         </button>
       )}
       <p className={`vw-said${problem ? " vw-bad" : ""}`} role="status">
-        {problem || SAYS[state] || ""}
+        {problem || SAYS[says] || ""}
       </p>
       {!waiting && (
         <p className="vw-also">

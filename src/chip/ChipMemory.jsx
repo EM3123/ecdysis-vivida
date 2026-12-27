@@ -25,7 +25,7 @@ export default function ChipMemory({ link }) {
         <b>{shown.slice(cut)}</b>
         <span className="vm-empty">{empty}</span>
       </div>
-      <figcaption role="status">
+      <figcaption>
         {fits
           ? `${bytes} of the chip’s ${capacity} bytes used. There’s room for ${capacity - bytes} more.`
           : `That’s ${bytes - capacity} bytes too many for the chip. Shorten something.`}

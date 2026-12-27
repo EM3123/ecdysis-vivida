@@ -150,6 +150,9 @@ export default function Write() {
             address, a school, and anything you wouldn’t tell a stranger who’s
             trying to help.
           </p>
+          <button type="button" className="vw-clear" onClick={() => change(emptyCard())}>
+            Clear everything I typed
+          </button>
         </section>
 
         <section className="vw-see">
