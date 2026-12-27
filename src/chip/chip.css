@@ -1,6 +1,6 @@
 /* The chip's memory, one character per byte. */
 .vm { margin: 0; }
-.vm-grid { font-family: var(--font-mono); font-size: clamp(0.62rem, 1.75vw, 1.6rem); line-height: 1.5; line-break: anywhere; width: 31ch; max-width: 100%; }
+.vm-grid { font-family: var(--font-mono); font-size: clamp(0.62rem, 1.75vw, 1.6rem); line-height: 1.5; line-break: anywhere; width: 31.4ch; max-width: 100%; }
 .vm-grid b { font-weight: 800; background: #ffcb2e; color: var(--color-strong); }
 .vm-address { opacity: 0.95; }
 .vm-empty { opacity: 0.38; }
