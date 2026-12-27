@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { readCard, sameCard } from "../lib/card.js";
+import { normalizeCard, readCard, sameCard, showPhone } from "../lib/card.js";
 import { canUseNfc, nfcProblem, readLink, wipe, writeLink } from "../lib/nfc.js";
 import Qr from "./Qr.jsx";
 
 // Getting the card onto the chip. An Android phone can do it from this page. An
 // iPhone can't, because Safari has no way to write a chip, so it goes through an
-// app. A computer hands the card to a phone with a QR code.
+// app. A computer hands the card to a phone with a QR code. Paper needs no chip:
+// the same card, printed, with a code any phone camera can read.
 
 const DEVICES = [
   ["android", "Android phone"],
   ["iphone", "iPhone"],
   ["computer", "Computer"],
+  ["paper", "Paper, no chip"],
 ];
 
 function thisDevice() {
@@ -179,19 +181,49 @@ function Computer({ link, ready }) {
   );
 }
 
+function Paper({ link, card, ready }) {
+  const c = normalizeCard(card);
+  return (
+    <>
+      <p>
+        No chip yet? Print the card, cut it out, and put it in a pocket, a
+        backpack or a phone case. The name and number are there to read, and a
+        phone’s camera opens the rest.
+      </p>
+      {ready && (
+        <>
+          <button type="button" className="vs-go" onClick={() => window.print()}>Print it</button>
+          <div className="vw-paper">
+            <div>
+              <b>I’m {c.name}.</b>
+              <span>If I need help, please call {c.contact}</span>
+              <b>{showPhone(c.phone)}</b>
+            </div>
+            <figure>
+              <Qr link={link} label="QR code that opens the rest of this card" />
+              <figcaption>More about me</figcaption>
+            </figure>
+          </div>
+          <p>Paper can’t be changed. When something on it changes, print a new one.</p>
+        </>
+      )}
+    </>
+  );
+}
+
 export default function WriteChip({ link, card, problems, fits, onRead }) {
   const own = useDevice();
   const [picked, setDevice] = useState(null);
   const device = picked ?? own;
   const missing = Object.values(problems);
   const ready = missing.length === 0 && fits;
-  const Way = { android: Android, iphone: IPhone, computer: Computer }[device];
+  const Way = { android: Android, iphone: IPhone, computer: Computer, paper: Paper }[device];
   return (
     <section className="vw-put" id="put">
       <h2>Now put it in me.</h2>
       <div className="vw-ways">
         <fieldset>
-          <legend>I’m on</legend>
+          <legend>I’m using</legend>
           {DEVICES.map(([key, name]) => (
             <label key={key}>
               <input type="radio" name="device" value={key} checked={device === key} onChange={() => setDevice(key)} />

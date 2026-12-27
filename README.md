@@ -166,7 +166,7 @@ browsers don't send to servers, so it never reaches Vivida.
   from anyone, so it's only ever drawn as text.
 - `src/chip/` and `src/pages/Write.jsx`: the writer. Chrome on Android writes from the
   page (`src/lib/nfc.js`), an iPhone goes through the NFC Tools app, and a computer
-  shows a QR code to move the card to a phone.
+  shows a QR code to move the card to a phone. It also prints a paper card with a QR code.
 - `src/lib/ndef.js`: counts the bytes. An NTAG215 has 504 bytes but tells phones it
   holds 496, so 496 is the limit.
 
