@@ -28,7 +28,8 @@ export const PAGES = {
   "/research": page(() => import("./components/VividaEducational.jsx")),
   "/whisper": page(() => import("./pages/Whisper.jsx")),
   "/privacy": page(() => import("./pages/Privacy.jsx")),
-  "/card": page(() => import("./pages/Card.jsx")),
+  "/how": page(() => import("./pages/How.jsx")),
+  "/write": page(() => import("./pages/Write.jsx")),
   "/system": page(() => import("./pages/System.jsx")),
   // Unlisted: no nav link, noindex, not in the sitemap.
   "/investors": page(() => import("./pages/Investors.jsx")),

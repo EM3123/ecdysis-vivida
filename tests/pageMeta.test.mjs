@@ -56,7 +56,6 @@ test("an unknown path resolves to the not-found entry, marked unindexed", () => 
 test("indexed routes say so, and unlisted routes are kept out of search", () => {
   assert.equal(robotsFor(routeFor("/research")), "index,follow");
   assert.equal(robotsFor(routeFor("/investors")), "noindex,nofollow");
-  assert.equal(robotsFor(routeFor("/card")), "noindex,nofollow");
 });
 
 test("the canonical URL is absolute and has no trailing slash except at the root", () => {

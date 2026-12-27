@@ -48,6 +48,26 @@ export const ROUTES = [
     priority: 0.9,
   },
   {
+    path: "/how",
+    name: "How it works",
+    title: "How the chip in a Vivida band works" + TITLE_SUFFIX,
+    description:
+      "The chip holds one web link with the whole card in it. What a helper's phone shows, who can read it, what stops it working, and how to write your own.",
+    indexed: true,
+    sitemap: true,
+    priority: 0.8,
+  },
+  {
+    path: "/write",
+    name: "Write the chip",
+    title: "Write an emergency card on an NFC chip" + TITLE_SUFFIX,
+    description:
+      "Type a name, what helps and who to call, then put it on a chip from an Android phone or an iPhone. What you type isn't sent to Vivida.",
+    indexed: true,
+    sitemap: true,
+    priority: 0.8,
+  },
+  {
     path: "/store",
     name: "Store",
     title: isStoreOpen() ? "Vivida store: medical ID bands" : "Vivida store: not open yet",
@@ -88,16 +108,6 @@ export const ROUTES = [
       "Vivida keeps the email address you give it and very little else. What is kept, who can see it, and how to take your address off the list.",
     indexed: true,
     sitemap: true,
-    priority: 0.3,
-  },
-  {
-    path: "/card",
-    name: "Card preview",
-    title: "Emergency card preview" + TITLE_SUFFIX,
-    description:
-      "Preview what a helper would read on the band and check that it fits on the tag.",
-    indexed: false,
-    sitemap: false,
     priority: 0.3,
   },
   {

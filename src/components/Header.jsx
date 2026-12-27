@@ -8,7 +8,8 @@ import "../home/home.css";
 // links to show them all on a phone, so there is no menu button.
 
 const LINKS = [
-  { to: "/consumer", label: "The band" },
+  { to: "/consumer", label: "Band" },
+  { to: "/how", label: "Chip" },
   // The store joins the menu when it opens. Until then the footer links to it.
   ...(showsSelling() ? [{ to: "/store", label: "Store" }] : []),
   { to: "/research", label: "Evidence" },

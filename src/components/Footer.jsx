@@ -11,6 +11,8 @@ export const LEGAL =
 const LINKS = [
   { to: "/", label: "Home" },
   { to: "/consumer", label: "The band" },
+  { to: "/how", label: "The chip" },
+  { to: "/write", label: "Write a chip" },
   { to: "/whisper", label: "The whisper" },
   { to: "/store", label: "Store" },
   { to: "/research", label: "Evidence" },

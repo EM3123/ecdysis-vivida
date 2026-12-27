@@ -1,186 +1,120 @@
-// The emergency card: what a caregiver enters, what the tag stores, and what a
-// finder sees. Pure functions, so the rules are tested.
+// The emergency card: what a family writes, how it travels on the chip, and how
+// it is read back. Pure functions, so the rules are tested.
 //
-// Limits here are DRAFTS. The v1 schema belongs to the clinical-data lead; these
-// numbers are a starting point so the byte budget is visible while that schema
-// is argued over. Change them in one place (CARD_LIMITS) and every check moves.
+// The chip holds one web link, because a link is the only kind of tag an iPhone
+// opens without an app. The whole card is in the part of the link after the #,
+// which browsers never send to a server, so nobody at Vivida sees it. The names
+// of the fields are plain words so that a person can still read the link if the
+// page behind it doesn't load.
+//
+// A band that has been written can't be recalled. Never rename a `key`, and
+// keep CARD_PATH working for good. New fields are fine.
 
+import { SITE_ORIGIN } from "./pageMeta.js";
+
+export const CARD_PATH = "/c";
+
+// In the order they are written on the chip: who, then who to call, then the rest.
 export const CARD_FIELDS = [
-  {
-    key: "name",
-    label: "Name",
-    required: true,
-    max: 40,
-    hint: "First name is enough.",
-  },
-  {
-    key: "dob",
-    label: "Date of birth",
-    required: false,
-    max: 10,
-    hint: "YYYY-MM-DD",
-  },
-  {
-    key: "conditions",
-    label: "Conditions",
-    required: false,
-    max: 80,
-    hint: "Autism, epilepsy, dementia, Type 1 diabetes.",
-  },
-  {
-    key: "allergies",
-    label: "Allergies",
-    required: false,
-    max: 80,
-    hint: "Peanuts, latex, penicillin.",
-  },
-  {
-    key: "medications",
-    label: "Medications",
-    required: false,
-    max: 80,
-    hint: "Name and dose only.",
-  },
-  {
-    key: "contact",
-    label: "Who to call",
-    required: true,
-    max: 60,
-    hint: "Name and relationship.",
-  },
-  {
-    key: "phone",
-    label: "Phone",
-    required: true,
-    max: 20,
-    hint: "Digits, spaces and + only.",
-  },
-  {
-    key: "notes",
-    label: "Notes",
-    required: false,
-    max: 120,
-    hint: "What helps a stranger stay calm with them.",
-  },
+  { id: "name", key: "name", label: "Name", required: true, max: 40 },
+  { id: "contact", key: "call", label: "Who to call", required: true, max: 40 },
+  { id: "phone", key: "phone", label: "Phone", required: true, max: 20 },
+  { id: "contact2", key: "or", label: "Second person to call", max: 40 },
+  { id: "phone2", key: "orphone", label: "Second phone", max: 20 },
+  { id: "notes", key: "help", label: "What helps", max: 120 },
+  { id: "allergies", key: "allergies", label: "Allergic to", max: 80 },
+  { id: "conditions", key: "has", label: "Has", max: 80 },
+  { id: "medications", key: "takes", label: "Takes", max: 80 },
+  { id: "born", key: "born", label: "Born in", max: 4 },
 ];
 
-export const CARD_LIMITS = Object.fromEntries(
-  CARD_FIELDS.map((f) => [f.key, f.max]),
-);
-
-const PHONE = /^[+0-9 ()-]{7,20}$/;
-const DOB = /^\d{4}-\d{2}-\d{2}$/;
+const PHONES = new Set(["phone", "phone2"]);
 
 /** An empty card, with every field present so the form is always controlled. */
-export function emptyCard() {
-  return Object.fromEntries(CARD_FIELDS.map((f) => [f.key, ""]));
+export const emptyCard = () => Object.fromEntries(CARD_FIELDS.map((f) => [f.id, ""]));
+
+// Control characters, half an emoji, and the invisible marks that make text run
+// backwards. A link can come from anyone, so none of them get through.
+const UNSAFE = /[\p{Cs}\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/gu;
+
+/** Digits, with a + in front if there was one. */
+export function dialable(phone) {
+  const digits = phone.replace(/[^0-9]/g, "");
+  return phone.trim().startsWith("+") && digits ? `+${digits}` : digits;
 }
 
-/** Trim and clamp every field to its limit. Never grows a value. */
+/** A US number the way people write it. Anything else is left as it is. */
+export function showPhone(phone) {
+  const us = /^(?:\+?1)?([2-9]\d{2})(\d{3})(\d{4})$/.exec(phone);
+  return us ? `(${us[1]}) ${us[2]}-${us[3]}` : phone;
+}
+
+/** Clean every field and cut it to its limit. Phones become digits only. */
 export function normalizeCard(card) {
   const out = emptyCard();
   for (const f of CARD_FIELDS) {
-    const raw = typeof card[f.key] === "string" ? card[f.key] : "";
-    out[f.key] = raw.replace(/\s+/g, " ").trim().slice(0, f.max);
+    const raw = typeof card?.[f.id] === "string" ? card[f.id] : "";
+    // Phones type curly quotes, and each one takes nine bytes of the chip.
+    const text = raw.replace(/[\p{Cc}\s]+/gu, " ").replace(UNSAFE, "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim();
+    out[f.id] = PHONES.has(f.id) ? dialable(text).slice(0, f.max) : [...text].slice(0, f.max).join("").trim();
   }
   return out;
 }
 
-/**
- * Everything wrong with a card, in order of the form. An empty array means the
- * card can be written. Warnings are returned separately from blockers.
- */
-export function validateCard(card) {
-  const c = normalizeCard(card);
-  const blockers = [];
-  const warnings = [];
+const PHONE_TYPED = /^[+0-9 ().-]*$/;
 
-  for (const f of CARD_FIELDS) {
-    if (f.required && c[f.key] === "") {
-      blockers.push({ key: f.key, message: `${f.label} is required.` });
-    }
+/** What has to be fixed before the card can be written, as { field: message }. */
+export function cardProblems(card, year = new Date().getFullYear()) {
+  const c = normalizeCard(card);
+  const problems = {};
+  if (!c.name) problems.name = "Add a name. A first name is enough.";
+  if (!c.contact) problems.contact = "Add who to call, like Mom.";
+  for (const id of PHONES) {
+    const typed = card[id] ?? "";
+    if (!typed.trim()) continue;
+    const digits = c[id].replace("+", "").length;
+    if (!PHONE_TYPED.test(typed) || digits < 7 || digits > 15) problems[id] = "That phone number looks wrong. Check it.";
   }
-  if (c.phone !== "" && !PHONE.test(c.phone)) {
-    blockers.push({
-      key: "phone",
-      message: "Phone should be 7 to 20 digits, spaces, + or brackets.",
-    });
-  }
-  if (c.dob !== "" && !DOB.test(c.dob)) {
-    blockers.push({
-      key: "dob",
-      message: "Date of birth should be YYYY-MM-DD.",
-    });
-  }
-  if (c.conditions === "" && c.allergies === "" && c.medications === "") {
-    warnings.push({
-      key: "medical",
-      message:
-        "No conditions, allergies or medications. A finder will have less to act on.",
-    });
-  }
-  if (c.notes.length > 100) {
-    warnings.push({
-      key: "notes",
-      message: "Long notes are harder to read at a glance on a phone.",
-    });
-  }
-  return { ok: blockers.length === 0, blockers, warnings };
+  if (!c.phone && !problems.phone) problems.phone = "Add a phone number.";
+  if (c.contact2 && !c.phone2 && !problems.phone2) problems.phone2 = `Add a number for ${c.contact2}.`;
+  if (c.born && !(/^\d{4}$/.test(c.born) && c.born >= 1900 && c.born <= year)) problems.born = "Use the year only, like 2019.";
+  return problems;
 }
 
-/**
- * The text written to the tag. Line-oriented and labelled, so a finder reads it
- * the same way whatever the phone's language settings. Empty fields are dropped
- * rather than written as blanks, which saves bytes.
- */
-export function cardText(card) {
-  const c = normalizeCard(card);
-  const lines = ["VIVIDA 1"];
-  const labels = {
-    name: "NAME",
-    dob: "DOB",
-    conditions: "CONDITIONS",
-    allergies: "ALLERGIES",
-    medications: "MEDICATIONS",
-    contact: "CONTACT",
-    phone: "PHONE",
-    notes: "NOTES",
-  };
-  for (const f of CARD_FIELDS) {
-    if (c[f.key] !== "") lines.push(`${labels[f.key]}: ${c[f.key]}`);
+// Characters a link can carry after the # as they are. A space is written as +.
+// This keeps the link short and lets a person read it.
+const PLAIN = { "%20": "+", "%2C": ",", "%3A": ":", "%3B": ";", "%2F": "/", "%3F": "?", "%40": "@" };
+const encode = (text) => encodeURIComponent(text).replace(/%(?:20|2C|3A|3B|2F|3F|40)/g, (m) => PLAIN[m]);
+
+function decode(text) {
+  try {
+    return decodeURIComponent(text.replaceAll("+", " "));
+  } catch {
+    return text.replaceAll("+", " "); // Damaged, but better shown than lost.
   }
-  return lines.join("\n");
 }
 
-/** The finder's view: the same content, grouped as a phone would show it. */
-export function finderView(card) {
+/** The part of the link after the #. Empty fields are left out. */
+export function cardHash(card) {
   const c = normalizeCard(card);
-  const groups = [
-    {
-      title: "Who this is",
-      rows: [
-        ["Name", c.name],
-        ["Born", c.dob],
-      ],
-    },
-    {
-      title: "Medical",
-      rows: [
-        ["Conditions", c.conditions],
-        ["Allergies", c.allergies],
-        ["Medications", c.medications],
-      ],
-    },
-    {
-      title: "Call",
-      rows: [
-        ["Contact", c.contact],
-        ["Phone", c.phone],
-      ],
-    },
-    { title: "Notes", rows: [["Notes", c.notes]] },
-  ];
-  return groups
-    .map((g) => ({ ...g, rows: g.rows.filter(([, v]) => v !== "") }))
-    .filter((g) => g.rows.length > 0);
+  return CARD_FIELDS.filter((f) => c[f.id]).map((f) => `${f.key}=${encode(c[f.id])}`).join("&");
 }
+
+/** The link that goes on the chip. */
+export const cardLink = (card) => `${SITE_ORIGIN}${CARD_PATH}#${cardHash(card)}`;
+
+/** The card in a link or in the part after its #, or null if there isn't one. */
+export function readCard(link) {
+  const text = String(link ?? "");
+  const pairs = text.slice(text.indexOf("#") + 1).split("&");
+  const found = {};
+  for (const pair of pairs) {
+    const at = pair.indexOf("=");
+    const field = at > 0 && CARD_FIELDS.find((f) => f.key === pair.slice(0, at));
+    if (field && !(field.id in found)) found[field.id] = decode(pair.slice(at + 1));
+  }
+  const card = normalizeCard(found);
+  return Object.values(card).some(Boolean) ? card : null;
+}
+
+export const sameCard = (a, b) => Boolean(a && b) && cardHash(a) === cardHash(b);

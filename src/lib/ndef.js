@@ -1,16 +1,17 @@
-// NDEF encoding for the NTAG215 tag in the band.
+// The bytes on the chip, counted exactly, so a card that won't fit is caught on
+// the screen and not at the chip.
 //
-// The tag has 504 bytes of user memory. Everything the finder's phone reads is
-// a single NDEF message, so the size of that message is the hard limit on what
-// the band can carry. This module computes that size exactly, byte for byte,
-// so a card that will not fit is caught on the screen, not on a production run.
+// The band is planned around an NTAG215. It has 504 bytes of user memory, but
+// the chip leaves the factory telling phones it has 496 (capability container
+// E1 10 3E 00, and 0x3E x 8 = 496; NXP data sheet NTAG213/215/216, section 8.5).
+// Phones go by that number, so it is the limit.
 //
-// Spec references: NFC Forum NDEF 1.0 (record header, SR and long forms, the
-// Text well-known type "T", its status byte) and the NFC Forum Type 2 Tag TLV
-// wrapper (0x03 message TLV, 0xFE terminator).
+// Spec references: NFC Forum NDEF 1.0 (record header, short and long forms), the
+// URI record type "U" and its prefix byte, and the Type 2 Tag TLV wrapper (0x03
+// message, 0xFE terminator).
 
-/** Usable user memory on an NTAG215, in bytes. */
-export const NTAG215_USER_BYTES = 504;
+/** What an NTAG215 lets a phone write, in bytes, wrapper included. */
+export const NTAG215_NDEF_BYTES = 496;
 
 const TLV_NDEF_MESSAGE = 0x03;
 const TLV_TERMINATOR = 0xfe;
@@ -19,58 +20,35 @@ const TLV_TERMINATOR = 0xfe;
 const MB = 0x80;
 const ME = 0x40;
 const SR = 0x10; // short record: payload length fits in one byte
-const IL = 0x08; // an ID length field is present (we never set it)
 const TNF_WELL_KNOWN = 0x01;
+
+// One byte stands for the start of the address.
+const PREFIXES = [
+  [0x01, "http://www."],
+  [0x02, "https://www."],
+  [0x03, "http://"],
+  [0x04, "https://"],
+];
 
 const encoder = new TextEncoder();
 
-/** Encode a Text (type "T") payload: status byte, language code, UTF-8 text. */
-export function textPayload(text, lang = "en") {
-  const langBytes = encoder.encode(lang);
-  if (langBytes.length > 63) {
-    throw new RangeError("NDEF language codes are at most 63 bytes");
-  }
-  const textBytes = encoder.encode(text);
-  // Status byte: bit 7 is 0 for UTF-8, bits 0-5 are the language length.
-  const payload = new Uint8Array(1 + langBytes.length + textBytes.length);
-  payload[0] = langBytes.length;
-  payload.set(langBytes, 1);
-  payload.set(textBytes, 1 + langBytes.length);
-  return payload;
+/** A link's payload: the prefix byte, then the rest of the address. */
+export function urlPayload(url) {
+  const [code, prefix] = PREFIXES.find(([, p]) => url.startsWith(p)) ?? [0, ""];
+  return Uint8Array.from([code, ...encoder.encode(url.slice(prefix.length))]);
 }
 
 /**
  * One NDEF record. The short form is used when the payload fits in a single
  * length byte; otherwise the long form takes a 4-byte big-endian length.
  */
-export function encodeRecord(
-  payload,
-  { type = "T", first = true, last = true } = {},
-) {
+export function encodeRecord(payload, { type = "U", first = true, last = true } = {}) {
   const typeBytes = encoder.encode(type);
   const short = payload.length <= 255;
-
-  let flags = TNF_WELL_KNOWN;
-  if (first) flags |= MB;
-  if (last) flags |= ME;
-  if (short) flags |= SR;
-
-  const lengthBytes = short ? 1 : 4;
-  const header = 1 + 1 + lengthBytes + typeBytes.length;
-  const out = new Uint8Array(header + payload.length);
-  out[0] = flags;
-  out[1] = typeBytes.length;
-  if (short) {
-    out[2] = payload.length;
-  } else {
-    out[2] = (payload.length >>> 24) & 0xff;
-    out[3] = (payload.length >>> 16) & 0xff;
-    out[4] = (payload.length >>> 8) & 0xff;
-    out[5] = payload.length & 0xff;
-  }
-  out.set(typeBytes, 2 + lengthBytes);
-  out.set(payload, header);
-  return out;
+  const flags = TNF_WELL_KNOWN | (first ? MB : 0) | (last ? ME : 0) | (short ? SR : 0);
+  const n = payload.length;
+  const length = short ? [n] : [(n >>> 24) & 0xff, (n >>> 16) & 0xff, (n >>> 8) & 0xff, n & 0xff];
+  return Uint8Array.from([flags, typeBytes.length, ...length, ...typeBytes, ...payload]);
 }
 
 /**
@@ -78,78 +56,13 @@ export function encodeRecord(
  * uses the three-byte length form (0xFF followed by a 2-byte length).
  */
 export function wrapTlv(message) {
-  const lenBytes = message.length < 0xff ? 1 : 3;
-  const out = new Uint8Array(1 + lenBytes + message.length + 1);
-  out[0] = TLV_NDEF_MESSAGE;
-  if (lenBytes === 1) {
-    out[1] = message.length;
-  } else {
-    out[1] = 0xff;
-    out[2] = (message.length >>> 8) & 0xff;
-    out[3] = message.length & 0xff;
-  }
-  out.set(message, 1 + lenBytes);
-  out[out.length - 1] = TLV_TERMINATOR;
-  return out;
+  const n = message.length;
+  const length = n < 0xff ? [n] : [0xff, (n >>> 8) & 0xff, n & 0xff];
+  return Uint8Array.from([TLV_NDEF_MESSAGE, ...length, ...message, TLV_TERMINATOR]);
 }
 
-/** The complete bytes that would be written to the tag for a text message. */
-export function encodeTextTag(text, lang = "en") {
-  const record = encodeRecord(textPayload(text, lang));
-  return wrapTlv(record);
-}
-
-/**
- * How much of the tag a text message would use. `fits` is false when the
- * message is larger than the user memory, and `percent` may exceed 100 so the
- * caller can show by how much it is over.
- */
-export function capacityReport(text, lang = "en") {
-  const bytes = encodeTextTag(text, lang).length;
-  return {
-    bytes,
-    capacity: NTAG215_USER_BYTES,
-    free: NTAG215_USER_BYTES - bytes,
-    percent: (bytes / NTAG215_USER_BYTES) * 100,
-    fits: bytes <= NTAG215_USER_BYTES,
-  };
-}
-
-/** Parse a TLV-wrapped single text record back to its text. Used to prove round trips. */
-export function decodeTextTag(bytes) {
-  if (bytes[0] !== TLV_NDEF_MESSAGE) throw new Error("not an NDEF message TLV");
-  let offset = 1;
-  let length = bytes[offset];
-  offset += 1;
-  if (length === 0xff) {
-    length = (bytes[offset] << 8) | bytes[offset + 1];
-    offset += 2;
-  }
-  const message = bytes.subarray(offset, offset + length);
-  const flags = message[0];
-  const typeLen = message[1];
-  let payloadLen;
-  let headerLen;
-  if (flags & SR) {
-    payloadLen = message[2];
-    headerLen = 3;
-  } else {
-    payloadLen =
-      ((message[2] << 24) |
-        (message[3] << 16) |
-        (message[4] << 8) |
-        message[5]) >>>
-      0;
-    headerLen = 6;
-  }
-  if (flags & IL) throw new Error("ID fields are not supported");
-  const typeStart = headerLen;
-  const payloadStart = typeStart + typeLen;
-  const type = new TextDecoder().decode(
-    message.subarray(typeStart, payloadStart),
-  );
-  if (type !== "T") throw new Error(`unexpected record type ${type}`);
-  const payload = message.subarray(payloadStart, payloadStart + payloadLen);
-  const langLen = payload[0] & 0x3f;
-  return new TextDecoder().decode(payload.subarray(1 + langLen));
+/** How much of the chip a link uses. `free` is negative when it is too long. */
+export function linkReport(url) {
+  const bytes = wrapTlv(encodeRecord(urlPayload(url))).length;
+  return { bytes, capacity: NTAG215_NDEF_BYTES, free: NTAG215_NDEF_BYTES - bytes, fits: bytes <= NTAG215_NDEF_BYTES };
 }

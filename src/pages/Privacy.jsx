@@ -10,7 +10,7 @@ import "./privacy.css";
 // today, so a change to api/waitlist.js, public/early.js or anything that stores
 // or sends data means changing this page and its date.
 
-const UPDATED = "December 26, 2026";
+const UPDATED = "December 27, 2026";
 
 function Forget() {
   const [email, setEmail] = useState("");
@@ -123,6 +123,18 @@ export default function Privacy() {
               for the care worker demo. The yearly reminder sends only the month
               and day you pick, and we don’t save them. If you choose Google
               Calendar, you go to Google’s site and its rules apply.
+            </p>
+          </div>
+          <div>
+            <h2>What you put on a chip</h2>
+            <p>
+              The card you write stays in that browser tab until you close it,
+              and on the chip. It’s never sent to us. When a phone reads the chip, the card is in the
+              part of the link that browsers don’t send to websites, and we don’t
+              count visits to that page. The link does stay in that phone’s
+              browser history, and anyone holding the chip can read it. On an
+              iPhone the card goes through an app that isn’t ours, so its rules
+              apply. <Link to="/how">How the chip works</Link>
             </p>
           </div>
           <div>

@@ -1,0 +1,29 @@
+/* The card a helper sees. Big type, one thing to press, and it all works before
+   the fonts arrive. Used on /c, and inside /write and /how. */
+.vc {
+  --pink: #f9b4c6;
+  --ink: #4a0716;
+  background: var(--pink);
+  color: var(--ink);
+  font: 550 1.15rem/1.4 "Familjen Grotesk Variable", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+/* On the page itself there is no reset from the rest of the site. */
+body:has(> .vc) { margin: 0; background: #f9b4c6; }
+body > .vc { box-sizing: border-box; max-width: 40rem; min-height: 100svh; margin: 0 auto; padding: 1.6rem 1.3rem 2rem; }
+.vc :is(p, h1, h2, dl, dd) { margin: 0; }
+.vc .vc-name, .vc h1 { font-family: "Dela Gothic One", system-ui, sans-serif; font-weight: 400; font-size: clamp(2.5rem, 12vw, 4.2rem); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.vc .vc-help { margin-top: 1rem; font-size: 1.5rem; line-height: 1.28; }
+.vc a { color: inherit; }
+.vc .vc-call { display: grid; gap: 0.15rem; margin-top: 1.5rem; padding: 0.9rem 1.1rem 1.1rem; background: var(--ink); color: #ffcb2e; text-decoration: none; font-family: "Dela Gothic One", system-ui, sans-serif; font-size: 2rem; line-height: 1.1; }
+.vc .vc-number { white-space: nowrap; }
+.vc .vc-call .vc-number { font-family: "Familjen Grotesk Variable", system-ui, sans-serif; font-weight: 650; font-size: 1.5rem; color: #fff1d8; }
+.vc .vc-or { margin-top: 1rem; }
+.vc .vc-call2 { display: inline-flex; flex-wrap: wrap; gap: 0 0.5rem; padding-block: 0.6rem; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 4px; }
+.vc .vc-facts { margin-top: 1.5rem; border-top: 3px solid; }
+.vc .vc-facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0 1rem; padding: 0.55rem 0; border-bottom: 1.5px solid; }
+.vc .vc-facts dd { font-weight: 700; min-width: 0; }
+.vc .vc-small { margin-top: 1rem; font-size: 1rem; }
+.vc .vc-first { margin-top: 1rem; font-weight: 700; }
+.vc .vc-edit { display: inline-block; margin-top: 1.2rem; padding-block: 0.6rem; font-size: 1rem; text-underline-offset: 4px; }
+.vc a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

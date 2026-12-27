@@ -6,8 +6,8 @@ try {
 } catch {}
 
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-// Count visits to the public pages only. Card previews and unlisted pages are left out.
+// Count visits to the public pages only. The chip page and unlisted pages are left out.
 window.va("beforeSend", function (event) {
   var path = new URL(event.url).pathname;
-  return /^\/(card|system|investors)(\/|$)/.test(path) ? null : event;
+  return /^\/(write|system|investors)(\/|$)/.test(path) ? null : event;
 });

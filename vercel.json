@@ -58,6 +58,11 @@
   ],
   "redirects": [
     {
+      "source": "/card",
+      "destination": "/write",
+      "permanent": true
+    },
+    {
       "source": "/evidence",
       "destination": "/research",
       "permanent": true

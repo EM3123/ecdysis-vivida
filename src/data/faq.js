@@ -39,11 +39,11 @@ export const FAQ = [
   },
   {
     q: "What information goes on it?",
-    a: "Whatever you choose to write. There's room for a few short lines with a name, what a helper should know, and a number to call. The band has no GPS, so it can't show where someone is.",
+    a: "Whatever you choose to write. There's room for a few short lines with a name, what a helper should know, and a number to call. Anyone who holds a phone to it can read them. The band has no GPS, so it can't show where someone is.",
   },
   {
     q: "What if the information changes?",
-    a: "The band can be rewritten. How you'll do that is still being designed. The store page has a free yearly reminder to check that what it says is still true.",
+    a: "The chip can be rewritten from the Write a chip page, using an Android phone, or an iPhone with a free app. That page is still being tested. The store page has a free yearly reminder to check that what it says is still true.",
   },
   {
     q: "Is it a medical device?",

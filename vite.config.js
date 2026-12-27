@@ -18,7 +18,11 @@ export default defineConfig({
     ),
   },
   // scripts/prerender.mjs reads this to link each page's own styles, then deletes it.
-  build: { manifest: 'manifest.json' },
+  build: {
+    manifest: 'manifest.json',
+    // c.html is the page a chip opens. It shares nothing with the app but src/lib.
+    rollupOptions: { input: ['index.html', 'c.html'] },
+  },
   server: {
     port: assigned ?? 5173,
     // Fail loudly rather than drift when the port was handed to us; keep the

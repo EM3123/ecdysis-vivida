@@ -29,7 +29,9 @@ npm run test:snake  # 15 simulated minutes of the snake game, three seeds
 | `/research` | yes | The evidence. `/evidence` leads here. |
 | `/whisper` | yes | The care worker demo, with a made-up person. |
 | `/privacy` | yes | What the site keeps, and a form to be taken off the list. |
-| `/card` | no | What a finder would read, and whether it fits on the tag. |
+| `/how` | yes | How the chip works, who can read it, and when it fails. |
+| `/write` | yes | Type a card and put it on a chip. `/card` goes here. |
+| `/c` | no | The card a chip opens. Not part of the app: see below. |
 | `/system` | no | The design tokens, with live contrast. |
 | `/investors` | no | The investor brief. |
 
@@ -150,19 +152,28 @@ follows that one attribute (`src/home/useStill.js`), and `public/early.js` appli
 the stored choice before first paint. `prefers-reduced-motion` stops everything
 independently.
 
-## The card simulator
+## The chip
 
-`src/lib/ndef.js` encodes the text the tag would carry, byte for byte, to the NFC
-Forum NDEF specification: the short and long record forms, the Text type's status
-byte, and the Type 2 TLV wrapper. The tests check the encoder against bytes
-worked out by hand from the spec, not against itself.
+A chip holds one web link: `/c#name=Sam&call=Mom&phone=4125550142&...`. A link is the
+only kind of tag an iPhone opens without an app. The card is after the `#`, which
+browsers don't send to servers, so it never reaches Vivida.
 
-The NTAG215 has 504 bytes of user memory. The simulator shows how much of it a
-card uses before anything is written. The field limits in `src/lib/card.js` are
-drafts for the v1 schema, which belongs to the clinical-data lead. Change them in
-one place and the meter moves.
+- `src/lib/card.js`: the fields, the link and reading it back. **A written chip can't be
+  recalled**, so never rename a field's `key`, and keep `/c` working for good. If the
+  domain changes, the old one has to keep redirecting (browsers carry the `#` part across).
+- `c.html` and `src/finder/`: the page a chip opens. It has no React, 3D or visit counter,
+  because the reader may be on a weak signal and in a hurry. What's on a card can come
+  from anyone, so it's only ever drawn as text.
+- `src/chip/` and `src/pages/Write.jsx`: the writer. Chrome on Android writes from the
+  page (`src/lib/nfc.js`), an iPhone goes through the NFC Tools app, and a computer
+  shows a QR code to move the card to a phone.
+- `src/lib/ndef.js`: counts the bytes. An NTAG215 has 504 bytes but tells phones it
+  holds 496, so 496 is the limit.
 
-Nothing typed on `/card` is stored or sent.
+Chips aren't locked after writing. Locking can't be undone, and the address on them is
+still the vercel.app one. The cost is that anyone holding a chip can rewrite it.
+
+None of this has been tried on a real chip yet.
 
 ## Investor model
 

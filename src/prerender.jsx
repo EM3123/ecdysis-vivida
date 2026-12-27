@@ -10,6 +10,8 @@ import { preload } from "./routes.js";
 const SOURCES = {
   "/store": "src/pages/Store.jsx",
   "/whisper": "src/pages/Whisper.jsx",
+  "/how": "src/pages/How.jsx",
+  "/write": "src/pages/Write.jsx",
   "/privacy": "src/pages/Privacy.jsx",
 };
 

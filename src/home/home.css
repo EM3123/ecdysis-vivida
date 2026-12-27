@@ -58,7 +58,9 @@
 
 @media (max-width: 759px), (max-aspect-ratio: 1/1) {
   .vh { min-height: 0; padding: max(4.4rem, 9vw) 5vw 2.2rem; }
-  .vh-nav { padding-inline: 5vw; font-size: 1rem; }
+  .vh-nav { padding-inline: 5vw; font-size: clamp(0.88rem, 3.9vw, 1rem); gap: 0.8rem; }
+  .vh-name { font-size: clamp(1.15rem, 5vw, 1.35rem); }
+  .vh-links { gap: clamp(0.55rem, 3.2vw, 1.6rem); }
   .vh-title { font-size: 15.6vw; line-height: 0.96; }
   .vh-he, .vh-i { position: static; display: block; width: auto; font-size: inherit; text-wrap: wrap; }
   .vh-i { text-align: right; }
