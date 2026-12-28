@@ -24,8 +24,8 @@ export default function ParadoxDiagram() {
           With a soft band they choose
         </Display>
         <Body>
-          The child picks the design, and the band is silicone with no metal. We
-          hope that means they wear it all day, so a helper can read it with a
+          The child picks the design, and the band is silicone with no metal
+          plate. We hope that means they wear it all day, so a helper can read it with a
           phone if they wander. We haven&rsquo;t tested the band on a wrist yet.
         </Body>
       </div>

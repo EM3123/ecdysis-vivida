@@ -82,7 +82,7 @@ export const NOTES = [
     claim:
       "How well a phone reads the NFC tag depends on the model and operating system, so the band also has a large QR code.",
     source:
-      "Vivida internal testing. The Rev A 3D model, two-part mold and NFC read-test rig are built. We haven't yet measured how often a tap works or how long it takes to reach the information.",
+      "Vivida internal testing. The band and its mold exist as 3D designs, and neither has been made. We haven't yet measured how often a tap works or how long it takes to reach the information.",
     status: "internal",
   },
 ];

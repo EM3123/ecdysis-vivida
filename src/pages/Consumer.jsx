@@ -32,7 +32,7 @@ const ANSWERS = [
   },
   {
     say: "You don’t need an app.",
-    fact: "Hold a phone near my circle and the card opens. If the phone won’t read the tag, scan my QR code with its camera. We’re still testing the tap on different phones.",
+    fact: "Hold a phone near my circle and the card opens. If the phone won’t read the tag, scan my QR code with its camera. The tap hasn’t been tried on a real band yet.",
   },
   {
     say: "I can’t tell you where he is.",
@@ -93,8 +93,9 @@ export default function Consumer() {
             decoding="async"
           />
           <p>
-            I’m soft silicone with no metal. The plan is that a grown-up opens
-            me with a small pin and the kid can’t easily undo me. How I lock is
+            I’m designed in soft silicone, with no buckle or metal plate. The
+            only metal is the thin antenna in my chip. The plan is that a
+            grown-up opens me with a small pin and the kid can’t easily undo me. How I lock is
             still being designed, and I haven’t been on a wrist yet.
           </p>
         </section>
@@ -122,9 +123,9 @@ export default function Consumer() {
               </p>
             )}
             <p>
-              There’s a 3D model, a mold, and a rig for testing taps on
-              different phones. Next is the first silicone pour. If phones
-              can’t read the band reliably, we’ll say so here.
+              There’s a 3D model, ready to print. No band has been made yet. Next
+              is one flexible print, to see if a phone can read it and the clasp
+              holds. If phones can’t read it reliably, we’ll say so here.
             </p>
             <p>
               The plan is to charge ${RESERVATION.unitPriceUsd} for a kid’s

@@ -31,7 +31,7 @@ export const FAQ = [
   },
   {
     q: "Does a helper need an app?",
-    a: "No. They hold a phone near the circle and the card opens. If their phone can't read the tag, they scan the QR code with its camera. We're still testing the tap on different phones.",
+    a: "No. They hold a phone near the circle and the card opens. If their phone can't read the tag, they scan the QR code with its camera. We haven't tested the tap on a real band yet.",
   },
   {
     q: "Does the band need charging?",
@@ -51,10 +51,10 @@ export const FAQ = [
   },
   {
     q: "Is it comfortable for sensitive skin?",
-    a: "It's soft silicone with no metal. A wear test is planned with ten people over one to two weeks, and we'll publish the results whether they're good or bad.",
+    a: "We don't know yet, because nobody has worn one. It's designed in soft silicone with no buckle or metal plate, and the only metal is the thin antenna in the chip. We plan a test with ten kids: a week in the band they picked and a week in a plain one. It won't start until a therapist, a clinician and an ethics review have cleared it. We'll publish the results whether they're good or bad.",
   },
   {
     q: "Is there a subscription?",
-    a: "The band works without one. A paid alert that tells you when the band is scanned is planned. It would be free for the first year and then $24 a year, and it hasn't been tested yet.",
+    a: "The band works without one. A paid alert that tells you when the band is scanned is planned. It would be free for the first year and then $24 a year, and it hasn't been built yet. Today the card never reaches us. A band with the alert would have to tell us each time it's scanned, so it would be less private than one without.",
   },
 ];

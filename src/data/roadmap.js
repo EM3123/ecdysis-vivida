@@ -13,10 +13,11 @@ export const ROADMAP = [
     stage: "01",
     title: "Test the mold and the NFC read",
     summary:
-      "We need a stable silicone mold, and film of the NFC tag being read on current phones.",
+      "We need one printed band that holds, then a stable silicone mold, and film of the NFC tag being read on current phones.",
     items: [
-      { label: "Rev A 3D model and two-part mold", status: "done" },
+      { label: "3D model of the band, and a design for a two-part mold", status: "done" },
       { label: "NFC read-test rig built", status: "done" },
+      { label: "First flexible print", status: "next" },
       { label: "First silicone pour", status: "next" },
       {
         label: "NFC read filmed on current iPhone and Android",
@@ -28,7 +29,7 @@ export const ROADMAP = [
     stage: "02",
     title: "Pilot with the people who would use it",
     summary:
-      "This stage covers interviews, a ten-person wear test, feedback from responders, and refundable deposits from people we don't know.",
+      "This stage covers interviews, a wear test with ten kids once an ethics review clears it, feedback from responders, and refundable deposits from people we don't know.",
     items: [
       { label: "30+ student interviews", status: "done" },
       { label: "175 health and caregiver groups contacted, 29 replied (outreach closed Dec 17)", status: "done" },

@@ -44,7 +44,7 @@ const MECHANISMS = [
     consequence:
       "The ID comes off and stays off. The family has already paid for it, so sales figures don't show that the child isn't wearing it.",
     implication:
-      "We're making the band from soft silicone, with no metal, seams or hard edges.",
+      "We're making the band from soft silicone, with no metal plate, seams or hard edges.",
     ref: 8,
   },
   {
@@ -80,7 +80,7 @@ const STEPS = [
   },
   {
     title: "Wear it",
-    body: "The band is soft silicone with no metal, in a design the wearer picked. It's meant to be worn all day.",
+    body: "The band is soft silicone with no buckle or metal plate, in a design the wearer picked. It's meant to be worn all day.",
   },
   {
     title: "Tap or scan",
@@ -88,7 +88,7 @@ const STEPS = [
   },
   {
     title: "Get an alert, later on",
-    body: "We're planning an optional paid alert that tells the caregiver when the band is scanned. It still has to be tested.",
+    body: "We're planning an optional paid alert that tells the caregiver when the band is scanned. It hasn't been built yet.",
   },
 ];
 
@@ -271,7 +271,7 @@ export default function VividaEducational() {
                 Vivida isn&rsquo;t a tracker. It has no GPS and no battery, and
                 it works without a subscription. We plan to offer one paid
                 extra, an alert to the caregiver when the band is scanned. It
-                still has to be tested.
+                hasn&rsquo;t been built yet.
               </Body>
               <Link
                 to="/consumer"

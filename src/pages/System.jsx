@@ -161,7 +161,7 @@ export default function System() {
                 >
                   {t.value === "Dela Gothic One"
                     ? "The medical ID that speaks for them."
-                    : "Soft silicone, no metal, nothing to catch."}
+                    : "Soft silicone, no buckle, nothing to catch."}
                 </p>
                 <Body size="sm" tone="muted">
                   {t.value}. {t.use}.

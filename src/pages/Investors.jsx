@@ -27,7 +27,7 @@ import { percentOf, statusTone } from "../ui/logic.js";
 
 // From the deck's validation slide. These are real and already true.
 const LADDER = [
-  { label: "Rev A 3D model and two-part mold", have: true },
+  { label: "3D model of the band, and a design for a two-part mold", have: true },
   { label: "NFC read-test rig built", have: true },
   { label: "30+ student interviews, consensus “vital”", have: true },
   {
@@ -40,6 +40,7 @@ const LADDER = [
       "Caregiver survey through partner groups, closed Dec 18, results in review",
     have: true,
   },
+  { label: "First flexible print", have: false },
   { label: "First silicone pour", have: false },
   { label: "$10 refundable pre-orders", have: false },
   { label: "One clinic give-one pilot", have: false },
