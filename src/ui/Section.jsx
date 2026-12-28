@@ -15,9 +15,9 @@ const TONES = {
 };
 
 const PADDING = {
-  sm: "py-14 md:py-20",
-  md: "py-20 md:py-28",
-  lg: "py-28 md:py-36",
+  sm: "py-10 md:py-14",
+  md: "py-12 md:py-18",
+  lg: "py-16 md:py-24",
 };
 
 const WIDTH = {

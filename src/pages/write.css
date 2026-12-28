@@ -4,53 +4,53 @@
 .vw .vs-say input::placeholder { color: inherit; opacity: 0.5; }
 .vw .vs-say input[aria-invalid] { border-bottom-style: wavy; background: #ffcb2e; }
 
-.vw-more { background: var(--color-canvas); padding-block: clamp(3.5rem, 10vh, 7rem); }
-.vw-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 5vw; margin-top: clamp(2rem, 6vh, 4rem); align-items: start; }
+.vw-more { background: var(--color-canvas); padding-block: clamp(2.6rem, 6.5vh, 4rem); }
+.vw-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 5vw; margin-top: clamp(1.6rem, 4vh, 2.4rem); align-items: start; }
 .vw-line:first-child { grid-column: 1 / -1; }
-.vw-line label { font-family: var(--font-display); font-size: clamp(1.25rem, 1.9vw, 1.8rem); line-height: 1.2; letter-spacing: -0.02em; }
+.vw-line label { font-family: var(--font-display); font-size: clamp(1.15rem, 1.4vw, 1.35rem); line-height: 1.2; letter-spacing: -0.02em; }
 .vw-line :is(input, textarea) { display: block; width: 100%; padding: 0.35rem 0; background: transparent; color: inherit; border: 0; border-bottom: 4px solid; border-radius: 0; font: 600 clamp(1.25rem, 1.8vw, 1.6rem)/1.35 var(--font-sans); field-sizing: content; resize: none; min-height: 3rem; }
 .vw-line :is(input, textarea):focus-visible { outline: none; box-shadow: 0 5px 0 currentColor; }
 .vw-line [aria-invalid] { background: #ffcb2e; }
 .vw-line p { margin-top: 0.5rem; font-size: 1.05rem; }
 .vw-line [aria-invalid] + p { font-weight: 700; }
-.vw-warn { margin-top: clamp(2.5rem, 7vh, 4.5rem); max-width: 46rem; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.3; font-weight: 650; }
+.vw-warn { margin-top: clamp(1.8rem, 4.5vh, 2.6rem); max-width: 46rem; font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.3; font-weight: 650; }
 
 .vw-clear { margin-top: 1.2rem; min-height: 2.75rem; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 3px; cursor: pointer; }
 
-.vw-see { background: var(--color-strong); color: #fff1d8; padding-block: clamp(4rem, 11vh, 7rem); display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: clamp(2rem, 6vh, 4rem) 6vw; align-items: start; }
+.vw-see { background: var(--color-strong); color: #fff1d8; padding-block: clamp(2.8rem, 7vh, 4.5rem); display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: clamp(1.6rem, 4vh, 2.4rem) 6vw; align-items: start; }
 .vw-see h2 { grid-column: 1 / -1; color: #f9b4c6; }
-.vw-see h3 { color: inherit; font-size: clamp(1.4rem, 2.4vw, 2.2rem); line-height: 1.1; margin-bottom: 1.4rem; }
+.vw-see h3 { color: inherit; font-size: clamp(1.25rem, 1.75vw, 1.7rem); line-height: 1.1; margin-bottom: 1.4rem; }
 .vw-card { padding: 1.6rem 1.4rem 1.8rem; }
-.vw-card .vc-name { font-size: clamp(2.3rem, 4vw, 3.4rem); }
+.vw-card .vc-name { font-size: clamp(2rem, 2.8vw, 2.6rem); }
 
-.vw-put { background: #ffcb2e; padding-block: clamp(3.5rem, 10vh, 7rem); }
+.vw-put { background: #ffcb2e; padding-block: clamp(2.6rem, 6.5vh, 4rem); }
 .vw-ways { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem 5vw; margin-top: 2.5rem; }
 .vw-ways legend { font-size: 1.2rem; font-weight: 650; }
 .vw-ways fieldset label { display: block; width: fit-content; cursor: pointer; }
 .vw-ways fieldset input { position: absolute; opacity: 0; pointer-events: none; }
-.vw-ways fieldset span { display: block; padding: 0.25rem 0; font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.5rem); line-height: 1.25; letter-spacing: -0.02em; }
+.vw-ways fieldset span { display: block; padding: 0.25rem 0; font-family: var(--font-display); font-size: clamp(1.25rem, 1.75vw, 1.7rem); line-height: 1.25; letter-spacing: -0.02em; }
 .vw-ways fieldset label:hover span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.16em; }
 .vw-ways fieldset input:checked + span { background: var(--color-strong); color: #ffcb2e; padding-inline: 0.35em; text-decoration: none; }
 .vw-ways fieldset input:focus-visible + span { outline: 3px solid var(--color-strong); outline-offset: 3px; }
-.vw-way { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.4; display: grid; gap: 1.2rem; align-content: start; justify-items: start; max-width: 40rem; }
+.vw-way { font-size: clamp(1.05rem, 1.2vw, 1.15rem); line-height: 1.4; display: grid; gap: 1.2rem; align-content: start; justify-items: start; max-width: 40rem; }
 .vw-way a, .vw-true a, .vw-also button { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 3px; }
 .vw-way ol { display: grid; gap: 1rem; list-style: decimal; padding-left: 1.3em; }
 .vw-way li .vs-go { display: block; margin-top: 0.6rem; }
 .vw-missing { display: grid; gap: 0.3rem; font-weight: 700; list-style: none; border-left: 0; }
-.vw-said { min-height: 1.4em; font-family: var(--font-display); font-size: clamp(1.4rem, 2.3vw, 2.1rem); line-height: 1.2; }
+.vw-said { min-height: 1.4em; font-family: var(--font-display); font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.2; }
 .vw-said:empty { display: none; }
 .vw-said.vw-bad { font: 700 1.2rem/1.4 var(--font-sans); }
 .vw-also { display: flex; flex-wrap: wrap; gap: 0.4rem 1.8rem; }
 .vw-also button { min-height: 2.75rem; cursor: pointer; }
 .vw-link { width: 100%; margin-top: 0.7rem; padding: 0.5rem; background: #fff1d8; }
 .vw-qr { width: min(22rem, 100%); height: auto; }
-.vw-true { background: var(--color-canvas); display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem 5vw; padding-block: clamp(3.5rem, 10vh, 7rem); }
-.vw .vw-true h2 { font-size: clamp(2.4rem, 5.6vw, 5.4rem); }
+.vw-true { background: var(--color-canvas); display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem 5vw; padding-block: clamp(2.6rem, 6.5vh, 4rem); }
+.vw .vw-true h2 { font-size: clamp(1.9rem, 3.4vw, 3.4rem); }
 
 @media (max-width: 759px), (max-aspect-ratio: 1/1) {
   .vw-lines, .vw-see, .vw-ways, .vw-true { grid-template-columns: minmax(0, 1fr); }
-  .vw-ways fieldset span { font-size: 7.4vw; }
-  .vw .vw-true h2 { font-size: 11.6vw; }
+  .vw-ways fieldset span { font-size: min(5.8vw, 2.3rem); }
+  .vw .vw-true h2 { font-size: min(8.4vw, 3.4rem); }
   .vw-qr { width: 100%; }
 }
 
